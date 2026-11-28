@@ -1,12 +1,12 @@
 # Seu rosto em outra foto com IA, usando só as suas fotos
 
-Como pedir à IA para colocar o seu rosto em outra foto (outra roupa, outro cenário, outro corpo) mantendo as suas características, com pedidos prontos e as regras de uso responsável.
+Como pedir à IA para colocar o seu rosto em outra foto sua ou em um cenário sem pessoas (outra roupa, outro lugar), mantendo as suas características, com pedidos prontos e as regras de uso responsável.
 
 Dá para pedir a um gerador de imagens que troque só a cabeça em uma foto e mantenha as características de quem aparece: formato do rosto, cabelo, barba, tom de pele. Funciona melhor com o ChatGPT (criação de imagem) e com o Gemini. Este guia mostra o caminho, os pedidos e, principalmente, o que não fazer.
 
 ## Antes de começar: regras que valem sempre
 
-- Use só fotos suas ou de quem autorizou, de preferência por escrito. Rosto de outra pessoa sem permissão, não.
+- Use só fotos suas, nas duas pontas: as fotos do rosto e a foto base. Não troque a cabeça de outra pessoa, nem com autorização, nem de banco de imagens: é o tipo de montagem que vira golpe.
 - Nada de passar a imagem como real. Não use para parecer que você esteve em um lugar ou evento onde não esteve, nem para documentos, provas, anúncios com falso depoimento ou golpes.
 - Nada de crianças que não sejam suas, nem de pessoas públicas.
 - Avise que foi feita com IA quando publicar. Várias redes pedem isso.
@@ -20,7 +20,7 @@ Escolha 2 a 4 fotos suas, com boa luz, de frente e de três quartos, sem óculos
 
 ### 2. Separe a foto base
 
-É a foto do corpo, da roupa ou do cenário que você quer usar. Ela precisa ser sua, ou de uso livre, ou ter autorização de quem aparece. Prefira uma em que a cabeça esteja inteira e na mesma direção da sua foto de rosto.
+É a foto da roupa ou do cenário que você quer usar. Ela precisa ser uma foto sua (você aparece nela) ou uma foto sem nenhuma pessoa (só o cenário, ou a roupa num cabide ou manequim). Prefira uma em que a cabeça esteja inteira e na mesma direção da sua foto de rosto.
 
 ### 3. Envie as duas e peça só a troca da cabeça
 
@@ -29,7 +29,7 @@ Anexe as fotos do rosto e a foto base e cole o pedido abaixo.
 ### Pedido: Trocar só a cabeça mantendo as características
 
 ```
-Vou enviar duas coisas: fotos do meu rosto e uma foto base. Quero que você troque somente a cabeça da pessoa da foto base pela minha, usando as fotos do meu rosto como referência. Mantenha o meu formato de rosto, olhos, nariz, boca, cabelo, barba e tom de pele, sem embelezar nem rejuvenescer. Não altere o corpo, a roupa, as mãos nem o fundo da foto base. Ajuste só a luz, a cor e o ângulo do pescoço para a cabeça ficar natural na cena. Entregue na mesma proporção da foto base.
+Vou enviar duas coisas: fotos do meu rosto e uma foto base, que é uma foto minha ou um cenário sem nenhuma pessoa. Quero que você coloque a minha cabeça na cena, usando as fotos do meu rosto como referência. Mantenha o meu formato de rosto, olhos, nariz, boca, cabelo, barba e tom de pele, sem embelezar nem rejuvenescer. Não altere o corpo, a roupa, as mãos nem o fundo da foto base. Ajuste só a luz, a cor e o ângulo do pescoço para a cabeça ficar natural na cena. Entregue na mesma proporção da foto base.
 ```
 
 ### 4. Confira o resultado e ajuste uma coisa por vez
@@ -62,6 +62,6 @@ Baixe a versão final e guarde as suas fotos originais. Ao publicar, avise que a
 - Escreva no pedido o que não pode mudar: "meu cabelo é curto e grisalho, tenho barba rala" ajuda.
 - Tente uma foto base com a cabeça no mesmo ângulo da sua.
 - Se mesmo assim ficar estranho, tente outra ferramenta. Cada uma erra de um jeito.
-Oficina do BirutIA - material gratuito. Conferido em 27/10/2026. As ferramentas de IA mudam com frequência.
+Oficina do BirutIA - material gratuito. Conferido em 16/11/2026. As ferramentas de IA mudam com frequência.
 
 Quer automações para a sua empresa? O BirutIA e a MLM Produções podem ajudar. www.mlmproducoes.com.br

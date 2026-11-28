@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oito apps pagos que ganharam versão grátis e aberta · Oficina do BirutIA</title>
+  <meta name="description" content="Com a IA, recriar um programa ficou muito mais rápido. Veja oito alternativas abertas a ferramentas pagas como Figma, Word, Intercom e Superhuman, com o estágio de cada uma e como testar sem dor de cabeça.">
+  <meta name="theme-color" content="#1c1d20">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/cadastro.css">
+</head>
+<body>
+  <canvas id="fundo3d" aria-hidden="true"></canvas>
+  <div class="quadro" aria-hidden="true"></div>
+  <div class="pagina">
+    <header class="topo">
+      <a class="marca" href="./"><img src="img/biruta.png" alt="">Oficina do Birut<span class="ia">IA</span></a>
+      <nav aria-label="Principal">
+        <a href="./#materiais">Materiais</a>
+        <a href="./#como">O que oferecemos</a>
+        <a href="./#pedido">Contato</a>
+      </nav>
+    </header>
+    <main class="guia">
+      <a class="voltar" href="./">← Voltar para a página inicial</a>
+      <p class="migalha"><a href="./#materiais">Materiais</a> / Repositórios</p>
+      <h1>Oito apps pagos que ganharam versão grátis e aberta</h1>
+      <p class="lide">Com a IA, recriar um programa ficou muito mais rápido. Veja oito alternativas abertas a ferramentas pagas como Figma, Word, Intercom e Superhuman, com o estágio de cada uma e como testar sem dor de cabeça.</p>
+<p>A IA mudou a conta de quem cria programas: o que levava anos agora sai em meses, às vezes com o próprio Claude escrevendo boa parte do código. Resultado: ferramentas pagas famosas estão ganhando <strong>versões gratuitas e de código aberto</strong>, feitas do zero. Reunimos oito, conferimos cada repositório no GitHub e anotamos a licença e o estágio.</p>
+<p class="alerta"><strong>Não é pirataria.</strong> Nenhum desses projetos copia o código do original. São programas novos que fazem a mesma tarefa, como uma marca de refrigerante concorrente. Ainda assim, a maioria está em fase de testes.</p>
+<h2>Os oito</h2>
+<ul>
+<li><strong>FigCraft, no lugar do Figma</strong> (storytold/figcraft · Apache 2.0 · alfa): desenho de telas e protótipos, com componentes e auto layout. Funciona sem internet e sem conta.</li>
+<li><strong>WordCraft, GridCraft e DeckCraft, no lugar de Word, Excel e PowerPoint</strong> (projeto ArtCraft, storytold/artcraft · Apache 2.0 · alfa): texto, planilha e apresentação, abrindo arquivos .docx e .pptx. A planilha ainda está em ajuste.</li>
+<li><strong>Open Design</strong> (nexu-io/open-design · Apache 2.0): você descreve e ele cria vídeos animados e peças visuais, usando o seu agente (Claude Code, Codex, Cursor e outros).</li>
+<li><strong>Inbox Zero, no lugar do Superhuman</strong> (elie222/inbox-zero · licença própria): organiza a caixa do Gmail e do Outlook, rascunha respostas e cancela inscrições. Os recursos de IA são pagos na versão hospedada por eles.</li>
+<li><strong>Helpin, no lugar do Intercom</strong> (helpin-ai/helpin · licença própria · beta): atendimento ao cliente, central de ajuda e projetos no mesmo lugar, com agentes que respondem e você aprova.</li>
+<li><strong>MailCheap, no lugar do beehiiv</strong> (marclou/mailcheap · AGPL 3.0): newsletter em que você paga pelo e-mail enviado, não pelo tamanho da lista.</li>
+<li><strong>Novo launcher da Epic Games</strong> (launcher.epicgames.com · grátis, código fechado · prévia): a própria Epic refez o programa com IA. É grátis, mas não é aberto.</li>
+<li><strong>fortnite-launcher</strong> (ShizCalev/fortnite-launcher · GPL 3.0): atalho feito por um fã. A conta e o jogo continuam sendo da Epic.</li>
+</ul>
+<h2>Passo a passo para testar</h2>
+<section class="passo-guia"><span class="num" aria-hidden="true">1</span><h3>Comece pelos que têm instalador</h3>
+<p>FigCraft, os apps do ArtCraft, o Open Design e o launcher da Epic têm instalador pronto. Baixe <strong>só</strong> pela página de Releases do GitHub ou pelo site oficial.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">2</span><h3>Teste com arquivos de cópia</h3>
+<p>Abra uma cópia do documento, da planilha ou do layout. Programa em alfa pode perder formatação.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">3</span><h3>Deixe por último os que pedem servidor</h3>
+<p>Inbox Zero, Helpin e MailCheap funcionam melhor hospedados por você (com Docker ou Vercel). Siga o README de cada um, ou peça ajuda ao Claude:</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar com ajuda do Claude</p><p class="prompt-texto">Quero testar o [nome do app] do repositório [link do GitHub]. Leia o README, me diga o que preciso ter instalado no Windows, quanto pode custar para manter no ar e me guie um passo por vez. Não rode nada sem me mostrar antes.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">4</span><h3>Compare antes de cancelar qualquer assinatura</h3>
+<p>Use o original e a alternativa lado a lado por uma semana. Só cancele quando a versão grátis cobrir o que você realmente usa.</p>
+</section>
+<h2>Avisos</h2>
+<p class="alerta">Alfa e beta querem dizer "em teste": ótimo para conhecer e para projetos pessoais, arriscado para o trabalho com cliente.</p>
+<p class="alerta">"Grátis" nem sempre é zero: hospedar por conta própria pode ter custo de servidor, de envio de e-mail e da IA que você conectar.</p>
+<p class="alerta">Licenças "próprias" e a AGPL têm regras para quem revende ou oferece o programa como serviço. Leia antes de usar comercialmente.</p>
+<h2>Checklist final</h2>
+<ul>
+<li>[ ] Baixei só do link oficial</li>
+<li>[ ] Testei com arquivo de cópia</li>
+<li>[ ] Conferi a licença</li>
+<li>[ ] Comparei antes de cancelar o pago</li>
+</ul>
+<h2>Quem fez</h2>
+<p>FigCraft e ArtCraft (storytold), Open Design (nexu-io), Inbox Zero (Elie Steinbock), Helpin (helpin-ai), MailCheap (Marc Lou), launcher da Epic Games e fortnite-launcher (ShizCalev). Repositórios e licenças conferidos no GitHub em 28/11/2026. Curadoria da Oficina do BirutIA.</p>
+      <details class="formatos">
+        <summary><span class="fmt-k">Baixar o material</span><span class="fmt-abrir">Escolher o formato</span></summary>
+        <div class="fmt-corpo">
+          <div class="fmt-opcoes" role="radiogroup" aria-label="Formato do arquivo">
+            <label class="fmt-op"><input type="radio" name="fmt" value="pdf" checked data-href="apps-pagos-com-versao-gratis-aberta.pdf" data-nome="PDF" data-desc="Para ler e imprimir" data-material="Oito apps pagos que ganharam versão grátis e aberta (PDF)"><span>PDF</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="docx" data-href="apps-pagos-com-versao-gratis-aberta.docx" data-nome="Word" data-desc="Para editar" data-material="Oito apps pagos que ganharam versão grátis e aberta (Word)"><span>Word</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="md" data-href="apps-pagos-com-versao-gratis-aberta.md" data-nome=".md" data-desc="Para usar com IA" data-material="Oito apps pagos que ganharam versão grátis e aberta (.md)"><span>.md</span></label>
+          </div>
+          <div class="fmt-previa">
+            <span class="fmt-ico" data-ext="pdf"><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#e5322d"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">PDF</text></svg></span>
+            <span class="fmt-ico" data-ext="docx" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#2b6fd6"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">DOC</text></svg></span>
+            <span class="fmt-ico" data-ext="md" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#7c4df0"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">.MD</text></svg></span>
+            <div class="fmt-texto"><strong class="fmt-nome"></strong><span class="fmt-desc"></span></div>
+            <a class="btn btn-laranja fmt-baixar" href="apps-pagos-com-versao-gratis-aberta.pdf" download data-material="Oito apps pagos que ganharam versão grátis e aberta (PDF)">↓ Baixar <span>PDF</span></a>
+          </div>
+          <p class="fmt-nota" hidden><strong>O que é .md?</strong> É o Markdown: um arquivo de texto simples que o Claude, o ChatGPT e programas de notas, como o Obsidian, leem direto. Ideal para colar na IA ou guardar no seu cofre de notas.</p>
+        </div>
+      </details>
+      <a class="voltar voltar-fim" href="./">← Voltar para a página inicial</a>
+      <p class="nota-fonte">Conferido em 28/11/2026. As ferramentas de IA mudam com frequência.</p>
+    </main>
+    <footer class="rodape">
+      <img src="img/biruta.png" alt="">
+      <p class="aviso">Material feito pela Oficina do BirutIA, a partir do uso real na agência.</p>
+      <p>Oficina do BirutIA · feita com o Claude · <a href="privacidade.html">Privacidade</a></p>
+    </footer>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="js/fundo3d.js" defer></script>
+  <script src="js/pagina.js" defer></script>
+  <script src="js/cadastro.js" defer></script>
+  <script src="js/subir.js" defer></script>
+  <script src="js/formatos.js" defer></script>
+</body>
+</html>

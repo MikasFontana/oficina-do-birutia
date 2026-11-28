@@ -1,13 +1,6 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<!-- Google tag -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KJWLJTPC"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Oficina do BirutIA</title>
@@ -127,25 +120,24 @@
           <h2 id="t-materiais">Materiais</h2>
           <p class="contagem" id="contagem" aria-live="polite"></p>
         </div>
-        <div class="ferramentas">
-          <div class="busca">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20 L16 16"/></svg>
-            <input id="busca" type="search" placeholder="Buscar material" aria-label="Buscar material">
-          </div>
-          <div class="chips" role="group" aria-label="Filtrar por tipo">
-            <button class="chip" type="button" data-filtro="todos" aria-pressed="true">Todos</button>
-            <button class="chip" type="button" data-filtro="programas" aria-pressed="false">Programas</button>
-            <button class="chip" type="button" data-filtro="guias" aria-pressed="false">Guias</button>
-            <button class="chip" type="button" data-filtro="skills" aria-pressed="false">Skills</button>
-            <button class="chip" type="button" data-filtro="embreve" aria-pressed="false">Em breve</button>
-          </div>
-          <div class="chips" role="group" aria-label="Filtrar por plataforma">
-            <button class="chip chip-plat" type="button" data-filtro="plat-claude" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#d97757"><rect x="11" y="1.5" width="2" height="9.5" rx="1" transform="rotate(0 12 12)"/><rect x="11" y="1.5" width="2" height="9.5" rx="1" transform="rotate(30 12 12)"/><rect x="11" y="1.5" width="2" height="9.5" rx="1" transform="rotate(60 12 12)"/><rect x="11" y="1.5" width="2" height="9.5" rx="1" transform="rotate(90 12 12)"/><rect x="11" y="1.5" width="2" height="9.5" rx="1" transform="rotate(120 12 12)"/><rect x="11" y="1.5" width="2" height="9.5" rx="1" transform="rotate(150 12 12)"/><rect x="11" y="1.5" width="2" height="9.5" rx="1" transform="rotate(180 12 12)"/><rect x="11" y="1.5" width="2" height="9.5" rx="1" transform="rotate(210 12 12)"/><rect x="11" y="1.5" width="2" height="9.5" rx="1" transform="rotate(240 12 12)"/><rect x="11" y="1.5" width="2" height="9.5" rx="1" transform="rotate(270 12 12)"/><rect x="11" y="1.5" width="2" height="9.5" rx="1" transform="rotate(300 12 12)"/><rect x="11" y="1.5" width="2" height="9.5" rx="1" transform="rotate(330 12 12)"/></g></svg>Claude</button>
-            <button class="chip chip-plat" type="button" data-filtro="plat-chatgpt" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="7.2" y="2.6" width="9.6" height="18.8" rx="4.8" transform="rotate(0 12 12)"/><rect x="7.2" y="2.6" width="9.6" height="18.8" rx="4.8" transform="rotate(60 12 12)"/><rect x="7.2" y="2.6" width="9.6" height="18.8" rx="4.8" transform="rotate(120 12 12)"/></svg>ChatGPT</button>
-            <button class="chip chip-plat" type="button" data-filtro="plat-google" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75z"/></svg>Google</button>
-          </div>
-        </div>
+        <div class="vitrine" id="vitrine" aria-label="Destaques e prateleiras por tema"></div>
 
+        <div class="painel" id="todos">
+          <aside class="filtros" aria-label="Filtros">
+            <div class="busca">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20 L16 16"/></svg>
+              <input id="busca" type="search" placeholder="Buscar material" aria-label="Buscar material">
+            </div>
+            <details class="filtros-caixa" id="filtros-caixa" open>
+              <summary>Filtros</summary>
+              <fieldset><legend>Nível</legend><div id="f-nivel"></div></fieldset>
+              <fieldset><legend>Assunto</legend><div id="f-assunto"></div></fieldset>
+              <fieldset><legend>Tipo</legend><div id="f-tipo"></div></fieldset>
+              <button class="limpar-filtros" type="button" id="limpar-filtros">Limpar filtros</button>
+            </details>
+          </aside>
+          <div class="painel-lista">
+            <h3 class="painel-titulo">Todos os materiais</h3>
         <div class="vazio" id="vazio" hidden>
           <p>Nenhum material com essa busca.</p>
           <button class="btn btn-laranja" type="button" id="limpar">Ver todos os materiais</button>
@@ -153,11 +145,11 @@
 
         <ul class="grade" id="grade">
           <!--NOVOS-->
-          <li class="etiqueta t-tracejada bloqueada" data-cats="embreve guias " data-libera="2026-10-28T10:00" data-lancamento="2026-10-28T10:00" data-texto="sete projetos gratuitos para limpar e acelerar seus aparelhos repositórios windows, tv, celular e rede de casa: sete projetos abertos e gratuitos, com o link oficial, a licença, o risco e como desfazer cada um. faça backup antes e mude uma coisa por vez.">
+          <li class="etiqueta t-tracejada bloqueada" data-cats="embreve guias " data-libera="2026-10-28T10:00" data-lancamento="2026-10-28T10:00" data-texto="seis projetos gratuitos para limpar e acelerar seus aparelhos repositórios windows, tv, celular e rede de casa: seis projetos abertos e gratuitos, com o link oficial, a licença, o risco e como desfazer cada um. faça backup antes e mude uma coisa por vez.">
             <span class="furo" aria-hidden="true"></span>
             <p class="cat">Repositórios · Curadoria</p>
-            <h3>Sete projetos gratuitos para limpar e acelerar seus aparelhos</h3>
-            <div class="conteudo-borrado" aria-hidden="true"><p>Windows, TV, celular e rede de casa: sete projetos abertos e gratuitos, com o link oficial, a licença, o risco e como desfazer cada um. Faça backup antes e mude uma coisa por vez.</p></div>
+            <h3>Seis projetos gratuitos para limpar e acelerar seus aparelhos</h3>
+            <div class="conteudo-borrado" aria-hidden="true"><p>Windows, TV, celular e rede de casa: seis projetos abertos e gratuitos, com o link oficial, a licença, o risco e como desfazer cada um. Faça backup antes e mude uma coisa por vez.</p></div>
             <div class="acoes"><a class="btn btn-escuro" href="sete-projetos-para-limpar-seus-aparelhos.html">Ler o guia</a></div>
             <div class="cadeado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><strong>Em breve</strong><span class="regressiva">Libera em 28 de out, 10h</span></div></div>
           </li>
@@ -673,11 +665,11 @@
             <div class="acoes"><a class="btn btn-escuro" href="times-de-agentes-quatro-papeis.html">Ler o guia</a></div>
             <div class="cadeado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><strong>Em breve</strong><span class="regressiva">Libera em 18 de nov, 18h</span></div></div>
           </li>
-          <li class="etiqueta t-tracejada bloqueada" data-cats="embreve guias " data-libera="2026-11-19T10:00" data-lancamento="2026-11-19T10:00" data-texto="whatsapp conectado ao claude (cuidados primeiro) outras um projeto aberto e não oficial liga o whatsapp ao claude desktop. entenda os riscos antes de qualquer instalação e veja um uso mínimo, só de leitura.">
+          <li class="etiqueta t-tracejada bloqueada" data-cats="embreve guias " data-libera="2026-11-19T10:00" data-lancamento="2026-11-19T10:00" data-texto="whatsapp conectado ao claude (cuidados primeiro) outras não recomendamos para o dia a dia: um projeto aberto e não oficial liga o whatsapp ao claude desktop, com risco de bloqueio da conta e de privacidade. entenda os riscos e, se mesmo assim quiser testar, veja um uso mínimo, só de leitura.">
             <span class="furo" aria-hidden="true"></span>
             <p class="cat">Outras · Curadoria</p>
             <h3>WhatsApp conectado ao Claude (cuidados primeiro)</h3>
-            <div class="conteudo-borrado" aria-hidden="true"><p>Um projeto aberto e não oficial liga o WhatsApp ao Claude Desktop. Entenda os riscos antes de qualquer instalação e veja um uso mínimo, só de leitura.</p></div>
+            <div class="conteudo-borrado" aria-hidden="true"><p>Não recomendamos para o dia a dia: um projeto aberto e não oficial liga o WhatsApp ao Claude Desktop, com risco de bloqueio da conta e de privacidade. Entenda os riscos e, se mesmo assim quiser testar, veja um uso mínimo, só de leitura.</p></div>
             <div class="acoes"><a class="btn btn-escuro" href="whatsapp-conectado-ao-claude-cuidados-primeiro.html">Ler o guia</a></div>
             <div class="cadeado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><strong>Em breve</strong><span class="regressiva">Libera em 19 de nov, 10h</span></div></div>
           </li>
@@ -801,21 +793,92 @@
             <div class="acoes"><a class="btn btn-escuro" href="som-para-os-seus-videos-no-claude.html">Ler o guia</a></div>
             <div class="cadeado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><strong>Em breve</strong><span class="regressiva">Libera em 24 de nov, 10h</span></div></div>
           </li>
-          <li class="etiqueta t-roxo" data-cats="guias plat-chatgpt" data-lancamento="2026-10-28T00:10" data-texto="seu rosto em outra foto com ia, usando só as suas fotos chatgpt como pedir à ia para colocar o seu rosto em outra foto (outra roupa, outro cenário, outro corpo) mantendo as suas características, com pedidos prontos e as regras de uso responsável.">
+          <li class="etiqueta t-tracejada bloqueada" data-cats="embreve guias plat-claude" data-libera="2026-11-29T10:00" data-lancamento="2026-11-29T10:00" data-texto="cada tarefa no modelo certo do claude claude haiku, sonnet ou opus? uma regra simples para escolher o modelo conforme a tarefa e fazer o seu limite de uso durar a semana inteira.">
+            <span class="furo" aria-hidden="true"></span>
+            <p class="cat">Claude · Passo a passo</p>
+            <h3>Cada tarefa no modelo certo do Claude</h3>
+            <div class="conteudo-borrado" aria-hidden="true"><p>Haiku, Sonnet ou Opus? Uma regra simples para escolher o modelo conforme a tarefa e fazer o seu limite de uso durar a semana inteira.</p></div>
+            <div class="acoes"><a class="btn btn-escuro" href="cada-tarefa-no-modelo-certo.html">Ler o guia</a></div>
+            <div class="cadeado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><strong>Em breve</strong><span class="regressiva">Libera em 29 de nov, 10h</span></div></div>
+          </li>
+          <li class="etiqueta t-tracejada bloqueada" data-cats="embreve guias " data-libera="2026-11-29T18:00" data-lancamento="2026-11-29T18:00" data-texto="cursos grátis da anthropic, a empresa do claude cursos a claude academy tem 29 cursos, do uso no dia a dia ao claude code. veja por onde começar conforme o seu nível e como estudar mesmo sem saber inglês.">
+            <span class="furo" aria-hidden="true"></span>
+            <p class="cat">Cursos · Curadoria</p>
+            <h3>Cursos grátis da Anthropic, a empresa do Claude</h3>
+            <div class="conteudo-borrado" aria-hidden="true"><p>A Claude Academy tem 29 cursos, do uso no dia a dia ao Claude Code. Veja por onde começar conforme o seu nível e como estudar mesmo sem saber inglês.</p></div>
+            <div class="acoes"><a class="btn btn-escuro" href="cursos-gratis-da-anthropic.html">Ler o guia</a></div>
+            <div class="cadeado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><strong>Em breve</strong><span class="regressiva">Libera em 29 de nov, 18h</span></div></div>
+          </li>
+          <li class="etiqueta t-tracejada bloqueada" data-cats="embreve guias plat-claude" data-libera="2026-11-30T10:00" data-lancamento="2026-11-30T10:00" data-texto="pensar junto com a ia, em vez de pedir a resposta pronta claude um jeito de conversar com a ia para resolver problemas difíceis, estudar e planejar: você conduz, ela questiona, testa e aponta falhas. funciona no claude, no gemini e no chatgpt.">
+            <span class="furo" aria-hidden="true"></span>
+            <p class="cat">Claude · Passo a passo</p>
+            <h3>Pensar junto com a IA, em vez de pedir a resposta pronta</h3>
+            <div class="conteudo-borrado" aria-hidden="true"><p>Um jeito de conversar com a IA para resolver problemas difíceis, estudar e planejar: você conduz, ela questiona, testa e aponta falhas. Funciona no Claude, no Gemini e no ChatGPT.</p></div>
+            <div class="acoes"><a class="btn btn-escuro" href="pensar-junto-com-a-ia.html">Ler o guia</a></div>
+            <div class="cadeado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><strong>Em breve</strong><span class="regressiva">Libera em 30 de nov, 10h</span></div></div>
+          </li>
+          <li class="etiqueta t-tracejada bloqueada" data-cats="embreve guias plat-claude" data-libera="2026-11-30T18:00" data-lancamento="2026-11-30T18:00" data-texto="um time de youtube dentro do claude code claude code onze skills abertas que escrevem roteiro, gancho, título, capítulos, descrição e shorts no claude code. instalamos, testamos e mostramos por onde começar.">
+            <span class="furo" aria-hidden="true"></span>
+            <p class="cat">Claude Code · Passo a passo</p>
+            <h3>Um time de YouTube dentro do Claude Code</h3>
+            <div class="conteudo-borrado" aria-hidden="true"><p>Onze skills abertas que escrevem roteiro, gancho, título, capítulos, descrição e Shorts no Claude Code. Instalamos, testamos e mostramos por onde começar.</p></div>
+            <div class="acoes"><a class="btn btn-escuro" href="youtube-agent-skill-no-claude-code.html">Ler o guia</a></div>
+            <div class="cadeado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><strong>Em breve</strong><span class="regressiva">Libera em 30 de nov, 18h</span></div></div>
+          </li>
+          <li class="etiqueta t-tracejada bloqueada" data-cats="embreve guias plat-claude" data-libera="2026-12-01T10:00" data-lancamento="2026-12-01T10:00" data-texto="craft anything: estudar um programa e criar o seu com o claude code claude code um projeto aberto que observa um site, app ou jogo, pede ao claude code uma versão nova e compara o resultado com o original. veja como instalar, os dois modos e onde termina o uso responsável.">
+            <span class="furo" aria-hidden="true"></span>
+            <p class="cat">Claude Code · Passo a passo</p>
+            <h3>Craft Anything: estudar um programa e criar o seu com o Claude Code</h3>
+            <div class="conteudo-borrado" aria-hidden="true"><p>Um projeto aberto que observa um site, app ou jogo, pede ao Claude Code uma versão nova e compara o resultado com o original. Veja como instalar, os dois modos e onde termina o uso responsável.</p></div>
+            <div class="acoes"><a class="btn btn-escuro" href="craft-anything-recriar-com-o-claude-code.html">Ler o guia</a></div>
+            <div class="cadeado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><strong>Em breve</strong><span class="regressiva">Libera em 1 de dez, 10h</span></div></div>
+          </li>
+          <li class="etiqueta t-tracejada bloqueada" data-cats="embreve guias " data-libera="2026-12-01T18:00" data-lancamento="2026-12-01T18:00" data-texto="formatos de carrossel que fazem a pessoa deslizar até o fim design e vídeo antes do texto, escolha o formato. seis estruturas de carrossel para instagram e linkedin, o papel de cada lâmina e um pedido pronto para a ia montar o rascunho.">
+            <span class="furo" aria-hidden="true"></span>
+            <p class="cat">Design e vídeo · Passo a passo</p>
+            <h3>Formatos de carrossel que fazem a pessoa deslizar até o fim</h3>
+            <div class="conteudo-borrado" aria-hidden="true"><p>Antes do texto, escolha o formato. Seis estruturas de carrossel para Instagram e LinkedIn, o papel de cada lâmina e um pedido pronto para a IA montar o rascunho.</p></div>
+            <div class="acoes"><a class="btn btn-escuro" href="formatos-de-carrossel-que-prendem.html">Ler o guia</a></div>
+            <div class="cadeado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><strong>Em breve</strong><span class="regressiva">Libera em 1 de dez, 18h</span></div></div>
+          </li>
+          <li class="etiqueta t-tracejada bloqueada" data-cats="embreve guias " data-libera="2026-12-02T10:00" data-lancamento="2026-12-02T10:00" data-texto="uma busca no google maps vira planilha de contatos repositórios um programa aberto transforma uma busca como &quot;dentista em curitiba&quot; em uma planilha com nome, telefone, site e avaliação. veja como rodar, como pedir pelo claude code e as regras da lgpd para não virar spam.">
+            <span class="furo" aria-hidden="true"></span>
+            <p class="cat">Repositórios · Passo a passo</p>
+            <h3>Uma busca no Google Maps vira planilha de contatos</h3>
+            <div class="conteudo-borrado" aria-hidden="true"><p>Um programa aberto transforma uma busca como &quot;dentista em Curitiba&quot; em uma planilha com nome, telefone, site e avaliação. Veja como rodar, como pedir pelo Claude Code e as regras da LGPD para não virar spam.</p></div>
+            <div class="acoes"><a class="btn btn-escuro" href="google-maps-vira-lista-de-contatos.html">Ler o guia</a></div>
+            <div class="cadeado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><strong>Em breve</strong><span class="regressiva">Libera em 2 de dez, 10h</span></div></div>
+          </li>
+          <li class="etiqueta t-tracejada bloqueada" data-cats="embreve guias " data-libera="2026-12-02T18:00" data-lancamento="2026-12-02T18:00" data-texto="hypit: a estrutura de um vídeo viral, com o seu conteúdo design e vídeo uma skill aberta para o claude code que lê um vídeo de referência e monta o mesmo ritmo de cortes, legendas e efeitos para o seu produto. veja como instalar, quanto custa e onde está o limite do direito de imagem.">
+            <span class="furo" aria-hidden="true"></span>
+            <p class="cat">Design e vídeo · Passo a passo</p>
+            <h3>Hypit: a estrutura de um vídeo viral, com o seu conteúdo</h3>
+            <div class="conteudo-borrado" aria-hidden="true"><p>Uma skill aberta para o Claude Code que lê um vídeo de referência e monta o mesmo ritmo de cortes, legendas e efeitos para o seu produto. Veja como instalar, quanto custa e onde está o limite do direito de imagem.</p></div>
+            <div class="acoes"><a class="btn btn-escuro" href="hypit-estrutura-de-video-viral.html">Ler o guia</a></div>
+            <div class="cadeado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><strong>Em breve</strong><span class="regressiva">Libera em 2 de dez, 18h</span></div></div>
+          </li>
+          <li class="etiqueta t-roxo" data-cats="guias" data-lancamento="2026-11-28T21:00" data-texto="oito apps pagos que ganharam versão grátis e aberta repositórios com a ia, recriar um programa ficou muito mais rápido. veja oito alternativas abertas a ferramentas pagas como figma, word, intercom e superhuman, com o estágio de cada uma e como testar sem dor de cabeça.">
+            <span class="furo" aria-hidden="true"></span><span class="selo">Novo</span>
+            <p class="cat">Repositórios · Curadoria</p>
+            <h3>Oito apps pagos que ganharam versão grátis e aberta</h3>
+            <p>Com a IA, recriar um programa ficou muito mais rápido. Veja oito alternativas abertas a ferramentas pagas como Figma, Word, Intercom e Superhuman, com o estágio de cada uma e como testar sem dor de cabeça.</p>
+            <div class="acoes"><a class="btn btn-escuro" href="apps-pagos-com-versao-gratis-aberta.html">Ler o guia</a></div>
+          </li>
+          <li class="etiqueta t-laranja" data-cats="guias plat-chatgpt" data-lancamento="2026-10-28T00:10" data-texto="seu rosto em outra foto com ia, usando só as suas fotos chatgpt como pedir à ia para colocar o seu rosto em outra foto sua ou em um cenário sem pessoas (outra roupa, outro lugar), mantendo as suas características, com pedidos prontos e as regras de uso responsável.">
             <span class="furo" aria-hidden="true"></span><span class="selo">Novo</span>
             <p class="cat">ChatGPT · Passo a passo</p>
             <h3>Seu rosto em outra foto com IA, usando só as suas fotos</h3>
-            <p>Como pedir à IA para colocar o seu rosto em outra foto (outra roupa, outro cenário, outro corpo) mantendo as suas características, com pedidos prontos e as regras de uso responsável.</p>
+            <p>Como pedir à IA para colocar o seu rosto em outra foto sua ou em um cenário sem pessoas (outra roupa, outro lugar), mantendo as suas características, com pedidos prontos e as regras de uso responsável.</p>
             <div class="acoes"><a class="btn btn-escuro" href="seu-rosto-em-outra-foto-com-ia.html">Ler o guia</a></div>
           </li>
-          <li class="etiqueta t-laranja" data-cats="guias plat-claude" data-lancamento="2026-10-27T23:30" data-texto="equipes de skills grátis para o seu claude: marketing, redes, design, finanças e jurídico claude code seis pacotes de skills gratuitos, com o autor, a licença e o comando certo de cada um, e um primeiro pedido nosso para testar. aqui você só aponta para a fonte: nada é copiado.">
+          <li class="etiqueta t-roxo" data-cats="guias plat-claude" data-lancamento="2026-10-27T23:30" data-texto="equipes de skills grátis para o seu claude: marketing, redes, design, finanças e jurídico claude code seis pacotes de skills gratuitos, com o autor, a licença e o comando certo de cada um, e um primeiro pedido nosso para testar. aqui você só aponta para a fonte: nada é copiado.">
             <span class="furo" aria-hidden="true"></span><span class="selo">Novo</span>
             <p class="cat">Claude Code · Curadoria</p>
             <h3>Equipes de skills grátis para o seu Claude: marketing, redes, design, finanças e jurídico</h3>
             <p>Seis pacotes de skills gratuitos, com o autor, a licença e o comando certo de cada um, e um primeiro pedido nosso para testar. Aqui você só aponta para a fonte: nada é copiado.</p>
             <div class="acoes"><a class="btn btn-escuro" href="equipes-de-skills-para-o-claude.html">Ler o guia</a></div>
           </li>
-          <li class="etiqueta t-roxo" data-cats="guias plat-claude" data-lancamento="2026-10-27T23:00" data-texto="limpe a sua tv e troque a tela inicial com o claude code claude code tire anúncios e apps que pesam da sua tv com android tv ou google tv e instale uma tela inicial limpa, com backup e caminho de volta. inclui o que fazer em samsung, lg e roku.">
+          <li class="etiqueta t-laranja" data-cats="guias plat-claude" data-lancamento="2026-10-27T23:00" data-texto="limpe a sua tv e troque a tela inicial com o claude code claude code tire anúncios e apps que pesam da sua tv com android tv ou google tv e instale uma tela inicial limpa, com backup e caminho de volta. inclui o que fazer em samsung, lg e roku.">
             <span class="furo" aria-hidden="true"></span><span class="selo">Novo</span>
             <p class="cat">Claude Code · Passo a passo</p>
             <h3>Limpe a sua TV e troque a tela inicial com o Claude Code</h3>
@@ -1061,6 +1124,13 @@
             <div class="conteudo-borrado" aria-hidden="true"><p>Skills prontas para o seu Claude Code, com tutorial em português e guia completo em PDF.</p></div>
             <div class="cadeado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><strong>Em breve</strong><span class="regressiva">Data a definir</span></div></div>
           </li>
+          <li class="etiqueta t-tracejada bloqueada" data-cats="embreve geral" data-texto="em breve whatsapp automático com o wa-akg repositórios">
+            <span class="furo" aria-hidden="true"></span>
+            <p class="cat">Repositórios · Curadoria</p>
+            <h3>WhatsApp automático com o WA-AKG</h3>
+            <div class="conteudo-borrado" aria-hidden="true"><p>Skills prontas para o seu Claude Code, com tutorial em português e guia completo em PDF.</p></div>
+            <div class="cadeado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><strong>Em breve</strong><span class="regressiva">Data a definir</span></div></div>
+          </li>
           <li class="etiqueta t-tracejada bloqueada" data-cats="embreve claude-code plat-claude" data-texto="em breve claude-code plat-claude Seu assistente pessoal com skills, memória e voz">
             <span class="furo" aria-hidden="true"></span>
             <p class="cat">Claude Code · guia+video</p>
@@ -1105,6 +1175,9 @@
             <p>Sai em um próximo vídeo. O pedido pode ser o seu: comente no vídeo.</p>
           </li>
         </ul>
+            <button class="btn btn-linha mais" type="button" id="mais" hidden>Mostrar mais</button>
+          </div>
+        </div>
       </section>
 
       <section class="secao" id="como" aria-labelledby="t-como">

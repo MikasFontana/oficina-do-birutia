@@ -8,6 +8,7 @@ var LINK_FORMULARIO = "https://docs.google.com/forms/d/e/1FAIpQLSeSofeChquem0vQq
 
 (function () {
   var grade = document.getElementById("grade");
+  var abrirNoPainel = null;
   if (grade) {
     // cartões com cadeado: liberam sozinhos na data (?hoje=AAAA-MM-DD simula um dia)
     var q = /[?&]hoje=(\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2})?)/.exec(location.search);
@@ -48,9 +49,7 @@ var LINK_FORMULARIO = "https://docs.google.com/forms/d/e/1FAIpQLSeSofeChquem0vQq
       e.preventDefault();
       var li = postit._li;
       if (!li) return;
-      var todos = document.querySelector('.chip[data-filtro="todos"]');
-      if (todos) todos.click();
-      if (busca && busca.value) { busca.value = ""; busca.dispatchEvent(new Event("input")); }
+      if (abrirNoPainel) abrirNoPainel();
       setTimeout(function () {
         li.scrollIntoView({ behavior: "smooth", block: "center" });
         li.classList.add("destaque-vermelho");
@@ -122,45 +121,152 @@ var LINK_FORMULARIO = "https://docs.google.com/forms/d/e/1FAIpQLSeSofeChquem0vQq
     atualizar();
     setInterval(atualizar, 30000);
     var itens = Array.prototype.slice.call(grade.children);
-    var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
     var busca = document.getElementById("busca");
     var vazio = document.getElementById("vazio");
     var contagem = document.getElementById("contagem");
-    var filtro = "todos";
-
-    var sem = function (t) {
-      return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    var maisBtn = document.getElementById("mais");
+    var POR_PAGINA = 24, limite = POR_PAGINA;
+    var sem = function (t) { return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); };
+    var assuntoDe = function (li) { var c = li.querySelector(".cat"); return c ? c.textContent.split("·")[0].trim() : "Outras"; };
+    // ponytail: nível adivinhado pelo título e pelo assunto; se errar muito, virar campo "nivel:" no guia
+    var nivelDe = function (li) {
+      var t = sem(li.querySelector("h3").textContent + " " + assuntoDe(li));
+      if (/seu primeir|primeira |primeiro dia|curso|gratis do google|tres ajustes|jeitos de pedir|estudar|ensine|modelo certo|pensar junto|aula/.test(t)) return "Começando";
+      if (/claude code|repositorio|programa|skill|plugin|mcp|agente|github|codigo|app |site|api/.test(t)) return "Quero criar";
+      return "Já uso";
     };
-
+    var tipoDe = function (li) {
+      var c = li.getAttribute("data-cats") || "";
+      if (c.indexOf("embreve") !== -1) return "Em breve";
+      if (c.indexOf("programas") !== -1) return "Programas";
+      if (c.indexOf("skills") !== -1) return "Skills";
+      return "Guias";
+    };
+    itens.forEach(function (li) { li._nivel = nivelDe(li); li._assunto = assuntoDe(li); li._tipo = tipoDe(li); });
+    var escolhidos = { nivel: [], assunto: [], tipo: [] };
     var aplicar = function () {
       var q = sem(busca.value.trim());
-      var visiveis = 0;
-      itens.forEach(function (li) {
-        var cats = li.getAttribute("data-cats") || "";
+      var achados = 0;
+      Array.prototype.forEach.call(grade.children, function (li) {
+        li._tipo = tipoDe(li); // muda quando um guia abre
         var texto = sem((li.getAttribute("data-texto") || "") + " " + li.textContent);
-        var ok = (filtro === "todos" || cats.indexOf(filtro) !== -1) && (!q || texto.indexOf(q) !== -1);
-        li.hidden = !ok;
-        if (ok) visiveis++;
+        var ok = ["nivel", "assunto", "tipo"].every(function (k) { return !escolhidos[k].length || escolhidos[k].indexOf(li["_" + k]) !== -1; }) && (!q || texto.indexOf(q) !== -1);
+        if (ok) achados++;
+        li.hidden = !ok || achados > limite;
       });
-      vazio.hidden = visiveis !== 0;
-      contagem.textContent = visiveis === 1 ? "1 material" : visiveis + " materiais";
+      vazio.hidden = achados !== 0;
+      maisBtn.hidden = achados <= limite;
+      maisBtn.textContent = "Mostrar mais (" + (achados - limite) + ")";
+      contagem.textContent = achados === 1 ? "1 material" : achados + " materiais";
     };
-
-    chips.forEach(function (c) {
-      c.addEventListener("click", function () {
-        filtro = c.getAttribute("data-filtro");
-        chips.forEach(function (x) { x.setAttribute("aria-pressed", x === c ? "true" : "false"); });
-        aplicar();
+    var grupo = function (id, chave, valores) {
+      var caixa = document.getElementById(id);
+      valores.forEach(function (v) {
+        var n = itens.filter(function (li) { return li["_" + chave] === v; }).length;
+        if (!n) return;
+        var l = document.createElement("label");
+        l.className = "opcao";
+        l.innerHTML = '<input type="checkbox"><span></span><em></em>';
+        var c = l.querySelector("input");
+        c.value = v;
+        c.setAttribute("data-chave", chave);
+        l.querySelector("span").textContent = v;
+        l.querySelector("em").textContent = n;
+        c.addEventListener("change", function () {
+          var lista = escolhidos[chave], i = lista.indexOf(v);
+          if (c.checked && i === -1) lista.push(v);
+          if (!c.checked && i !== -1) lista.splice(i, 1);
+          limite = POR_PAGINA; aplicar();
+        });
+        caixa.appendChild(l);
       });
-    });
-    busca.addEventListener("input", aplicar);
-    document.getElementById("limpar").addEventListener("click", function () {
+    };
+    var assuntos = [];
+    itens.forEach(function (li) { if (assuntos.indexOf(li._assunto) === -1) assuntos.push(li._assunto); });
+    assuntos.sort(function (a, b) { return a.localeCompare(b, "pt"); });
+    grupo("f-nivel", "nivel", ["Começando", "Já uso", "Quero criar"]);
+    grupo("f-assunto", "assunto", assuntos);
+    grupo("f-tipo", "tipo", ["Guias", "Programas", "Skills", "Em breve"]);
+    if (window.matchMedia("(max-width: 900px)").matches) document.getElementById("filtros-caixa").open = false;
+
+    var limpar = function () {
       busca.value = "";
-      filtro = "todos";
-      chips.forEach(function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-filtro") === "todos" ? "true" : "false"); });
+      escolhidos = { nivel: [], assunto: [], tipo: [] };
+      Array.prototype.forEach.call(document.querySelectorAll(".filtros input[type=checkbox]"), function (c) { c.checked = false; });
+      limite = POR_PAGINA; aplicar();
+    };
+    var filtrarAssunto = function (assunto) {
+      limpar();
+      Array.prototype.forEach.call(document.querySelectorAll('.filtros input[data-chave="assunto"]'), function (c) {
+        if (c.value === assunto) { c.checked = true; escolhidos.assunto.push(assunto); }
+      });
       aplicar();
-    });
+      document.getElementById("todos").scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    maisBtn.addEventListener("click", function () { limite += POR_PAGINA; aplicar(); });
+    busca.addEventListener("input", function () { limite = POR_PAGINA; aplicar(); });
+    document.getElementById("limpar").addEventListener("click", limpar);
+    document.getElementById("limpar-filtros").addEventListener("click", limpar);
+    abrirNoPainel = function () { limpar(); limite = itens.length; aplicar(); };
+
+    // vitrine: o lançamento mais novo em destaque e uma prateleira por assunto
+    var vitrine = document.getElementById("vitrine");
+    var linkDe = function (li) { var a = li.querySelector(".acoes a[href]"); return a ? a.getAttribute("href") : null; };
+    var fechado = function (li) { return li.classList.contains("bloqueada"); };
+    var mini = function (li, i) {
+      var a = document.createElement(linkDe(li) && !fechado(li) ? "a" : "div");
+      a.className = "mini " + (fechado(li) ? "mini-fechado" : i % 2 ? "mini-laranja" : "mini-roxo");
+      if (a.tagName === "A") a.href = linkDe(li);
+      a.innerHTML = '<span class="mini-cat"></span><strong></strong><span class="mini-tempo"></span>';
+      a.querySelector(".mini-cat").textContent = li.querySelector(".cat").textContent;
+      a.querySelector("strong").textContent = li.querySelector("h3").textContent;
+      var r = li.querySelector(".regressiva");
+      a.querySelector(".mini-tempo").textContent = fechado(li) && r ? r.textContent : "";
+      return a;
+    };
+    var prateleira = function (titulo, lista, assunto) {
+      if (!lista.length) return;
+      var s = document.createElement("section");
+      s.className = "prateleira";
+      s.innerHTML = '<div class="prat-topo"><h3></h3></div><div class="prat-trilho"></div>';
+      s.querySelector("h3").textContent = titulo;
+      if (assunto) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "ver-todos"; b.textContent = "Ver todos (" + lista.length + ") →";
+        b.addEventListener("click", function () { filtrarAssunto(assunto); });
+        s.querySelector(".prat-topo").appendChild(b);
+      }
+      var trilho = s.querySelector(".prat-trilho");
+      lista.slice(0, 12).forEach(function (li, i) { trilho.appendChild(mini(li, i)); });
+      vitrine.appendChild(s);
+    };
+    var montarVitrine = function () {
+      vitrine.innerHTML = "";
+      var lanc = function (li) { return Date.parse(li.getAttribute("data-lancamento") || "") || 0; };
+      var recentes = itens.filter(function (li) { return !fechado(li) && linkDe(li); }).sort(function (a, b) { return lanc(b) - lanc(a); });
+      var topo = recentes[0];
+      if (topo) {
+        var d = document.createElement("a");
+        d.className = "destaque";
+        d.href = linkDe(topo);
+        d.innerHTML = '<span class="destaque-selo">Saiu agora</span><span class="mini-cat"></span><strong></strong><p></p><span class="btn btn-laranja">Ler o guia</span>';
+        d.querySelector(".mini-cat").textContent = topo.querySelector(".cat").textContent;
+        d.querySelector("strong").textContent = topo.querySelector("h3").textContent;
+        var resumo = topo.querySelector("h3 ~ p:not(.nota):not(.sub-card)");
+        d.querySelector("p").textContent = resumo ? resumo.textContent : "";
+        vitrine.appendChild(d);
+      }
+      prateleira("Lançamentos", recentes.slice(1));
+      var proximos = itens.filter(function (li) { return fechado(li) && li.hasAttribute("data-libera") && Date.parse(li.getAttribute("data-libera")) > agoraMs(); })
+        .sort(function (a, b) { return Date.parse(a.getAttribute("data-libera")) - Date.parse(b.getAttribute("data-libera")); });
+      prateleira("Vem aí", proximos);
+      assuntos.forEach(function (as) {
+        prateleira(as, recentes.filter(function (li) { return li._assunto === as; }), as);
+      });
+    };
+    montarVitrine();
     aplicar();
+    setInterval(function () { montarVitrine(); aplicar(); }, 60000);
   }
 
   // botão "Copiar pedido"

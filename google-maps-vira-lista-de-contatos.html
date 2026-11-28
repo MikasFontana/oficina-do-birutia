@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uma busca no Google Maps vira planilha de contatos · Oficina do BirutIA</title>
+  <meta name="description" content="Um programa aberto transforma uma busca como &quot;dentista em Curitiba&quot; em uma planilha com nome, telefone, site e avaliação. Veja como rodar, como pedir pelo Claude Code e as regras da LGPD para não virar spam.">
+  <meta name="theme-color" content="#1c1d20">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/cadastro.css">
+</head>
+<body>
+  <canvas id="fundo3d" aria-hidden="true"></canvas>
+  <div class="quadro" aria-hidden="true"></div>
+  <div class="pagina">
+    <header class="topo">
+      <a class="marca" href="./"><img src="img/biruta.png" alt="">Oficina do Birut<span class="ia">IA</span></a>
+      <nav aria-label="Principal">
+        <a href="./#materiais">Materiais</a>
+        <a href="./#como">O que oferecemos</a>
+        <a href="./#pedido">Contato</a>
+      </nav>
+    </header>
+    <main class="guia">
+      <a class="voltar" href="./">← Voltar para a página inicial</a>
+      <p class="migalha"><a href="./#materiais">Materiais</a> / Repositórios</p>
+      <h1>Uma busca no Google Maps vira planilha de contatos</h1>
+      <p class="lide">Um programa aberto transforma uma busca como &quot;dentista em Curitiba&quot; em uma planilha com nome, telefone, site e avaliação. Veja como rodar, como pedir pelo Claude Code e as regras da LGPD para não virar spam.</p>
+<p>Quem vende serviço para empresas locais conhece a rotina: abrir o Google Maps, procurar "academia no meu bairro" e anotar um por um. O <strong>Google Maps Scraper</strong> (GitHub <strong>gosom/google-maps-scraper</strong>, licença MIT) faz isso por você: percorre os resultados de uma busca e salva cada empresa em uma planilha, com <strong>nome, telefone, endereço, site, horário e avaliação</strong>.</p>
+<p class="alerta">Planilha de contatos não é licença para disparo em massa. A parte mais importante deste guia é a dos cuidados.</p>
+<h2>Do que você precisa</h2>
+<ul>
+<li><strong>Docker</strong> instalado (é o jeito mais fácil de rodar o programa).</li>
+<li>Para pedir pelo Claude: o <strong>Claude Code</strong> e o <strong>Node.js</strong>.</li>
+</ul>
+<h2>Passo a passo</h2>
+<section class="passo-guia"><span class="num" aria-hidden="true">1</span><h3>Escreva as buscas</h3>
+<p>Crie um arquivo de texto com uma busca por linha, por exemplo <code>dentista em Curitiba</code>.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">2</span><h3>Rode pelo Claude Code (o caminho mais fácil)</h3>
+<p>O README tem uma skill pronta para agentes. Instale com:</p>
+<p><code>`</code></p>
+<p>npx skills add gosom/google-maps-scraper</p>
+<p><code>`</code></p>
+<p>Depois peça em português:</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Primeira lista</p><p class="prompt-texto">Use a skill do google-maps-scraper para buscar "[tipo de empresa] em [cidade]", com profundidade 1 e sem coletar e-mails. Salve o CSV na pasta leads e me diga quantas empresas vieram, quantas têm site e quantas têm avaliação abaixo de 4.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">3</span><h3>Ou use a tela no navegador</h3>
+<p>O programa tem uma interface local. Peça ao Claude para rodar o comando do README com Docker e depois abra <code>http://localhost:8080</code>.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">4</span><h3>Filtre quem mais precisa de você</h3>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Separar oportunidades</p><p class="prompt-texto">Abra o CSV da pasta leads e separe as empresas sem site e as com avaliação abaixo de 4. Para cada uma, escreva uma linha sobre o que eu poderia oferecer, citando algo real dela (o site, as avaliações). Não escreva mensagens de disparo.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">5</span><h3>Contato um por um</h3>
+<p>Uma mensagem por empresa, personalizada, com saída fácil ("se não fizer sentido, é só me avisar que não mando mais"). Anote quem pediu para não receber.</p>
+</section>
+<h2>Avisos</h2>
+<p class="alerta"><strong>LGPD:</strong> dado de empresa também é protegido quando identifica uma pessoa (o celular do dono, um e-mail com nome). Use só para contato comercial legítimo e apague quem pedir.</p>
+<p class="alerta"><strong>Termos do Google:</strong> coletar dados do Maps de forma automática pode ir contra os termos de uso do Google. A licença MIT cobre o código, não o uso dos dados.</p>
+<p class="alerta"><strong>Nada de spam:</strong> envio em massa sem consentimento queima o seu número de WhatsApp e o seu domínio de e-mail.</p>
+<p class="alerta">A opção de coletar e-mails vem desligada. Pense duas vezes antes de ligar.</p>
+<h2>Checklist final</h2>
+<ul>
+<li>[ ] Rodei no meu computador</li>
+<li>[ ] Filtrei antes de contatar</li>
+<li>[ ] Escrevi uma mensagem por empresa</li>
+<li>[ ] Anotei quem pediu para sair</li>
+</ul>
+<h2>Quem fez</h2>
+<p>Google Maps Scraper de gosom (github.com/gosom/google-maps-scraper, licença MIT), conferido no GitHub em 28/11/2026. Guia escrito pela Oficina do BirutIA. Este guia é informativo e não substitui orientação jurídica.</p>
+      <details class="formatos">
+        <summary><span class="fmt-k">Baixar o material</span><span class="fmt-abrir">Escolher o formato</span></summary>
+        <div class="fmt-corpo">
+          <div class="fmt-opcoes" role="radiogroup" aria-label="Formato do arquivo">
+            <label class="fmt-op"><input type="radio" name="fmt" value="pdf" checked data-href="google-maps-vira-lista-de-contatos.pdf" data-nome="PDF" data-desc="Para ler e imprimir" data-material="Uma busca no Google Maps vira planilha de contatos (PDF)"><span>PDF</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="docx" data-href="google-maps-vira-lista-de-contatos.docx" data-nome="Word" data-desc="Para editar" data-material="Uma busca no Google Maps vira planilha de contatos (Word)"><span>Word</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="md" data-href="google-maps-vira-lista-de-contatos.md" data-nome=".md" data-desc="Para usar com IA" data-material="Uma busca no Google Maps vira planilha de contatos (.md)"><span>.md</span></label>
+          </div>
+          <div class="fmt-previa">
+            <span class="fmt-ico" data-ext="pdf"><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#e5322d"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">PDF</text></svg></span>
+            <span class="fmt-ico" data-ext="docx" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#2b6fd6"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">DOC</text></svg></span>
+            <span class="fmt-ico" data-ext="md" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#7c4df0"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">.MD</text></svg></span>
+            <div class="fmt-texto"><strong class="fmt-nome"></strong><span class="fmt-desc"></span></div>
+            <a class="btn btn-laranja fmt-baixar" href="google-maps-vira-lista-de-contatos.pdf" download data-material="Uma busca no Google Maps vira planilha de contatos (PDF)">↓ Baixar <span>PDF</span></a>
+          </div>
+          <p class="fmt-nota" hidden><strong>O que é .md?</strong> É o Markdown: um arquivo de texto simples que o Claude, o ChatGPT e programas de notas, como o Obsidian, leem direto. Ideal para colar na IA ou guardar no seu cofre de notas.</p>
+        </div>
+      </details>
+      <a class="voltar voltar-fim" href="./">← Voltar para a página inicial</a>
+      <p class="nota-fonte">Conferido em 28/11/2026. As ferramentas de IA mudam com frequência.</p>
+    </main>
+    <footer class="rodape">
+      <img src="img/biruta.png" alt="">
+      <p class="aviso">Material feito pela Oficina do BirutIA, a partir do uso real na agência.</p>
+      <p>Oficina do BirutIA · feita com o Claude · <a href="privacidade.html">Privacidade</a></p>
+    </footer>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="js/fundo3d.js" defer></script>
+  <script src="js/pagina.js" defer></script>
+  <script src="js/cadastro.js" defer></script>
+  <script src="js/subir.js" defer></script>
+  <script src="js/formatos.js" defer></script>
+</body>
+</html>

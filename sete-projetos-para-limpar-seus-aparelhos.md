@@ -1,8 +1,8 @@
-# Sete projetos gratuitos para limpar e acelerar seus aparelhos
+# Seis projetos gratuitos para limpar e acelerar seus aparelhos
 
-Windows, TV, celular e rede de casa: sete projetos abertos e gratuitos, com o link oficial, a licença, o risco e como desfazer cada um. Faça backup antes e mude uma coisa por vez.
+Windows, TV, celular e rede de casa: seis projetos abertos e gratuitos, com o link oficial, a licença, o risco e como desfazer cada um. Faça backup antes e mude uma coisa por vez.
 
-Tem projeto aberto e gratuito para tirar anúncio e programa inútil do Windows, da TV, do celular e até da rede inteira da sua casa. Este guia reúne sete deles, com o link oficial, a licença, o risco real e como voltar atrás. Nós não escrevemos esses projetos: cada comando baixa direto do repositório do autor.
+Tem projeto aberto e gratuito para tirar anúncio e programa inútil do Windows, da TV, do celular e até da rede inteira da sua casa. Este guia reúne seis deles, com o link oficial, a licença, o risco real e como voltar atrás. Nós não escrevemos esses projetos: cada comando baixa direto do repositório do autor.
 
 ## Antes de mexer em qualquer um
 
@@ -12,7 +12,7 @@ Tem projeto aberto e gratuito para tirar anúncio e programa inútil do Windows,
 - Leia antes de rodar. Quem cola um comando que baixa e executa um script confia no autor: se puder, baixe e leia o arquivo primeiro.
 Todos os projetos abaixo avisam, de um jeito ou de outro, que você usa por sua conta e risco. Confira a licença e a documentação deles antes de instalar.
 
-## Os sete projetos
+## Os seis projetos
 
 ### 1. Win11Debloat, para o Windows
 
@@ -40,13 +40,7 @@ Programa de computador com interface gráfica que lista os apps de fábrica do A
 
 Repositório: github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation
 
-### 5. GPU unlock, para IA local no Linux
-
-Módulo do Linux que remove um limite de desempenho de placas NVIDIA, para rodar cálculos de IA mais rápido. Licença GPL 2.0. Só serve para quem roda IA local no Linux: nas placas da série RTX 30 o projeto diz que está estável, e nas outras é experimental. Para desfazer, tire a opção da linha de comando do kernel e reinicie.
-
-Repositório: github.com/Zagitta/gpu-unlock
-
-### 6 e 7. SmartTube e ReVanced Manager: só uma menção
+### 5 e 6. SmartTube e ReVanced Manager: só uma menção
 
 - SmartTube é um cliente para Android TV com bloqueio de anúncio. O projeto tem um aviso de segurança sobre versões antigas e manda baixar só pelos links oficiais do repositório, nunca de lojas ou sites de APK.
 - ReVanced Manager aplica modificações em apps de celular.
@@ -64,8 +58,8 @@ Leia o arquivo [nome do script] que baixei do repositório oficial [nome do proj
 
 ## Quem fez cada coisa
 
-Cada projeto tem o seu autor e a sua licença, indicados no repositório: Raphire (Win11Debloat), Gathin23 (CleanYourTV), equipe do Pi-hole, Universal Debloater Alliance (UAD-ng), Zagitta (GPU unlock), yuliskov (SmartTube) e a equipe do ReVanced. Não temos ligação com nenhum deles. Vale a licença que está no repositório de cada um.
+Cada projeto tem o seu autor e a sua licença, indicados no repositório: Raphire (Win11Debloat), Gathin23 (CleanYourTV), equipe do Pi-hole, Universal Debloater Alliance (UAD-ng), yuliskov (SmartTube) e a equipe do ReVanced. Não temos ligação com nenhum deles. Vale a licença que está no repositório de cada um.
 
-Oficina do BirutIA - material gratuito. Conferido em 27/10/2026. As ferramentas de IA mudam com frequência.
+Oficina do BirutIA - material gratuito. Conferido em 16/11/2026. As ferramentas de IA mudam com frequência.
 
 Quer automações para a sua empresa? O BirutIA e a MLM Produções podem ajudar. www.mlmproducoes.com.br

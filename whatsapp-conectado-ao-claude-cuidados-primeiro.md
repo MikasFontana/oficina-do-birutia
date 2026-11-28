@@ -1,8 +1,8 @@
 # WhatsApp conectado ao Claude (cuidados primeiro)
 
-Um projeto aberto e não oficial liga o WhatsApp ao Claude Desktop. Entenda os riscos antes de qualquer instalação e veja um uso mínimo, só de leitura.
+Não recomendamos para o dia a dia: um projeto aberto e não oficial liga o WhatsApp ao Claude Desktop, com risco de bloqueio da conta e de privacidade. Entenda os riscos e, se mesmo assim quiser testar, veja um uso mínimo, só de leitura.
 
-Existe um projeto aberto (lharries/whatsapp-mcp, licença MIT) que conecta o WhatsApp ao Claude Desktop por meio de um servidor MCP: o Claude pode buscar conversas, resumir grupos e rascunhar respostas. Conferi no GitHub que o repositório original não recebe atualização desde julho de 2025; a referência cita um *fork* mantido (verygoodplugins/whatsapp-mcp), que não verifiquei. Este guia é uma apresentação com cuidados; não ensina a automatizar envios.
+Existe um projeto aberto (lharries/whatsapp-mcp, licença MIT) que conecta o WhatsApp ao Claude Desktop por meio de um servidor MCP: o Claude pode buscar conversas, resumir grupos e rascunhar respostas. Conferi no GitHub que o repositório original não recebe atualização desde julho de 2025; a referência cita um *fork* mantido (verygoodplugins/whatsapp-mcp), que não verifiquei. Nossa recomendação: não use no dia a dia. Este guia é uma apresentação com cuidados e não ensina a automatizar envios.
 
 ## Leia antes de qualquer instalação
 
@@ -65,6 +65,6 @@ Dados de terceiros nas conversas exigem cuidado.
 
 Projeto de lharries (github.com/lharries/whatsapp-mcp). Curadoria da Oficina do BirutIA.
 
-Oficina do BirutIA - material gratuito. Conferido em 28/10/2026. As ferramentas de IA mudam com frequência.
+Oficina do BirutIA - material gratuito. Conferido em 16/11/2026. As ferramentas de IA mudam com frequência.
 
 Quer automações para a sua empresa? O BirutIA e a MLM Produções podem ajudar. www.mlmproducoes.com.br

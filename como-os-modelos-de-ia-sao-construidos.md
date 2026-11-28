@@ -2,7 +2,7 @@
 
 Uma aula gratuita da Universidade de Stanford explica como se constrói um grande modelo de linguagem. Veja o que ela cobre e como estudar junto com a IA.
 
-Segundo a referência consultada, a aula "Building Large Language Models", dada por Yann Dubois como aula convidada da disciplina CS229 (Aprendizado de Máquina) de Stanford, explica do zero como modelos como o ChatGPT e o Claude são construídos. A aula é em inglês e gratuita. Não conferi o endereço exato: procure pelo título no canal oficial de Stanford Online, no YouTube.
+A aula "Building Large Language Models", dada por Yann Dubois como aula convidada da disciplina CS229 (Aprendizado de Máquina) de Stanford, explica do zero como modelos como o ChatGPT e o Claude são construídos. A aula é em inglês e gratuita, e está no canal oficial Stanford Online, no YouTube (publicada em 27/08/2024; endereço conferido em 16/11/2026).
 
 ## O que a aula cobre
 
@@ -15,6 +15,8 @@ Segundo a referência consultada, a aula "Building Large Language Models", dada 
 ## Como assistir
 
 ### 1. Abra a aula no canal oficial
+
+https://www.youtube.com/watch?v=9vM4p9NN0Ts
 
 ### 2. Ative a legenda em português
 
@@ -49,6 +51,6 @@ A aula é técnica; sem base em matemática, aproveite os conceitos gerais e use
 
 Aula de Yann Dubois na Universidade de Stanford (CS229). Curadoria da Oficina do BirutIA.
 
-Oficina do BirutIA - material gratuito. Conferido em 28/10/2026. As ferramentas de IA mudam com frequência.
+Oficina do BirutIA - material gratuito. Conferido em 16/11/2026. As ferramentas de IA mudam com frequência.
 
 Quer automações para a sua empresa? O BirutIA e a MLM Produções podem ajudar. www.mlmproducoes.com.br
