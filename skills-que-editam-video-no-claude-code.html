@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skills que transformam o Claude Code em editor de vídeo · Oficina do BirutIA</title>
+  <meta name="description" content="Cortar pausas, legendar, deixar na vertical, tirar cortes de um vídeo longo e modelar a estrutura de um Reels. Quatro skills abertas, o que cada uma faz e por qual começar.">
+  <meta name="theme-color" content="#1c1d20">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/cadastro.css">
+</head>
+<body>
+  <canvas id="fundo3d" aria-hidden="true"></canvas>
+  <div class="quadro" aria-hidden="true"></div>
+  <div class="pagina">
+    <header class="topo">
+      <a class="marca" href="./"><img src="img/biruta.png" alt="">Oficina do Birut<span class="ia">IA</span></a>
+      <nav aria-label="Principal">
+        <a href="./#materiais">Materiais</a>
+        <a href="./#como">O que oferecemos</a>
+        <a href="./#pedido">Contato</a>
+      </nav>
+    </header>
+    <main class="guia">
+      <a class="voltar" href="./">← Voltar para a página inicial</a>
+      <p class="migalha"><a href="./#materiais">Materiais</a> / Design e vídeo</p>
+      <h1>Skills que transformam o Claude Code em editor de vídeo</h1>
+      <p class="lide">Cortar pausas, legendar, deixar na vertical, tirar cortes de um vídeo longo e modelar a estrutura de um Reels. Quatro skills abertas, o que cada uma faz e por qual começar.</p>
+<p>Dá para editar vídeo só conversando com o Claude Code, sem abrir programa de edição. Quem faz o trabalho pesado são as <strong>skills</strong>: pacotes de instruções e ferramentas que o Claude aprende a usar. Reunimos quatro abertas, conferimos cada repositório e colocamos em ordem, da mais simples para a mais completa.</p>
+<h2>Antes de começar</h2>
+<ul>
+<li><strong>Claude Code</strong> instalado no computador.</li>
+<li><strong>FFmpeg</strong>, o motor de vídeo que quase todas usam. No Windows, peça ao Claude: "instale o FFmpeg com o winget".</li>
+<li><strong>Node.js</strong> e <strong>Python</strong>, que algumas skills pedem.</li>
+</ul>
+<h2>As quatro skills</h2>
+<section class="passo-guia"><span class="num" aria-hidden="true">1</span><h3>FFmpeg Skill · comece por esta</h3>
+<p>Corta pausas, coloca legenda, deixa o vídeo na vertical e acerta o volume. Tudo no seu computador, <strong>sem nuvem e sem chave de API</strong>. GitHub <strong>kajisho5/ffmpeg-skill</strong>, licença MIT.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Primeira edição</p><p class="prompt-texto">Instale a ffmpeg-skill (github.com/kajisho5/ffmpeg-skill). Depois, no arquivo video.mp4: corte as pausas, deixe em 9:16, coloque legenda palavra por palavra e acerte o volume em -14 LUFS. Salve como video-editado.mp4 sem apagar o original.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">2</span><h3>Claude Shorts · vídeo longo vira cortes</h3>
+<p>Você entrega uma live, aula ou podcast e ele acha os melhores momentos e transforma em cortes curtos com legenda animada. GitHub <strong>AgriciDaniel/claude-shorts</strong>, licença MIT.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">3</span><h3>Ghost Editor · para quem grava falando para a câmera</h3>
+<p>Escolhe as melhores tomadas, põe a legenda fora do rosto e acrescenta gráficos e efeitos sonoros. Pede uma chave do Gemini na instalação. GitHub <strong>kurbaitaev/ghost-editor</strong>, licença MIT.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">4</span><h3>OpenMontage · modelar a estrutura de um Reels</h3>
+<p>Você entrega um vídeo de referência, ele separa gancho, ritmo e edição, e monta um vídeo sobre o seu tema com a mesma estrutura. GitHub <strong>OpenMontageInc/OpenMontage</strong>, licença AGPL 3.0 (leia antes de usar comercialmente).</p>
+</section>
+<h2>Como instalar qualquer uma</h2>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar com segurança</p><p class="prompt-texto">Instale a skill do repositório [link do GitHub]. Antes, leia o README e me diga em português simples: o que ela instala, se pede chave de API, se envia algo para a internet e se apaga arquivos. Teste numa pasta separada.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<h2>Dica</h2>
+<p>Quer imagem e vídeo gerados por IA, além da edição? Veja o nosso guia da Higgsfield no Claude (serviço pago).</p>
+<h2>Avisos</h2>
+<p class="alerta">Copie a estrutura de um vídeo, nunca o rosto, a voz ou a música de outra pessoa.</p>
+<p class="alerta">Skill roda comandos no seu computador: trabalhe sempre com cópia do vídeo.</p>
+<p class="alerta">Chave de API fica só no seu computador, nunca em conversa ou no GitHub.</p>
+<p class="alerta">Vídeo de cliente ou com dados pessoais: prefira a FFmpeg Skill, que não sobe nada para a nuvem.</p>
+<h2>Checklist final</h2>
+<ul>
+<li>[ ] FFmpeg instalado</li>
+<li>[ ] Comecei pela FFmpeg Skill</li>
+<li>[ ] Trabalhei com cópia do vídeo</li>
+<li>[ ] Li a licença antes de uso comercial</li>
+</ul>
+<h2>Quem fez</h2>
+<p>FFmpeg Skill (kajisho5), Claude Shorts (AgriciDaniel), Ghost Editor (kurbaitaev) e OpenMontage (OpenMontageInc). Repositórios e licenças conferidos no GitHub em 28/11/2026. Curadoria da Oficina do BirutIA.</p>
+      <details class="formatos">
+        <summary><span class="fmt-k">Baixar o material</span><span class="fmt-abrir">Escolher o formato</span></summary>
+        <div class="fmt-corpo">
+          <div class="fmt-opcoes" role="radiogroup" aria-label="Formato do arquivo">
+            <label class="fmt-op"><input type="radio" name="fmt" value="pdf" checked data-href="skills-que-editam-video-no-claude-code.pdf" data-nome="PDF" data-desc="Para ler e imprimir" data-material="Skills que transformam o Claude Code em editor de vídeo (PDF)"><span>PDF</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="docx" data-href="skills-que-editam-video-no-claude-code.docx" data-nome="Word" data-desc="Para editar" data-material="Skills que transformam o Claude Code em editor de vídeo (Word)"><span>Word</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="md" data-href="skills-que-editam-video-no-claude-code.md" data-nome=".md" data-desc="Para usar com IA" data-material="Skills que transformam o Claude Code em editor de vídeo (.md)"><span>.md</span></label>
+          </div>
+          <div class="fmt-previa">
+            <span class="fmt-ico" data-ext="pdf"><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#e5322d"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">PDF</text></svg></span>
+            <span class="fmt-ico" data-ext="docx" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#2b6fd6"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">DOC</text></svg></span>
+            <span class="fmt-ico" data-ext="md" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#7c4df0"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">.MD</text></svg></span>
+            <div class="fmt-texto"><strong class="fmt-nome"></strong><span class="fmt-desc"></span></div>
+            <a class="btn btn-laranja fmt-baixar" href="skills-que-editam-video-no-claude-code.pdf" download data-material="Skills que transformam o Claude Code em editor de vídeo (PDF)">↓ Baixar <span>PDF</span></a>
+          </div>
+          <p class="fmt-nota" hidden><strong>O que é .md?</strong> É o Markdown: um arquivo de texto simples que o Claude, o ChatGPT e programas de notas, como o Obsidian, leem direto. Ideal para colar na IA ou guardar no seu cofre de notas.</p>
+        </div>
+      </details>
+      <a class="voltar voltar-fim" href="./">← Voltar para a página inicial</a>
+      <p class="nota-fonte">Conferido em 28/11/2026. As ferramentas de IA mudam com frequência.</p>
+    </main>
+    <footer class="rodape">
+      <img src="img/biruta.png" alt="">
+      <p class="aviso">Material feito pela Oficina do BirutIA, a partir do uso real na agência.</p>
+      <p>Oficina do BirutIA · feita com o Claude · <a href="privacidade.html">Privacidade</a></p>
+    </footer>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="js/fundo3d.js" defer></script>
+  <script src="js/pagina.js" defer></script>
+  <script src="js/cadastro.js" defer></script>
+  <script src="js/subir.js" defer></script>
+  <script src="js/formatos.js" defer></script>
+</body>
+</html>
