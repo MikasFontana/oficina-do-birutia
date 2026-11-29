@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instagram ligado ao Claude sem arriscar a sua conta · Oficina do BirutIA</title>
+  <meta name="description" content="Três caminhos para o Claude ler as suas métricas do Instagram, ajudar a agendar e analisar posts, do mais fácil ao mais técnico, sempre pelo login oficial da Meta e nunca entregando a sua senha.">
+  <meta name="theme-color" content="#1c1d20">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/cadastro.css">
+</head>
+<body>
+  <canvas id="fundo3d" aria-hidden="true"></canvas>
+  <div class="quadro" aria-hidden="true"></div>
+  <div class="pagina">
+    <header class="topo">
+      <a class="marca" href="./"><img src="img/biruta.png" alt="">Oficina do Birut<span class="ia">IA</span></a>
+      <nav aria-label="Principal">
+        <a href="./#materiais">Materiais</a>
+        <a href="./#como">O que oferecemos</a>
+        <a href="./#pedido">Contato</a>
+      </nav>
+    </header>
+    <main class="guia">
+      <a class="voltar" href="./">← Voltar para a página inicial</a>
+      <p class="migalha"><a href="./#materiais">Materiais</a> / Claude</p>
+      <h1>Instagram ligado ao Claude sem arriscar a sua conta</h1>
+      <p class="lide">Três caminhos para o Claude ler as suas métricas do Instagram, ajudar a agendar e analisar posts, do mais fácil ao mais técnico, sempre pelo login oficial da Meta e nunca entregando a sua senha.</p>
+<p>Dá para o Claude analisar o seu Instagram e dizer qual Reels trouxe mais seguidores, qual post salvaram mais e o que parar de fazer. O cuidado é o caminho: a Meta <strong>não tem um conector oficial</strong> do Instagram para o Claude, então tudo passa por ferramentas parceiras ou pela API oficial dela.</p>
+<p class="alerta"><strong>Regra de ouro:</strong> nunca use um app que pede a senha do Instagram. Conexão segura sempre abre a tela de login da própria Meta.</p>
+<h2>Antes de tudo</h2>
+<ul>
+<li>Sua conta precisa ser <strong>profissional</strong> (comercial ou criador de conteúdo). Mude em Configurações, Tipo de conta e ferramentas.</li>
+<li>No Claude, os conectores ficam em <strong>Configurações, Conectores</strong>.</li>
+</ul>
+<h2>Caminho 1 · O mais fácil: uma ferramenta de agendamento com conector</h2>
+<p>Ferramentas como o <strong>Metricool</strong> conectam o Instagram pela Meta e oferecem conector para o Claude.</p>
+<p>1. Crie a conta na ferramenta e conecte o Instagram profissional lá dentro.</p>
+<p>2. No Claude, vá em Conectores e procure pelo nome dela. Se não aparecer, a ferramenta costuma mostrar um link para "adicionar conector personalizado".</p>
+<p>3. Faça login, aprove as permissões e teste:</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Desempenho dos Reels</p><p class="prompt-texto">Mostre o desempenho dos meus últimos 10 Reels: alcance, salvamentos e seguidores ganhos. Diga qual foi o melhor e por quê.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<h2>Caminho 2 · Só leitura, para relatórios</h2>
+<p>Existem serviços de relatório que geram um endereço de conector (MCP) para colar no Claude, em "Adicionar conector personalizado". Bom para quem quer análise e não quer que nada seja publicado.</p>
+<h2>Caminho 3 · O técnico: API oficial da Meta</h2>
+<p>É o único caminho para respostas automáticas de mensagens. Exige criar um app em developers.facebook.com, gerar um token de acesso e, para mensagens, passar pela revisão da Meta. Depois, o Claude Code pode usar a API:</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Análise pela API</p><p class="prompt-texto">Use a Instagram Graph API com o token salvo na variável INSTAGRAM_TOKEN. Liste os meus últimos 20 Reels com alcance, salvamentos e seguidores ganhos, ordene por seguidores ganhos e diga quais 3 formatos eu devo repetir. Nunca mostre o token na tela.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<h2>Pedido para depois de conectado</h2>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Plano do mês</p><p class="prompt-texto">Analise os meus posts dos últimos 30 dias: qual trouxe mais seguidores, qual teve mais salvamentos e qual eu deveria parar de fazer. Termine com 3 ideias de conteúdo baseadas no que funcionou.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<h2>Avisos</h2>
+<p class="alerta">Quem tem o token controla a conta: nunca mostre em print ou vídeo. Se vazar, gere outro na hora.</p>
+<p class="alerta">Automação fora das regras da Meta (robôs de curtida, seguir e deixar de seguir) pode bloquear a conta.</p>
+<p class="alerta">Agendar e publicar sempre com a sua revisão antes.</p>
+<h2>Checklist final</h2>
+<ul>
+<li>[ ] Conta profissional</li>
+<li>[ ] Conectei pelo login oficial da Meta</li>
+<li>[ ] Nunca entreguei a senha</li>
+<li>[ ] Revisei antes de publicar</li>
+</ul>
+<h2>Quem fez</h2>
+<p>Guia escrito pela Oficina do BirutIA a partir das opções disponíveis em 28/11/2026. Conectores e permissões mudam: confira na tela de cada ferramenta.</p>
+      <details class="formatos">
+        <summary><span class="fmt-k">Baixar o material</span><span class="fmt-abrir">Escolher o formato</span></summary>
+        <div class="fmt-corpo">
+          <div class="fmt-opcoes" role="radiogroup" aria-label="Formato do arquivo">
+            <label class="fmt-op"><input type="radio" name="fmt" value="pdf" checked data-href="instagram-ligado-ao-claude-sem-risco.pdf" data-nome="PDF" data-desc="Para ler e imprimir" data-material="Instagram ligado ao Claude sem arriscar a sua conta (PDF)"><span>PDF</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="docx" data-href="instagram-ligado-ao-claude-sem-risco.docx" data-nome="Word" data-desc="Para editar" data-material="Instagram ligado ao Claude sem arriscar a sua conta (Word)"><span>Word</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="md" data-href="instagram-ligado-ao-claude-sem-risco.md" data-nome=".md" data-desc="Para usar com IA" data-material="Instagram ligado ao Claude sem arriscar a sua conta (.md)"><span>.md</span></label>
+          </div>
+          <div class="fmt-previa">
+            <span class="fmt-ico" data-ext="pdf"><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#e5322d"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">PDF</text></svg></span>
+            <span class="fmt-ico" data-ext="docx" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#2b6fd6"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">DOC</text></svg></span>
+            <span class="fmt-ico" data-ext="md" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#7c4df0"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">.MD</text></svg></span>
+            <div class="fmt-texto"><strong class="fmt-nome"></strong><span class="fmt-desc"></span></div>
+            <a class="btn btn-laranja fmt-baixar" href="instagram-ligado-ao-claude-sem-risco.pdf" download data-material="Instagram ligado ao Claude sem arriscar a sua conta (PDF)">↓ Baixar <span>PDF</span></a>
+          </div>
+          <p class="fmt-nota" hidden><strong>O que é .md?</strong> É o Markdown: um arquivo de texto simples que o Claude, o ChatGPT e programas de notas, como o Obsidian, leem direto. Ideal para colar na IA ou guardar no seu cofre de notas.</p>
+        </div>
+      </details>
+      <a class="voltar voltar-fim" href="./">← Voltar para a página inicial</a>
+      <p class="nota-fonte">Conferido em 28/11/2026. As ferramentas de IA mudam com frequência.</p>
+    </main>
+    <footer class="rodape">
+      <img src="img/biruta.png" alt="">
+      <p class="aviso">Material feito pela Oficina do BirutIA, a partir do uso real na agência.</p>
+      <p>Oficina do BirutIA · feita com o Claude · <a href="privacidade.html">Privacidade</a></p>
+    </footer>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="js/fundo3d.js" defer></script>
+  <script src="js/pagina.js" defer></script>
+  <script src="js/cadastro.js" defer></script>
+  <script src="js/subir.js" defer></script>
+  <script src="js/formatos.js" defer></script>
+</body>
+</html>

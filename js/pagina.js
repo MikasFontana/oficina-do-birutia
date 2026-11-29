@@ -165,7 +165,7 @@ var LINK_FORMULARIO = "https://docs.google.com/forms/d/e/1FAIpQLSeSofeChquem0vQq
         var n = itens.filter(function (li) { return li["_" + chave] === v; }).length;
         if (!n) return;
         var l = document.createElement("label");
-        l.className = "opcao";
+        l.className = "f-opcao";
         l.innerHTML = '<input type="checkbox"><span></span><em></em>';
         var c = l.querySelector("input");
         c.value = v;
@@ -187,7 +187,41 @@ var LINK_FORMULARIO = "https://docs.google.com/forms/d/e/1FAIpQLSeSofeChquem0vQq
     grupo("f-nivel", "nivel", ["Começando", "Já uso", "Quero criar"]);
     grupo("f-assunto", "assunto", assuntos);
     grupo("f-tipo", "tipo", ["Guias", "Programas", "Skills", "Em breve"]);
-    if (window.matchMedia("(max-width: 900px)").matches) document.getElementById("filtros-caixa").open = false;
+    // filtro em vidro: recolhe e estica com mola; no celular começa fechado
+    var painelFiltros = document.getElementById("filtros");
+    var recolher = document.getElementById("recolher");
+    var abrirFiltros = function (sim) {
+      painelFiltros.classList.toggle("fechado", !sim);
+      recolher.setAttribute("aria-expanded", sim ? "true" : "false");
+      recolher.setAttribute("aria-label", sim ? "Recolher filtros" : "Abrir filtros");
+      painelFiltros.classList.remove("gosma");
+      void painelFiltros.offsetWidth; // reinicia a animação
+      painelFiltros.classList.add("gosma");
+    };
+    if (window.matchMedia("(max-width: 900px)").matches) { painelFiltros.classList.add("fechado"); recolher.setAttribute("aria-expanded", "false"); recolher.setAttribute("aria-label", "Abrir filtros"); }
+    recolher.addEventListener("click", function () { abrirFiltros(painelFiltros.classList.contains("fechado")); });
+    Array.prototype.forEach.call(document.querySelectorAll(".trilho-icones button"), function (b) {
+      b.addEventListener("click", function () {
+        abrirFiltros(true);
+        var alvo = document.getElementById(b.getAttribute("data-alvo"));
+        setTimeout(function () { (alvo.querySelector("input") || alvo).focus({ preventScroll: true }); }, 450);
+      });
+    });
+    // pílula de vidro que desliza até a opção sob o mouse
+    Array.prototype.forEach.call(document.querySelectorAll(".f-grupo"), function (g) {
+      var p = document.createElement("span");
+      p.className = "f-pilula";
+      p.setAttribute("aria-hidden", "true");
+      g.insertBefore(p, g.firstChild);
+      g.addEventListener("pointerover", function (e) {
+        var op = e.target.closest(".f-opcao");
+        if (!op) return;
+        p.style.transform = "translateY(" + op.offsetTop + "px)";
+        p.style.height = op.offsetHeight + "px";
+        p.style.opacity = "1";
+      });
+      g.addEventListener("pointerleave", function () { p.style.opacity = "0"; });
+    });
 
     var limpar = function () {
       busca.value = "";
@@ -195,51 +229,16 @@ var LINK_FORMULARIO = "https://docs.google.com/forms/d/e/1FAIpQLSeSofeChquem0vQq
       Array.prototype.forEach.call(document.querySelectorAll(".filtros input[type=checkbox]"), function (c) { c.checked = false; });
       limite = POR_PAGINA; aplicar();
     };
-    var filtrarAssunto = function (assunto) {
-      limpar();
-      Array.prototype.forEach.call(document.querySelectorAll('.filtros input[data-chave="assunto"]'), function (c) {
-        if (c.value === assunto) { c.checked = true; escolhidos.assunto.push(assunto); }
-      });
-      aplicar();
-      document.getElementById("todos").scrollIntoView({ behavior: "smooth", block: "start" });
-    };
     maisBtn.addEventListener("click", function () { limite += POR_PAGINA; aplicar(); });
     busca.addEventListener("input", function () { limite = POR_PAGINA; aplicar(); });
     document.getElementById("limpar").addEventListener("click", limpar);
     document.getElementById("limpar-filtros").addEventListener("click", limpar);
     abrirNoPainel = function () { limpar(); limite = itens.length; aplicar(); };
 
-    // vitrine: o lançamento mais novo em destaque e uma prateleira por assunto
+    // vitrine: só o lançamento mais novo em destaque (prateleiras tiradas em 28/11 a pedido do Mikas)
     var vitrine = document.getElementById("vitrine");
     var linkDe = function (li) { var a = li.querySelector(".acoes a[href]"); return a ? a.getAttribute("href") : null; };
     var fechado = function (li) { return li.classList.contains("bloqueada"); };
-    var mini = function (li, i) {
-      var a = document.createElement(linkDe(li) && !fechado(li) ? "a" : "div");
-      a.className = "mini " + (fechado(li) ? "mini-fechado" : i % 2 ? "mini-laranja" : "mini-roxo");
-      if (a.tagName === "A") a.href = linkDe(li);
-      a.innerHTML = '<span class="mini-cat"></span><strong></strong><span class="mini-tempo"></span>';
-      a.querySelector(".mini-cat").textContent = li.querySelector(".cat").textContent;
-      a.querySelector("strong").textContent = li.querySelector("h3").textContent;
-      var r = li.querySelector(".regressiva");
-      a.querySelector(".mini-tempo").textContent = fechado(li) && r ? r.textContent : "";
-      return a;
-    };
-    var prateleira = function (titulo, lista, assunto) {
-      if (!lista.length) return;
-      var s = document.createElement("section");
-      s.className = "prateleira";
-      s.innerHTML = '<div class="prat-topo"><h3></h3></div><div class="prat-trilho"></div>';
-      s.querySelector("h3").textContent = titulo;
-      if (assunto) {
-        var b = document.createElement("button");
-        b.type = "button"; b.className = "ver-todos"; b.textContent = "Ver todos (" + lista.length + ") →";
-        b.addEventListener("click", function () { filtrarAssunto(assunto); });
-        s.querySelector(".prat-topo").appendChild(b);
-      }
-      var trilho = s.querySelector(".prat-trilho");
-      lista.slice(0, 12).forEach(function (li, i) { trilho.appendChild(mini(li, i)); });
-      vitrine.appendChild(s);
-    };
     var montarVitrine = function () {
       vitrine.innerHTML = "";
       var lanc = function (li) { return Date.parse(li.getAttribute("data-lancamento") || "") || 0; };
@@ -256,13 +255,6 @@ var LINK_FORMULARIO = "https://docs.google.com/forms/d/e/1FAIpQLSeSofeChquem0vQq
         d.querySelector("p").textContent = resumo ? resumo.textContent : "";
         vitrine.appendChild(d);
       }
-      prateleira("Lançamentos", recentes.slice(1));
-      var proximos = itens.filter(function (li) { return fechado(li) && li.hasAttribute("data-libera") && Date.parse(li.getAttribute("data-libera")) > agoraMs(); })
-        .sort(function (a, b) { return Date.parse(a.getAttribute("data-libera")) - Date.parse(b.getAttribute("data-libera")); });
-      prateleira("Vem aí", proximos);
-      assuntos.forEach(function (as) {
-        prateleira(as, recentes.filter(function (li) { return li._assunto === as; }), as);
-      });
     };
     montarVitrine();
     aplicar();

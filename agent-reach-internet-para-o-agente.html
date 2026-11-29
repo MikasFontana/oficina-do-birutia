@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Reach: o seu agente lendo YouTube, GitHub, Reddit e mais · Oficina do BirutIA</title>
+  <meta name="description" content="Um projeto aberto que dá ao Claude Code acesso de leitura a várias plataformas com um comando só. Veja como instalar, o que funciona sem login e por que usar conta secundária nas redes.">
+  <meta name="theme-color" content="#1c1d20">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/cadastro.css">
+</head>
+<body>
+  <canvas id="fundo3d" aria-hidden="true"></canvas>
+  <div class="quadro" aria-hidden="true"></div>
+  <div class="pagina">
+    <header class="topo">
+      <a class="marca" href="./"><img src="img/biruta.png" alt="">Oficina do Birut<span class="ia">IA</span></a>
+      <nav aria-label="Principal">
+        <a href="./#materiais">Materiais</a>
+        <a href="./#como">O que oferecemos</a>
+        <a href="./#pedido">Contato</a>
+      </nav>
+    </header>
+    <main class="guia">
+      <a class="voltar" href="./">← Voltar para a página inicial</a>
+      <p class="migalha"><a href="./#materiais">Materiais</a> / Claude Code</p>
+      <h1>Agent Reach: o seu agente lendo YouTube, GitHub, Reddit e mais</h1>
+      <p class="lide">Um projeto aberto que dá ao Claude Code acesso de leitura a várias plataformas com um comando só. Veja como instalar, o que funciona sem login e por que usar conta secundária nas redes.</p>
+<p>O Claude Code já pesquisa na web, mas trava em muita coisa: legenda de vídeo do YouTube, conversas do Reddit, discussões no GitHub. O <strong>Agent Reach</strong> (GitHub <strong>Panniantong/Agent-Reach</strong>, licença MIT) instala e testa as ferramentas por trás de cada plataforma, e o agente passa a ler tudo com um comando só.</p>
+<p class="alerta">Segundo o projeto, ele trabalha <strong>só em leitura</strong>: busca e lê, sem postar, curtir, comentar ou mandar mensagem.</p>
+<h2>O que funciona sem login</h2>
+<ul>
+<li><strong>YouTube:</strong> dados, busca e legendas.</li>
+<li><strong>GitHub:</strong> repositórios, issues e pull requests.</li>
+<li><strong>Web:</strong> busca e leitura de páginas.</li>
+<li>Mais duas plataformas chinesas de vídeo e fórum.</li>
+</ul>
+<p>Reddit, LinkedIn, X, Facebook e Instagram também aparecem, mas <strong>pedem login</strong> e alguns estão marcados como experimentais pelo próprio autor: podem parar a qualquer momento.</p>
+<h2>Passo a passo</h2>
+<section class="passo-guia"><span class="num" aria-hidden="true">1</span><h3>Peça a instalação ao Claude Code</h3>
+<p>O guia oficial foi feito para o agente seguir. Envie:</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar o Agent Reach</p><p class="prompt-texto">Instale o Agent Reach seguindo o guia oficial: https://raw.githubusercontent.com/Panniantong/Agent-Reach/main/docs/install.md. Antes de rodar cada comando, me mostre o que ele faz. Use só o endereço do GitHub, nunca o pacote "agent-reach" do PyPI.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p>Se ele pedir para instalar o <strong>uv</strong> (o instalador que o projeto usa), pode autorizar: não precisa de senha de administrador.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">2</span><h3>Leia o relatório</h3>
+<p>No fim, o agente mostra o que já funciona e o que dá para ativar depois.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">3</span><h3>Faça um teste sem login</h3>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Primeiro teste</p><p class="prompt-texto">Use o Agent Reach para ler o README de https://github.com/Panniantong/Agent-Reach e me resuma em 5 pontos, em português.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">4</span><h3>Use para pesquisar conteúdo</h3>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Pesquisa de pauta</p><p class="prompt-texto">Use o Agent Reach para pesquisar no YouTube e no GitHub sobre [tema]. Me entregue 10 fontes com link e a ideia principal de cada uma em uma frase. Não invente nada que não esteja na fonte e não guarde nome nem dado de quem comentou.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">5</span><h3>Para tirar tudo depois</h3>
+<p>Diga ao agente "desinstala o Agent Reach". Ele lista o que vai apagar e espera o seu sim.</p>
+</section>
+<h2>Avisos</h2>
+<p class="alerta"><strong>Pacote falso:</strong> o autor avisa que o "agent-reach" do PyPI não é dele, e que o projeto não tem moeda, token nem carteira. Ofertas assim com o nome dele são golpe.</p>
+<p class="alerta"><strong>Conta secundária:</strong> nas redes que pedem login, use uma conta reserva. Nunca a do seu negócio, de anúncios ou de loja: a plataforma pode restringir contas com acesso automático.</p>
+<p class="alerta"><strong>Termos de uso:</strong> a licença cobre o código, não o uso das redes. X, LinkedIn e Reddit proíbem coleta automática sem autorização. Fique nos canais sem login sempre que der.</p>
+<p class="alerta"><strong>Instruções escondidas:</strong> posts e páginas podem trazer comandos disfarçados para a IA. Mantenha a aprovação de comandos ligada no Claude Code.</p>
+<p class="alerta"><strong>LGPD:</strong> nome e comentário de outra pessoa são dados pessoais, mesmo públicos. Para pauta, guarde só a ideia e o link.</p>
+<h2>Checklist final</h2>
+<ul>
+<li>[ ] Instalei pelo endereço do GitHub</li>
+<li>[ ] Testei sem login</li>
+<li>[ ] Usei conta secundária onde pedia login</li>
+<li>[ ] Deixei a aprovação de comandos ligada</li>
+</ul>
+<h2>Quem fez</h2>
+<p>Agent Reach de Panniantong (github.com/Panniantong/Agent-Reach, licença MIT), conferido no GitHub em 28/11/2026. Guia escrito pela Oficina do BirutIA. Este guia não substitui orientação jurídica.</p>
+      <details class="formatos">
+        <summary><span class="fmt-k">Baixar o material</span><span class="fmt-abrir">Escolher o formato</span></summary>
+        <div class="fmt-corpo">
+          <div class="fmt-opcoes" role="radiogroup" aria-label="Formato do arquivo">
+            <label class="fmt-op"><input type="radio" name="fmt" value="pdf" checked data-href="agent-reach-internet-para-o-agente.pdf" data-nome="PDF" data-desc="Para ler e imprimir" data-material="Agent Reach: o seu agente lendo YouTube, GitHub, Reddit e mais (PDF)"><span>PDF</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="docx" data-href="agent-reach-internet-para-o-agente.docx" data-nome="Word" data-desc="Para editar" data-material="Agent Reach: o seu agente lendo YouTube, GitHub, Reddit e mais (Word)"><span>Word</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="md" data-href="agent-reach-internet-para-o-agente.md" data-nome=".md" data-desc="Para usar com IA" data-material="Agent Reach: o seu agente lendo YouTube, GitHub, Reddit e mais (.md)"><span>.md</span></label>
+          </div>
+          <div class="fmt-previa">
+            <span class="fmt-ico" data-ext="pdf"><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#e5322d"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">PDF</text></svg></span>
+            <span class="fmt-ico" data-ext="docx" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#2b6fd6"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">DOC</text></svg></span>
+            <span class="fmt-ico" data-ext="md" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#7c4df0"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">.MD</text></svg></span>
+            <div class="fmt-texto"><strong class="fmt-nome"></strong><span class="fmt-desc"></span></div>
+            <a class="btn btn-laranja fmt-baixar" href="agent-reach-internet-para-o-agente.pdf" download data-material="Agent Reach: o seu agente lendo YouTube, GitHub, Reddit e mais (PDF)">↓ Baixar <span>PDF</span></a>
+          </div>
+          <p class="fmt-nota" hidden><strong>O que é .md?</strong> É o Markdown: um arquivo de texto simples que o Claude, o ChatGPT e programas de notas, como o Obsidian, leem direto. Ideal para colar na IA ou guardar no seu cofre de notas.</p>
+        </div>
+      </details>
+      <a class="voltar voltar-fim" href="./">← Voltar para a página inicial</a>
+      <p class="nota-fonte">Conferido em 28/11/2026. As ferramentas de IA mudam com frequência.</p>
+    </main>
+    <footer class="rodape">
+      <img src="img/biruta.png" alt="">
+      <p class="aviso">Material feito pela Oficina do BirutIA, a partir do uso real na agência.</p>
+      <p>Oficina do BirutIA · feita com o Claude · <a href="privacidade.html">Privacidade</a></p>
+    </footer>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="js/fundo3d.js" defer></script>
+  <script src="js/pagina.js" defer></script>
+  <script src="js/cadastro.js" defer></script>
+  <script src="js/subir.js" defer></script>
+  <script src="js/formatos.js" defer></script>
+</body>
+</html>

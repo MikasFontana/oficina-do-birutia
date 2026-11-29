@@ -123,18 +123,29 @@
         <div class="vitrine" id="vitrine" aria-label="Destaques e prateleiras por tema"></div>
 
         <div class="painel" id="todos">
-          <aside class="filtros" aria-label="Filtros">
-            <div class="busca">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20 L16 16"/></svg>
-              <input id="busca" type="search" placeholder="Buscar material" aria-label="Buscar material">
+          <aside class="filtros vidro" id="filtros" aria-label="Filtros">
+            <div class="filtros-topo">
+              <span class="filtros-nome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filtros</span></span>
+              <button class="recolher" type="button" id="recolher" aria-expanded="true" aria-controls="filtros-corpo" aria-label="Recolher filtros"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
             </div>
-            <details class="filtros-caixa" id="filtros-caixa" open>
-              <summary>Filtros</summary>
-              <fieldset><legend>Nível</legend><div id="f-nivel"></div></fieldset>
-              <fieldset><legend>Assunto</legend><div id="f-assunto"></div></fieldset>
-              <fieldset><legend>Tipo</legend><div id="f-tipo"></div></fieldset>
-              <button class="limpar-filtros" type="button" id="limpar-filtros">Limpar filtros</button>
-            </details>
+            <div class="trilho-icones" aria-hidden="true">
+              <button type="button" tabindex="-1" data-alvo="busca" data-dica="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+              <button type="button" tabindex="-1" data-alvo="f-nivel" data-dica="Nível"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6M12 20V9M19 20V4"/></svg></button>
+              <button type="button" tabindex="-1" data-alvo="f-assunto" data-dica="Assunto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16"/></svg></button>
+              <button type="button" tabindex="-1" data-alvo="f-tipo" data-dica="Tipo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></button>
+            </div>
+            <div class="filtros-corpo" id="filtros-corpo">
+              <div class="filtros-miolo">
+                <div class="busca">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20 L16 16"/></svg>
+                  <input id="busca" type="search" placeholder="Buscar material" aria-label="Buscar material">
+                </div>
+                <fieldset><legend>Nível</legend><div class="f-grupo" id="f-nivel"></div></fieldset>
+                <fieldset><legend>Assunto</legend><div class="f-grupo f-arvore" id="f-assunto"></div></fieldset>
+                <fieldset><legend>Tipo</legend><div class="f-grupo" id="f-tipo"></div></fieldset>
+                <button class="limpar-filtros" type="button" id="limpar-filtros">Limpar filtros</button>
+              </div>
+            </div>
           </aside>
           <div class="painel-lista">
             <h3 class="painel-titulo">Todos os materiais</h3>
@@ -856,6 +867,46 @@
             <div class="conteudo-borrado" aria-hidden="true"><p>Uma skill aberta para o Claude Code que lê um vídeo de referência e monta o mesmo ritmo de cortes, legendas e efeitos para o seu produto. Veja como instalar, quanto custa e onde está o limite do direito de imagem.</p></div>
             <div class="acoes"><a class="btn btn-escuro" href="hypit-estrutura-de-video-viral.html">Ler o guia</a></div>
             <div class="cadeado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><strong>Em breve</strong><span class="regressiva">Libera em 2 de dez, 18h</span></div></div>
+          </li>
+          <li class="etiqueta t-tracejada bloqueada" data-cats="embreve guias plat-claude" data-libera="2026-12-03T10:00" data-lancamento="2026-12-03T10:00" data-texto="agent reach: o seu agente lendo youtube, github, reddit e mais claude code um projeto aberto que dá ao claude code acesso de leitura a várias plataformas com um comando só. veja como instalar, o que funciona sem login e por que usar conta secundária nas redes.">
+            <span class="furo" aria-hidden="true"></span>
+            <p class="cat">Claude Code · Passo a passo</p>
+            <h3>Agent Reach: o seu agente lendo YouTube, GitHub, Reddit e mais</h3>
+            <div class="conteudo-borrado" aria-hidden="true"><p>Um projeto aberto que dá ao Claude Code acesso de leitura a várias plataformas com um comando só. Veja como instalar, o que funciona sem login e por que usar conta secundária nas redes.</p></div>
+            <div class="acoes"><a class="btn btn-escuro" href="agent-reach-internet-para-o-agente.html">Ler o guia</a></div>
+            <div class="cadeado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><strong>Em breve</strong><span class="regressiva">Libera em 3 de dez, 10h</span></div></div>
+          </li>
+          <li class="etiqueta t-tracejada bloqueada" data-cats="embreve guias plat-chatgpt" data-libera="2026-12-03T18:00" data-lancamento="2026-12-03T18:00" data-texto="chatgpt no seu e-mail e na agenda do icloud, com segurança chatgpt os plugins de icloud mail e icloud calendar ligam o chatgpt ao e-mail e à agenda da apple. veja como conectar com a senha específica de app, pedidos prontos e o que conferir antes de deixar a ia enviar qualquer coisa.">
+            <span class="furo" aria-hidden="true"></span>
+            <p class="cat">ChatGPT · Passo a passo</p>
+            <h3>ChatGPT no seu e-mail e na agenda do iCloud, com segurança</h3>
+            <div class="conteudo-borrado" aria-hidden="true"><p>Os plugins de iCloud Mail e iCloud Calendar ligam o ChatGPT ao e-mail e à agenda da Apple. Veja como conectar com a senha específica de app, pedidos prontos e o que conferir antes de deixar a IA enviar qualquer coisa.</p></div>
+            <div class="acoes"><a class="btn btn-escuro" href="chatgpt-no-email-e-agenda-do-icloud.html">Ler o guia</a></div>
+            <div class="cadeado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><strong>Em breve</strong><span class="regressiva">Libera em 3 de dez, 18h</span></div></div>
+          </li>
+          <li class="etiqueta t-tracejada bloqueada" data-cats="embreve guias " data-libera="2026-12-04T10:00" data-lancamento="2026-12-04T10:00" data-texto="higgsfield no claude: imagem, vídeo e voz pedindo na conversa design e vídeo a higgsfield reúne vários modelos de imagem, vídeo e áudio e tem um conector para o claude. veja como conectar, pedidos prontos para o seu negócio e o principal cuidado: é um serviço pago, com teste que renova sozinho.">
+            <span class="furo" aria-hidden="true"></span>
+            <p class="cat">Design e vídeo · Passo a passo</p>
+            <h3>Higgsfield no Claude: imagem, vídeo e voz pedindo na conversa</h3>
+            <div class="conteudo-borrado" aria-hidden="true"><p>A Higgsfield reúne vários modelos de imagem, vídeo e áudio e tem um conector para o Claude. Veja como conectar, pedidos prontos para o seu negócio e o principal cuidado: é um serviço pago, com teste que renova sozinho.</p></div>
+            <div class="acoes"><a class="btn btn-escuro" href="higgsfield-imagem-video-e-voz-no-claude.html">Ler o guia</a></div>
+            <div class="cadeado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><strong>Em breve</strong><span class="regressiva">Libera em 4 de dez, 10h</span></div></div>
+          </li>
+          <li class="etiqueta t-tracejada bloqueada" data-cats="embreve guias plat-claude" data-libera="2026-12-04T18:00" data-lancamento="2026-12-04T18:00" data-texto="instagram ligado ao claude sem arriscar a sua conta claude três caminhos para o claude ler as suas métricas do instagram, ajudar a agendar e analisar posts, do mais fácil ao mais técnico, sempre pelo login oficial da meta e nunca entregando a sua senha.">
+            <span class="furo" aria-hidden="true"></span>
+            <p class="cat">Claude · Passo a passo</p>
+            <h3>Instagram ligado ao Claude sem arriscar a sua conta</h3>
+            <div class="conteudo-borrado" aria-hidden="true"><p>Três caminhos para o Claude ler as suas métricas do Instagram, ajudar a agendar e analisar posts, do mais fácil ao mais técnico, sempre pelo login oficial da Meta e nunca entregando a sua senha.</p></div>
+            <div class="acoes"><a class="btn btn-escuro" href="instagram-ligado-ao-claude-sem-risco.html">Ler o guia</a></div>
+            <div class="cadeado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><strong>Em breve</strong><span class="regressiva">Libera em 4 de dez, 18h</span></div></div>
+          </li>
+          <li class="etiqueta t-tracejada bloqueada" data-cats="embreve guias " data-libera="2026-12-05T10:00" data-lancamento="2026-12-05T10:00" data-texto="nod: o agente pessoal do n8n que pede o seu sim antes de agir repositórios um agente aberto e gratuito que roda no seu computador, usa sites e apps de verdade e para antes de enviar, pagar ou apagar. veja como instalar, os primeiros pedidos e os cuidados de uma versão em teste.">
+            <span class="furo" aria-hidden="true"></span>
+            <p class="cat">Repositórios · Passo a passo</p>
+            <h3>Nod: o agente pessoal do n8n que pede o seu sim antes de agir</h3>
+            <div class="conteudo-borrado" aria-hidden="true"><p>Um agente aberto e gratuito que roda no seu computador, usa sites e apps de verdade e para antes de enviar, pagar ou apagar. Veja como instalar, os primeiros pedidos e os cuidados de uma versão em teste.</p></div>
+            <div class="acoes"><a class="btn btn-escuro" href="nod-agente-pessoal-que-pede-aprovacao.html">Ler o guia</a></div>
+            <div class="cadeado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><strong>Em breve</strong><span class="regressiva">Libera em 5 de dez, 10h</span></div></div>
           </li>
           <li class="etiqueta t-roxo" data-cats="guias" data-lancamento="2026-11-28T21:00" data-texto="oito apps pagos que ganharam versão grátis e aberta repositórios com a ia, recriar um programa ficou muito mais rápido. veja oito alternativas abertas a ferramentas pagas como figma, word, intercom e superhuman, com o estágio de cada uma e como testar sem dor de cabeça.">
             <span class="furo" aria-hidden="true"></span><span class="selo">Novo</span>
