@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Replica: estudar um app e lançar o seu, com marca própria · Oficina do BirutIA</title>
+  <meta name="description" content="Um pacote aberto de 11 skills que mapeia um app, reconstrói as funções, testa, lê as reclamações dos usuários e ajuda a lançar com nome e marca seus. A ordem de uso e os cuidados com marca e direito autoral.">
+  <meta name="theme-color" content="#1c1d20">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/cadastro.css">
+</head>
+<body>
+  <canvas id="fundo3d" aria-hidden="true"></canvas>
+  <div class="quadro" aria-hidden="true"></div>
+  <div class="pagina">
+    <header class="topo">
+      <a class="marca" href="./"><img src="img/biruta.png" alt="">Oficina do Birut<span class="ia">IA</span></a>
+      <nav aria-label="Principal">
+        <a href="./#materiais">Materiais</a>
+        <a href="./#como">O que oferecemos</a>
+        <a href="./#pedido">Contato</a>
+      </nav>
+    </header>
+    <main class="guia">
+      <a class="voltar" href="./">← Voltar para a página inicial</a>
+      <p class="migalha"><a href="./#materiais">Materiais</a> / Claude Code</p>
+      <h1>Replica: estudar um app e lançar o seu, com marca própria</h1>
+      <p class="lide">Um pacote aberto de 11 skills que mapeia um app, reconstrói as funções, testa, lê as reclamações dos usuários e ajuda a lançar com nome e marca seus. A ordem de uso e os cuidados com marca e direito autoral.</p>
+<p>O <strong>Replica</strong> (GitHub <strong>Jakeschincariol/replica-skill</strong>, licença MIT) é um pacote de <strong>11 skills</strong> para o Claude Code que segue o caminho completo: estuda um app, reconstrói o que ele faz, testa, descobre do que os usuários reclamam e ajuda a lançar uma versão <strong>sua</strong>, com nome e visual próprios. Nós usamos aqui na Oficina.</p>
+<p class="alerta">A regra do próprio projeto: recriar <strong>o que o app faz</strong>, deixando de fora o que pertence ao dono. Código, logo, textos e imagens do original ficam fora.</p>
+<h2>As 11 skills, na ordem</h2>
+<p>1. <strong>recon:</strong> mapeia telas, fluxos e dados a partir do que é público.</p>
+<p>2. <strong>architect:</strong> planeja tecnologia, banco de dados e servidor.</p>
+<p>3. <strong>design:</strong> cria um visual próprio.</p>
+<p>4. <strong>build:</strong> constrói o app tela por tela.</p>
+<p>5. <strong>backend:</strong> login, banco, pagamento e integrações.</p>
+<p>6. <strong>test:</strong> percorre os fluxos procurando erros.</p>
+<p>7. <strong>diff:</strong> compara com o original e lista o que falta.</p>
+<p>8. <strong>entrepreneur:</strong> lê avaliações reais e transforma reclamações em melhorias.</p>
+<p>9. <strong>brand:</strong> cria nome e marca e procura restos do original no código.</p>
+<p>10. <strong>launch:</strong> página de venda, preço e texto de loja.</p>
+<p>11. <strong>deploy:</strong> coloca no ar no seu domínio, só quando você mandar.</p>
+<h2>Passo a passo</h2>
+<section class="passo-guia"><span class="num" aria-hidden="true">1</span><h3>Instale como plugin no Claude Code</h3>
+<p>Envie um comando por vez:</p>
+<p><code>`</code></p>
+<p>/plugin marketplace add Jakeschincariol/replica-skill</p>
+<p><code>`</code></p>
+<p><code>`</code></p>
+<p>/plugin install replica-skill@replica-skill</p>
+<p><code>`</code></p>
+<p>As ferramentas pedem Python 3.8 ou mais novo.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">2</span><h3>Comece validando a ideia</h3>
+<p>Antes de construir qualquer coisa, descubra se vale a pena:</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Vale a pena?</p><p class="prompt-texto">/replica-skill:replica-entrepreneur Quero avaliar um app de [categoria], como [nome do app]. Leia avaliações públicas, mostre as principais reclamações com o link da fonte e o tamanho da amostra, e diga se vale construir uma versão melhor para [público].</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">3</span><h3>Siga a ordem, uma skill por vez</h3>
+<p>Cada skill salva o resultado na pasta <code>replica</code> do projeto, e a próxima lê de lá. Revise cada entrega antes de seguir.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">4</span><h3>Faça virar seu antes de lançar</h3>
+<p>Rode a skill <strong>brand</strong> e a varredura que procura o nome, o domínio e as cores do original no seu código.</p>
+</section>
+<h2>Avisos</h2>
+<p class="alerta">A varredura procura o que você mandar procurar, mas não avalia risco jurídico. Antes de vender, pesquise o nome novo no INPI e nas lojas de apps.</p>
+<p class="alerta">Não use nome, logo ou visual que confunda o cliente, nem o nome do original em anúncios. Marca e concorrência desleal estão na Lei 9.279/1996.</p>
+<p class="alerta">Use contas suas para estudar o app original e respeite os termos de uso dele.</p>
+<h2>Checklist final</h2>
+<ul>
+<li>[ ] Validei a ideia antes de construir</li>
+<li>[ ] Revisei cada etapa</li>
+<li>[ ] Nome e visual são meus</li>
+<li>[ ] Pesquisei a marca no INPI</li>
+</ul>
+<h2>Quem fez</h2>
+<p>Replica de Jake Schincariol (github.com/Jakeschincariol/replica-skill, licença MIT), conferido no GitHub em 28/11/2026. Guia escrito pela Oficina do BirutIA. Este guia não substitui orientação jurídica.</p>
+      <details class="formatos">
+        <summary><span class="fmt-k">Baixar o material</span><span class="fmt-abrir">Escolher o formato</span></summary>
+        <div class="fmt-corpo">
+          <div class="fmt-opcoes" role="radiogroup" aria-label="Formato do arquivo">
+            <label class="fmt-op"><input type="radio" name="fmt" value="pdf" checked data-href="replica-recriar-um-app-com-a-sua-marca.pdf" data-nome="PDF" data-desc="Para ler e imprimir" data-material="Replica: estudar um app e lançar o seu, com marca própria (PDF)"><span>PDF</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="docx" data-href="replica-recriar-um-app-com-a-sua-marca.docx" data-nome="Word" data-desc="Para editar" data-material="Replica: estudar um app e lançar o seu, com marca própria (Word)"><span>Word</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="md" data-href="replica-recriar-um-app-com-a-sua-marca.md" data-nome=".md" data-desc="Para usar com IA" data-material="Replica: estudar um app e lançar o seu, com marca própria (.md)"><span>.md</span></label>
+          </div>
+          <div class="fmt-previa">
+            <span class="fmt-ico" data-ext="pdf"><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#e5322d"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">PDF</text></svg></span>
+            <span class="fmt-ico" data-ext="docx" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#2b6fd6"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">DOC</text></svg></span>
+            <span class="fmt-ico" data-ext="md" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#7c4df0"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">.MD</text></svg></span>
+            <div class="fmt-texto"><strong class="fmt-nome"></strong><span class="fmt-desc"></span></div>
+            <a class="btn btn-laranja fmt-baixar" href="replica-recriar-um-app-com-a-sua-marca.pdf" download data-material="Replica: estudar um app e lançar o seu, com marca própria (PDF)">↓ Baixar <span>PDF</span></a>
+          </div>
+          <p class="fmt-nota" hidden><strong>O que é .md?</strong> É o Markdown: um arquivo de texto simples que o Claude, o ChatGPT e programas de notas, como o Obsidian, leem direto. Ideal para colar na IA ou guardar no seu cofre de notas.</p>
+        </div>
+      </details>
+      <a class="voltar voltar-fim" href="./">← Voltar para a página inicial</a>
+      <p class="nota-fonte">Conferido em 28/11/2026. As ferramentas de IA mudam com frequência.</p>
+    </main>
+    <footer class="rodape">
+      <img src="img/biruta.png" alt="">
+      <p class="aviso">Material feito pela Oficina do BirutIA, a partir do uso real na agência.</p>
+      <p>Oficina do BirutIA · feita com o Claude · <a href="privacidade.html">Privacidade</a></p>
+    </footer>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="js/fundo3d.js" defer></script>
+  <script src="js/pagina.js" defer></script>
+  <script src="js/cadastro.js" defer></script>
+  <script src="js/subir.js" defer></script>
+  <script src="js/formatos.js" defer></script>
+</body>
+</html>
