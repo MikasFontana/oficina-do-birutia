@@ -259,6 +259,47 @@ var LINK_FORMULARIO = "https://docs.google.com/forms/d/e/1FAIpQLSeSofeChquem0vQq
     montarVitrine();
     aplicar();
     setInterval(function () { montarVitrine(); aplicar(); }, 60000);
+
+    // quem chega pelo link de um vídeo (?dica=<começo do nome da página>) é levado até o cartão:
+    // a tela escurece e desfoca, e o cartão fica por cima com a borda piscando. Visita comum não muda nada.
+    var dica = (new URLSearchParams(location.search).get("dica") || "").toLowerCase().replace(/[^a-z0-9-]/g, "");
+    var alvo = dica && (itens.filter(function (li) { return linkDe(li) === dica + ".html"; })[0] ||
+      itens.filter(function (li) { var h = linkDe(li); return h && h.indexOf(dica) === 0; })[0]);
+    if (alvo) {
+      abrirNoPainel();
+      setTimeout(function () {
+        // rolagem própria (a suave do navegador para no meio nesta página): 1 s até o cartão ficar no centro
+        var r0 = alvo.getBoundingClientRect();
+        var de = scrollY, ate = Math.max(0, scrollY + r0.top - Math.max(20, (innerHeight - r0.height) / 2)), t0 = 0, feito = false;
+        var fim = function () { if (feito) return; feito = true; window.scrollTo({ top: ate, behavior: "instant" }); setTimeout(mostrar, 150); };
+        var passo = function (ts) {
+          if (!t0) t0 = ts;
+          var p = Math.min(1, (ts - t0) / 1000), e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+          window.scrollTo({ top: de + (ate - de) * e, behavior: "instant" });
+          if (p < 1) requestAnimationFrame(passo); else fim();
+        };
+        requestAnimationFrame(passo);
+        setTimeout(fim, 1600); // garantia se a aba estiver em segundo plano
+        function mostrar() {
+          var r = alvo.getBoundingClientRect();
+          var veu = document.createElement("div");
+          veu.className = "foco-veu";
+          var copia = alvo.cloneNode(true);
+          copia.classList.add("foco-copia");
+          copia.style.cssText = "top:" + r.top + "px;left:" + r.left + "px;width:" + r.width + "px;height:" + r.height + "px";
+          document.body.appendChild(veu);
+          document.body.appendChild(copia);
+          var tirar = function () {
+            veu.classList.add("sai"); copia.classList.add("sai");
+            setTimeout(function () { veu.remove(); copia.remove(); }, 400);
+            window.removeEventListener("scroll", tirar);
+          };
+          veu.addEventListener("click", tirar);
+          setTimeout(function () { window.addEventListener("scroll", tirar, { passive: true }); }, 300);
+          setTimeout(tirar, 4500);
+        }
+      }, 400);
+    }
   }
 
   // botão "Copiar pedido"
