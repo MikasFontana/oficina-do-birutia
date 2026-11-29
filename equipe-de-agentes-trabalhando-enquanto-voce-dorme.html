@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equipe de agentes no Claude Code: trabalho pronto enquanto você dorme · Oficina do BirutIA</title>
+  <meta name="description" content="Um orquestrador que distribui e subagentes com função própria (pesquisa, escrita e revisão), rodando no horário que você marcar. Os pedidos para montar a equipe, agendar a rotina e acordar com tudo numa pasta de revisão.">
+  <meta name="theme-color" content="#1c1d20">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/cadastro.css">
+</head>
+<body>
+  <canvas id="fundo3d" aria-hidden="true"></canvas>
+  <div class="quadro" aria-hidden="true"></div>
+  <div class="pagina">
+    <header class="topo">
+      <a class="marca" href="./"><img src="img/biruta.png" alt="">Oficina do Birut<span class="ia">IA</span></a>
+      <nav aria-label="Principal">
+        <a href="./#materiais">Materiais</a>
+        <a href="./#como">O que oferecemos</a>
+        <a href="./#pedido">Contato</a>
+      </nav>
+    </header>
+    <main class="guia">
+      <a class="voltar" href="./">← Voltar para a página inicial</a>
+      <p class="migalha"><a href="./#materiais">Materiais</a> / Claude Code</p>
+      <h1>Equipe de agentes no Claude Code: trabalho pronto enquanto você dorme</h1>
+      <p class="lide">Um orquestrador que distribui e subagentes com função própria (pesquisa, escrita e revisão), rodando no horário que você marcar. Os pedidos para montar a equipe, agendar a rotina e acordar com tudo numa pasta de revisão.</p>
+<p>Um chat só, fazendo tudo em sequência, enche o contexto e começa a errar no detalhe. A saída é dividir o trabalho como numa equipe: um <strong>orquestrador</strong> (a conversa principal do Claude Code) distribui as tarefas e os <strong>subagentes</strong> executam. Cada subagente tem <strong>as próprias instruções e o próprio contexto</strong>, trabalha em paralelo e devolve só o resultado. Assim a conversa principal fica limpa.</p>
+<p>Exemplos do que dá para acordar pronto:</p>
+<ul>
+<li>e-mails resumidos e respostas <strong>rascunhadas</strong> (nunca enviadas sozinhas);</li>
+<li>a agenda do dia organizada;</li>
+<li>a pesquisa de concorrentes;</li>
+<li>os posts da semana esperando revisão.</li>
+</ul>
+<h2>Passo a passo</h2>
+<section class="passo-guia"><span class="num" aria-hidden="true">1</span><h3>Crie uma pasta para a equipe</h3>
+<p>Por exemplo, <code>equipe-da-madrugada</code>, com uma subpasta <code>revisao</code>. Abra o Claude Code nela.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">2</span><h3>Crie os três subagentes</h3>
+<p>No Claude Code, o comando <code>/agents</code> abre o gerenciador de subagentes. Também dá para pedir:</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Criar a equipe</p><p class="prompt-texto">Crie três subagentes deste projeto em .claude/agents/: 1. pesquisa: busca informação atual e anota a fonte de cada dado; 2. escrita: transforma a pesquisa em textos no meu tom, sem inventar nada que não esteja na pesquisa; 3. revisao: confere cada número, preço, data e link na fonte oficial, corrige o que estiver errado e lista o que corrigiu. Dê a cada um só as ferramentas de que precisa. Depois me mostre os três arquivos.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">3</span><h3>Teste à mão antes de agendar</h3>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Rodada de teste</p><p class="prompt-texto">Use os subagentes pesquisa, escrita e revisao para preparar [tarefa, por exemplo: 3 posts sobre o assunto X]. Rode a pesquisa primeiro, depois a escrita e por último a revisão. Salve tudo em revisao/ com a data de hoje e um relatório de três partes: feito, corrigido e pendente.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p>Leia o relatório. Se algo saiu fraco, ajuste as instruções do subagente certo, não a equipe inteira.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">4</span><h3>Agende a rotina</h3>
+<p>Quando a rodada de teste estiver boa, agende o mesmo pedido para a madrugada. No Claude Code, o comando <code>/schedule</code> cria uma rotina que roda na nuvem no horário marcado; no app do Claude para computador também há tarefas agendadas. Os nomes e os planos que liberam cada recurso mudam, então confira na documentação oficial do Claude Code.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Agendar</p><p class="prompt-texto">Agende a rodada de teste para rodar todo dia às 3h. Se algum subagente falhar, registre o erro no relatório em vez de parar. Nunca publique, envie e-mail ou apague nada: tudo fica em revisao/ esperando a minha aprovação.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">5</span><h3>De manhã, revise e aprove</h3>
+<p>Abra a pasta <code>revisao</code>, leia o relatório e só então publique ou envie.</p>
+</section>
+<h2>Ideias de equipe</h2>
+<ul>
+<li><strong>Caixa de entrada:</strong> um subagente resume os e-mails da noite, outro rascunha as respostas, o revisor confere nomes e valores (precisa do conector do Gmail ligado).</li>
+<li><strong>Concorrência:</strong> um pesquisa o que os concorrentes postaram, outro compara com os seus posts, o revisor confere os links.</li>
+<li><strong>Conteúdo da semana:</strong> pesquisa de assunto, roteiro de 5 posts e revisão de fatos.</li>
+</ul>
+<h2>Avisos</h2>
+<p class="alerta">Agente alucina: o revisor existe porque preço, data e link mudam. Mesmo assim, a última palavra é sua.</p>
+<p class="alerta">Rotina agendada gasta o seu limite de uso enquanto você dorme. Comece com uma rodada por dia.</p>
+<p class="alerta">Dados de clientes são dados pessoais (LGPD). Não deixe a equipe enviar nada para fora sem a sua aprovação.</p>
+<h2>Checklist final</h2>
+<ul>
+<li>[ ] Criei a pasta e a subpasta de revisão</li>
+<li>[ ] Criei os três subagentes</li>
+<li>[ ] Rodei um teste à mão</li>
+<li>[ ] Agendei a rotina sem permissão para publicar ou enviar</li>
+<li>[ ] Revisei o relatório antes de usar</li>
+</ul>
+<h2>Quem fez</h2>
+<p>Método da Oficina do BirutIA, a partir da equipe que usamos para escrever e conferir os guias deste site. Recursos do Claude Code (subagentes e rotinas agendadas) conforme a documentação oficial da Anthropic.</p>
+      <details class="formatos">
+        <summary><span class="fmt-k">Baixar o material</span><span class="fmt-abrir">Escolher o formato</span></summary>
+        <div class="fmt-corpo">
+          <div class="fmt-opcoes" role="radiogroup" aria-label="Formato do arquivo">
+            <label class="fmt-op"><input type="radio" name="fmt" value="pdf" checked data-href="equipe-de-agentes-trabalhando-enquanto-voce-dorme.pdf" data-nome="PDF" data-desc="Para ler e imprimir" data-material="Equipe de agentes no Claude Code: trabalho pronto enquanto você dorme (PDF)"><span>PDF</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="docx" data-href="equipe-de-agentes-trabalhando-enquanto-voce-dorme.docx" data-nome="Word" data-desc="Para editar" data-material="Equipe de agentes no Claude Code: trabalho pronto enquanto você dorme (Word)"><span>Word</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="md" data-href="equipe-de-agentes-trabalhando-enquanto-voce-dorme.md" data-nome=".md" data-desc="Para usar com IA" data-material="Equipe de agentes no Claude Code: trabalho pronto enquanto você dorme (.md)"><span>.md</span></label>
+          </div>
+          <div class="fmt-previa">
+            <span class="fmt-ico" data-ext="pdf"><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#e5322d"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">PDF</text></svg></span>
+            <span class="fmt-ico" data-ext="docx" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#2b6fd6"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">DOC</text></svg></span>
+            <span class="fmt-ico" data-ext="md" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#7c4df0"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">.MD</text></svg></span>
+            <div class="fmt-texto"><strong class="fmt-nome"></strong><span class="fmt-desc"></span></div>
+            <a class="btn btn-laranja fmt-baixar" href="equipe-de-agentes-trabalhando-enquanto-voce-dorme.pdf" download data-material="Equipe de agentes no Claude Code: trabalho pronto enquanto você dorme (PDF)">↓ Baixar <span>PDF</span></a>
+          </div>
+          <p class="fmt-nota" hidden><strong>O que é .md?</strong> É o Markdown: um arquivo de texto simples que o Claude, o ChatGPT e programas de notas, como o Obsidian, leem direto. Ideal para colar na IA ou guardar no seu cofre de notas.</p>
+        </div>
+      </details>
+      <a class="voltar voltar-fim" href="./">← Voltar para a página inicial</a>
+      <p class="nota-fonte">Conferido em 29/11/2026. As ferramentas de IA mudam com frequência.</p>
+    </main>
+    <footer class="rodape">
+      <img src="img/biruta.png" alt="">
+      <p class="aviso">Material feito pela Oficina do BirutIA, a partir do uso real na agência.</p>
+      <p>Oficina do BirutIA · feita com o Claude · <a href="privacidade.html">Privacidade</a></p>
+    </footer>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="js/fundo3d.js" defer></script>
+  <script src="js/pagina.js" defer></script>
+  <script src="js/cadastro.js" defer></script>
+  <script src="js/subir.js" defer></script>
+  <script src="js/formatos.js" defer></script>
+</body>
+</html>
