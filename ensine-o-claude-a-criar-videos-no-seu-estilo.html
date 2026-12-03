@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ensine o Claude a criar vídeos no seu estilo · Oficina do BirutIA</title>
+  <meta name="description" content="O método que usamos para criar os vídeos da Oficina: estudar uma referência, montar uma biblioteca de objetos, dar memória ao projeto e deixar o Claude animar no tempo da sua voz. Com os pedidos prontos e um kit grátis para baixar.">
+  <meta name="theme-color" content="#1c1d20">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/cadastro.css">
+</head>
+<body>
+  <canvas id="fundo3d" aria-hidden="true"></canvas>
+  <div class="quadro" aria-hidden="true"></div>
+  <div class="pagina">
+    <header class="topo">
+      <a class="marca" href="./"><img src="img/biruta.png" alt="">Oficina do Birut<span class="ia">IA</span></a>
+      <nav aria-label="Principal">
+        <a href="./#materiais">Materiais</a>
+        <a href="./#como">O que oferecemos</a>
+        <a href="./#pedido">Contato</a>
+      </nav>
+    </header>
+    <main class="guia">
+      <a class="voltar" href="./">← Voltar para a página inicial</a>
+      <p class="migalha"><a href="./#materiais">Materiais</a> / Design e vídeo</p>
+      <h1>Ensine o Claude a criar vídeos no seu estilo</h1>
+      <p class="lide">O método que usamos para criar os vídeos da Oficina: estudar uma referência, montar uma biblioteca de objetos, dar memória ao projeto e deixar o Claude animar no tempo da sua voz. Com os pedidos prontos e um kit grátis para baixar.</p>
+<p>Este é o método que usamos para criar os vídeos da Oficina do BirutIA sem abrir um editor de vídeo. O Claude escreve as cenas em código, o <strong>Remotion</strong> transforma o código em vídeo, e a voz marca o tempo de cada palavra. O segredo não é um pedido mágico: é <strong>ensinar o Claude uma vez e salvar o que ele aprendeu</strong>.</p>
+<p>Baixe o kit com o modelo de instruções, a biblioteca de objetos, os pedidos prontos e os comandos da folha de contato:</p>
+<p><a class="btn btn-laranja" href="downloads/kit-estudio-de-video.zip" download>↓ Baixar o kit grátis</a></p>
+<h2>O que você precisa</h2>
+<ul>
+<li><strong>Claude Code</strong>, que é o Claude trabalhando direto numa pasta do seu computador. Ele pede um plano pago do Claude: confira o seu.</li>
+<li><strong>Remotion</strong>, o programa que transforma código em vídeo. É livre para uso individual e de equipes pequenas; leia a licença antes de usar em empresa grande (remotion.dev).</li>
+<li><strong>ffmpeg</strong>, para mexer em vídeo, e <strong>Whisper</strong>, para transcrever a fala no seu próprio computador. Os dois são gratuitos.</li>
+</ul>
+<h2>Passo a passo</h2>
+<section class="passo-guia"><span class="num" aria-hidden="true">1</span><h3>Escolha de 3 a 4 vídeos de referência</h3>
+<p>Procure vídeos que cresceram na última semana e que tenham o <strong>estilo</strong> que você quer aprender, mesmo que o assunto seja outro. Salve os arquivos numa pasta chamada <code>referencias</code>.</p>
+<p class="alerta">Estudo não é cópia. Aprenda o jeito de contar, nunca copie a história, o personagem nem o texto de outra pessoa.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">2</span><h3>Ensine a IA a enxergar</h3>
+<p>A IA olha poucos quadros por segundo de um vídeo e perde o que importa: câmera, ritmo, movimento. Por isso tire os quadros você mesmo, com a <strong>folha de contato</strong> do kit (um monte de quadros lado a lado, na ordem), e transcreva a fala com o <code>transcrever.py</code>.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Analisar a referência</p><p class="prompt-texto">Na pasta referencias/ estão vídeos de um estilo que eu admiro. Para cada vídeo, use a folha de contato (quadros lado a lado) e a transcrição. Analise cena por cena: como é a câmera, o ritmo das cenas, as cores, o texto na tela, os objetos e o personagem. Me diga o que o vídeo faz que eu não estou vendo. Não copie história nem texto: quero entender a técnica.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">3</span><h3>Monte uma biblioteca de objetos</h3>
+<p>Em vez de pedir tudo do zero a cada vídeo, peça uma coleção de objetos em código, nas suas cores. O kit traz uma pronta, com guindaste, tijolos, envelopes, pastas, escudo, lupa, calendário e mais, para você usar de ponto de partida.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Montar a biblioteca</p><p class="prompt-texto">Com base na análise, crie a pasta biblioteca/ com os objetos e os movimentos que esse estilo usa. Cada objeto deve ser um componente de código, nas minhas cores (veja o CLAUDE.md). Faça uma página que mostre todos os objetos juntos, para eu conferir. Não crie cena nenhuma ainda.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">4</span><h3>Dê uma memória ao projeto</h3>
+<p>Copie o modelo <code>CLAUDE.md</code> do kit para a pasta do projeto e preencha as lacunas: formato, cores, fontes, regras. O Claude lê esse arquivo toda vez que abre, e por isso o vigésimo vídeo sai com a cara do primeiro.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Salvar o aprendizado</p><p class="prompt-texto">Leia o CLAUDE.md. Salve nele o que aprendemos hoje sobre o estilo: [descreva]. Quero que, em toda conversa nova, você leia este arquivo e a biblioteca antes de criar qualquer cena.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">5</span><h3>Escreva o roteiro do seu jeito e aprove antes da voz</h3>
+<p>Frases curtas, tom de conversa, lido em voz alta. Só depois de aprovar o texto gere a voz. Se usar voz clonada, avise na descrição do vídeo que ela é feita com inteligência artificial.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Roteiro</p><p class="prompt-texto">Escreva o roteiro de [assunto] em tom de conversa, frases curtas, uns [40] segundos. Divida em cenas, uma por frase. Me mostre só o texto, para eu aprovar antes de gerar a voz.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">6</span><h3>Marque o tempo de cada palavra</h3>
+<p>Com a voz pronta, o Whisper marca o tempo de cada palavra. É esse tempo que faz a palavra grande aparecer exatamente quando você fala.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Tempo das palavras</p><p class="prompt-texto">A voz já está na pasta. Transcreva com tempo de cada palavra (Whisper local), corrija os termos de marca pelo texto aprovado e guarde o resultado em tempos/.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">7</span><h3>Prévia, render e publicação</h3>
+<p>Peça sempre <strong>3 quadros de prévia</strong> antes de renderizar. Depois, o volume no padrão das redes e uma música baixa por baixo da voz.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Montar e renderizar</p><p class="prompt-texto">Monte as cenas no tempo da fala, com a palavra grande no topo. Mostre 3 quadros de prévia. Depois do meu ok, renderize em MP4, deixe o volume em -14 LUFS e uma música baixa por baixo da voz, que abaixa quando eu falo.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">8</span><h3>Quando der errado, aponte o quê</h3>
+<p>Não adianta só reclamar. Diga o que está errado e mande o Claude voltar na biblioteca:</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Corrigir uma cena</p><p class="prompt-texto">Esta cena ficou [infantil / só com caixas / com o personagem o tempo todo / com movimento duro]. Volte na biblioteca e no CLAUDE.md e refaça seguindo o estilo. Me mostre 3 quadros antes de renderizar.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<h2>Avisos</h2>
+<p class="alerta">Marca citada na fala, emblema oficial na tela: use os arquivos oficiais de cada marca e nunca redesenhe um logo.</p>
+<p class="alerta">Música, imagem e voz precisam ter direito de uso. Na dúvida, não use.</p>
+<p class="alerta">Se o assunto envolver saúde, dinheiro ou dados de outras pessoas, confira tudo em fonte oficial antes de publicar.</p>
+<h2>Checklist final</h2>
+<ul>
+<li>[ ] Salvei de 3 a 4 vídeos de referência</li>
+<li>[ ] Gerei a folha de contato e a transcrição</li>
+<li>[ ] Montei a biblioteca de objetos</li>
+<li>[ ] Preenchi o CLAUDE.md do projeto</li>
+<li>[ ] Aprovei o roteiro antes de gerar a voz</li>
+<li>[ ] Vi a prévia antes de renderizar</li>
+</ul>
+<h2>Quem fez</h2>
+<p>Método e kit da Oficina do BirutIA, a partir do estúdio de vídeo que usamos todos os dias. Remotion (remotion.dev), ffmpeg (ffmpeg.org) e Whisper (OpenAI) são projetos de terceiros, citados com os links oficiais.</p>
+      <details class="formatos">
+        <summary><span class="fmt-k">Baixar o material</span><span class="fmt-abrir">Escolher o formato</span></summary>
+        <div class="fmt-corpo">
+          <div class="fmt-opcoes" role="radiogroup" aria-label="Formato do arquivo">
+            <label class="fmt-op"><input type="radio" name="fmt" value="pdf" checked data-href="ensine-o-claude-a-criar-videos-no-seu-estilo.pdf" data-nome="PDF" data-desc="Para ler e imprimir" data-material="Ensine o Claude a criar vídeos no seu estilo (PDF)"><span>PDF</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="docx" data-href="ensine-o-claude-a-criar-videos-no-seu-estilo.docx" data-nome="Word" data-desc="Para editar" data-material="Ensine o Claude a criar vídeos no seu estilo (Word)"><span>Word</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="md" data-href="ensine-o-claude-a-criar-videos-no-seu-estilo.md" data-nome=".md" data-desc="Para usar com IA" data-material="Ensine o Claude a criar vídeos no seu estilo (.md)"><span>.md</span></label>
+          </div>
+          <div class="fmt-previa">
+            <span class="fmt-ico" data-ext="pdf"><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#e5322d"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">PDF</text></svg></span>
+            <span class="fmt-ico" data-ext="docx" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#2b6fd6"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">DOC</text></svg></span>
+            <span class="fmt-ico" data-ext="md" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#7c4df0"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">.MD</text></svg></span>
+            <div class="fmt-texto"><strong class="fmt-nome"></strong><span class="fmt-desc"></span></div>
+            <a class="btn btn-laranja fmt-baixar" href="ensine-o-claude-a-criar-videos-no-seu-estilo.pdf" download data-material="Ensine o Claude a criar vídeos no seu estilo (PDF)">↓ Baixar <span>PDF</span></a>
+          </div>
+          <p class="fmt-nota" hidden><strong>O que é .md?</strong> É o Markdown: um arquivo de texto simples que o Claude, o ChatGPT e programas de notas, como o Obsidian, leem direto. Ideal para colar na IA ou guardar no seu cofre de notas.</p>
+        </div>
+      </details>
+      <a class="voltar voltar-fim" href="./">← Voltar para a página inicial</a>
+      <p class="nota-fonte">Conferido em 03/12/2026. As ferramentas de IA mudam com frequência.</p>
+    </main>
+    <footer class="rodape">
+      <img src="img/biruta.png" alt="">
+      <p class="aviso">Material feito pela Oficina do BirutIA, a partir do uso real na agência.</p>
+      <p>Oficina do BirutIA · feita com o Claude · <a href="privacidade.html">Privacidade</a></p>
+    </footer>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="js/fundo3d.js" defer></script>
+  <script src="js/pagina.js" defer></script>
+  <script src="js/cadastro.js" defer></script>
+  <script src="js/subir.js" defer></script>
+  <script src="js/formatos.js" defer></script>
+</body>
+</html>
