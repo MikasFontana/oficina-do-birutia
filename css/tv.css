@@ -1,0 +1,32 @@
+/* TV do canal no canto superior direito (rola junto com a página) */
+.tv { position: absolute; top: 96px; right: clamp(16px, 3vw, 44px); z-index: 45; width: 320px; display: block; text-decoration: none; color: #fff; transform-origin: 70% 100%; transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); animation: tv-entra 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s backwards; }
+.tv:hover, .tv:focus-visible { transform: scale(1.06) rotate(-1.5deg); outline: none; }
+.tv:focus-visible .tv-corpo { box-shadow: 0 0 0 4px #fff, 0 20px 40px rgba(0, 0, 0, 0.5); }
+.tv-antena { position: relative; display: block; height: 58px; margin-bottom: -4px; }
+.tv-antena::before, .tv-antena::after { content: ""; position: absolute; bottom: 0; left: 50%; width: 5px; height: 62px; background: linear-gradient(#e8e8ee, #9a9ca8); border-radius: 3px; transform-origin: bottom center; }
+.tv-antena::before { transform: translateX(-2px) rotate(-30deg); animation: tv-antena 3.4s ease-in-out infinite; }
+.tv-antena::after { transform: translateX(-2px) rotate(26deg); animation: tv-antena 3.4s ease-in-out -1.7s infinite; }
+.tv-corpo { position: relative; display: flex; gap: 12px; padding: 14px 12px 14px 14px; border-radius: 28px; background: linear-gradient(160deg, #3a3d46, #1c1d22); border: 3px solid var(--laranja, #ff7f00); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.1) inset, 0 0 44px rgba(255, 127, 0, 0.55); animation: tv-brilha 2.6s ease-in-out infinite; }
+.tv-tela { position: relative; flex: 1; height: 190px; border-radius: 20px / 24px; overflow: hidden; background: #0b0b0f; box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.9), inset 0 0 0 2px rgba(255, 255, 255, 0.08); }
+.tv-canal { position: absolute; inset: 0; display: flex; align-items: stretch; background: linear-gradient(160deg, #2a0d16, #12060b); }
+.tv-canal img { width: 44%; height: 100%; object-fit: cover; animation: tv-liga 0.4s ease-out; }
+.tv-texto { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 8px 10px; text-align: left; }
+.tv-texto em { font-style: normal; font: 600 11px/1 var(--f-mono, monospace); letter-spacing: 0.14em; text-transform: uppercase; color: #ffd23f; }
+.tv-texto strong { font: 800 16px/1.15 var(--f-texto, sans-serif); text-transform: uppercase; color: #fff; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.tv-chiado { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.5) 0 2px, rgba(0, 0, 0, 0.55) 2px 4px), radial-gradient(circle at 30% 40%, #fff, #333); mix-blend-mode: screen; }
+.tv.chiando .tv-chiado { opacity: 0.85; animation: tv-chia 0.12s steps(2) infinite; }
+.tv-brilho { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(120deg, rgba(255, 255, 255, 0.16), transparent 38%), repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 3px); border-radius: inherit; }
+.tv-lateral { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 12px; width: 26px; padding-top: 8px; }
+.tv-luz { width: 14px; height: 14px; border-radius: 50%; background: #ff3b4e; box-shadow: 0 0 14px #ff3b4e; animation: tv-pisca 1.1s ease-in-out infinite; }
+.tv-botao { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #cfd2da, #5b5e69); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.5); }
+.tv-legenda { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 12px auto 0; width: max-content; max-width: 100%; padding: 9px 16px; border-radius: 999px; background: var(--laranja, #ff7f00); color: #17181b; font: 800 13px/1 var(--f-texto, sans-serif); letter-spacing: 0.08em; text-transform: uppercase; box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35), 0 0 28px rgba(255, 127, 0, 0.6); }
+.tv-legenda b { font-weight: 800; background: #17181b; color: #fff; padding: 5px 10px; border-radius: 999px; }
+.tv-ponto { width: 10px; height: 10px; border-radius: 50%; background: #e10600; box-shadow: 0 0 10px #e10600; animation: tv-pisca 1.1s ease-in-out infinite; }
+@keyframes tv-entra { from { transform: translateY(-30px) rotate(5deg) scale(0.9); } }
+@keyframes tv-antena { 0%, 100% { rotate: 0deg; } 50% { rotate: 5deg; } }
+@keyframes tv-brilha { 0%, 100% { box-shadow: 0 22px 44px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.1) inset, 0 0 36px rgba(255, 127, 0, 0.45); } 50% { box-shadow: 0 22px 44px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.1) inset, 0 0 64px rgba(255, 127, 0, 0.85); } }
+@keyframes tv-pisca { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+@keyframes tv-chia { 0% { background-position: 0 0, 0 0; } 100% { background-position: 0 4px, 0 0; } }
+@keyframes tv-liga { from { filter: brightness(2.2) saturate(0); transform: scaleY(0.04); } to { filter: none; transform: none; } }
+@media (max-width: 900px) { .tv { position: relative; top: auto; right: auto; width: 230px; margin: 4px auto 18px; } .tv-antena { height: 40px; } .tv-antena::before, .tv-antena::after { height: 44px; } .tv-tela { height: 132px; } .tv-texto strong { font-size: 12px; } .tv-texto em { font-size: 9px; } .tv-legenda { font-size: 11px; padding: 8px 13px; } .tv-lateral { width: 18px; } .tv-botao { width: 16px; height: 16px; } }
+@media (prefers-reduced-motion: reduce) { .tv, .tv-corpo, .tv-luz, .tv-ponto, .tv-antena::before, .tv-antena::after { animation: none !important; } }
