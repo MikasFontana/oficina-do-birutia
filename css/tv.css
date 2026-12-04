@@ -1,5 +1,6 @@
 /* TV do canal no canto superior direito (rola junto com a página) */
-.tv { position: absolute; top: 96px; right: clamp(16px, 3vw, 44px); z-index: 45; width: 320px; display: block; text-decoration: none; color: #fff; transform-origin: 70% 100%; transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); animation: tv-entra 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s backwards; }
+.tv-caixa { position: absolute; top: 96px; right: clamp(16px, 3vw, 44px); z-index: 45; width: 320px; }
+.tv { display: block; text-decoration: none; color: #fff; transform-origin: 70% 100%; transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); animation: tv-entra 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s backwards; }
 .tv:hover, .tv:focus-visible { transform: scale(1.06) rotate(-1.5deg); outline: none; }
 .tv:focus-visible .tv-corpo { box-shadow: 0 0 0 4px #fff, 0 20px 40px rgba(0, 0, 0, 0.5); }
 .tv-antena { position: relative; display: block; height: 58px; margin-bottom: -4px; }
@@ -28,5 +29,8 @@
 @keyframes tv-pisca { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
 @keyframes tv-chia { 0% { background-position: 0 0, 0 0; } 100% { background-position: 0 4px, 0 0; } }
 @keyframes tv-liga { from { filter: brightness(2.2) saturate(0); transform: scaleY(0.04); } to { filter: none; transform: none; } }
-@media (max-width: 900px) { .tv { position: relative; top: auto; right: auto; width: 230px; margin: 4px auto 18px; } .tv-antena { height: 40px; } .tv-antena::before, .tv-antena::after { height: 44px; } .tv-tela { height: 132px; } .tv-texto strong { font-size: 12px; } .tv-texto em { font-size: 9px; } .tv-legenda { font-size: 11px; padding: 8px 13px; } .tv-lateral { width: 18px; } .tv-botao { width: 16px; height: 16px; } }
+@media (max-width: 900px) { .tv-caixa { position: relative; top: auto; right: auto; width: 230px; margin: 4px auto 18px; } .tv-tiktok { font-size: 10px; padding: 7px 11px; } .tv-antena { height: 40px; } .tv-antena::before, .tv-antena::after { height: 44px; } .tv-tela { height: 132px; } .tv-texto strong { font-size: 12px; } .tv-texto em { font-size: 9px; } .tv-legenda { font-size: 11px; padding: 8px 13px; } .tv-lateral { width: 18px; } .tv-botao { width: 16px; height: 16px; } }
+.tv-tiktok { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 10px auto 0; width: max-content; max-width: 100%; padding: 8px 14px; border-radius: 999px; background: #000; color: #fff; text-decoration: none; font: 800 12px/1 var(--f-texto, sans-serif); letter-spacing: 0.06em; text-transform: uppercase; box-shadow: -3px -3px 0 #25f4ee, 3px 3px 0 #fe2c55; transition: transform 0.2s; }
+.tv-tiktok b { text-transform: none; letter-spacing: 0; font-weight: 700; color: #cfd2da; }
+.tv-tiktok:hover, .tv-tiktok:focus-visible { transform: scale(1.06); outline: 2px solid #fff; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .tv, .tv-corpo, .tv-luz, .tv-ponto, .tv-antena::before, .tv-antena::after { animation: none !important; } }
