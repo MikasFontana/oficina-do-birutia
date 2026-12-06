@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KJWLJTPC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peças 3D pedindo ao Claude (SolidCraft) · Oficina do BirutIA</title>
+  <meta name="description" content="O SolidCraft é um programa de modelagem 3D de código aberto que se liga ao Claude Code. Descreva a peça, confira as medidas e exporte o arquivo para a impressora 3D. Veja o passo a passo e os limites.">
+  <meta name="theme-color" content="#1c1d20">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/cadastro.css">
+</head>
+<body>
+  <canvas id="fundo3d" aria-hidden="true"></canvas>
+  <div class="quadro" aria-hidden="true"></div>
+  <div class="pagina">
+    <header class="topo">
+      <a class="marca" href="./"><img src="img/biruta.png" alt="">Oficina do Birut<span class="ia">IA</span></a>
+      <nav aria-label="Principal">
+        <a href="./#materiais">Materiais</a>
+        <a href="./#como">O que oferecemos</a>
+        <a href="./#pedido">Contato</a>
+      </nav>
+    </header>
+    <main class="guia">
+      <a class="voltar" href="./">← Voltar para a página inicial</a>
+      <p class="migalha"><a href="./#materiais">Materiais</a> / Repositórios</p>
+      <h1>Peças 3D pedindo ao Claude (SolidCraft)</h1>
+      <p class="lide">O SolidCraft é um programa de modelagem 3D de código aberto que se liga ao Claude Code. Descreva a peça, confira as medidas e exporte o arquivo para a impressora 3D. Veja o passo a passo e os limites.</p>
+<p>O <strong>SolidCraft</strong> (repositório tangency-labs/solidcraft, licença Apache 2.0) é um programa de modelagem 3D paramétrica de código aberto, escrito em Rust. Você desenha um esboço, define as medidas e, quando muda uma dimensão, o modelo se refaz. Ele roda no computador, no navegador e por linha de comando, e tem um servidor MCP que permite a um assistente de IA, como o Claude Code, modelar peças por você.</p>
+<p>Os formatos de saída incluem STL e 3MF (usados na impressão 3D) e STEP.</p>
+<p class="alerta">O próprio projeto descreve o programa como "inicial, mas utilizável para peças simples". Para peças que vão suportar peso ou encaixar com precisão, confira as medidas com um paquímetro e imprima um teste antes.</p>
+<h2>Passo a passo</h2>
+<section class="passo-guia"><span class="num" aria-hidden="true">1</span><h3>Experimente sem instalar</h3>
+<p>O projeto oferece uma versão no navegador, sem instalação. Acesse pelo site oficial indicado no repositório (github.com/tangency-labs/solidcraft) e abra um exemplo para ver como o histórico de operações funciona.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">2</span><h3>Instale no computador</h3>
+<p>Baixe somente pelos links do repositório oficial. No Windows, o README avisa que os arquivos ainda não são assinados, então o SmartScreen pode alertar: nesse caso, escolha <strong>Mais informações</strong> e depois <strong>Executar assim mesmo</strong>, mas só se você baixou da página oficial.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">3</span><h3>Ligue ao Claude Code</h3>
+<p>O README traz o comando abaixo. Se o terminal não encontrar o programa (instaladores mais antigos do Windows não o põem no PATH), use o caminho completo do arquivo <code>solidcraft-cli.exe</code>, que fica por padrão na pasta SolidCraft, dentro da pasta de programas do Windows.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">•</span><h3>Pedido: Conectar o SolidCraft</h3>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Conectar o SolidCraft</p><p class="prompt-texto">claude mcp add solidcraft -- solidcraft-cli mcp</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p>O servidor funciona sozinho ou, com a opção <code>--connect</code>, controla o aplicativo aberto para você acompanhar a modelagem na tela.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">4</span><h3>Descreva a peça</h3>
+<p>Seja específico com medidas, ângulos e uso. Peça para o Claude conferir as dimensões no final.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">•</span><h3>Pedido: Primeira peça</h3>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Primeira peça</p><p class="prompt-texto">Modele um suporte de celular para mesa: base de 8 cm por 10 cm, apoio inclinado em 60 graus, altura de 15 cm, bordas arredondadas e uma abertura para o cabo de carregar. Ao final, liste as medidas externas da peça.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">5</span><h3>Confira e exporte</h3>
+<p>Gire o modelo, confira as medidas e peça a exportação no formato que o seu fatiador (programa da impressora) aceita, normalmente STL ou 3MF.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">•</span><h3>Pedido: Exportar</h3>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Exportar</p><p class="prompt-texto">Exporte a peça em STL e em 3MF e me diga onde os arquivos foram salvos.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<h2>Cuidados importantes</h2>
+<p class="alerta">Medidas de IA precisam de conferência. Compare com a peça real (por exemplo, o celular e o cabo) antes de imprimir.</p>
+<p class="alerta">Comece por peças simples. Itens que sustentam peso, calor ou segurança precisam de projeto profissional.</p>
+<p class="alerta">Baixe apenas pela página oficial do projeto.</p>
+<h2>Checklist final</h2>
+<ul>
+<li>[ ] Testei primeiro no navegador</li>
+<li>[ ] Baixei pelo repositório oficial</li>
+<li>[ ] Conferi as medidas antes de imprimir</li>
+<li>[ ] Fiz uma impressão de teste menor</li>
+</ul>
+<h2>Quem fez</h2>
+<p>SolidCraft (github.com/tangency-labs/solidcraft). Guia escrito pela Oficina do BirutIA.</p>
+      <details class="formatos">
+        <summary><span class="fmt-k">Baixar o material</span><span class="fmt-abrir">Escolher o formato</span></summary>
+        <div class="fmt-corpo">
+          <div class="fmt-opcoes" role="radiogroup" aria-label="Formato do arquivo">
+            <label class="fmt-op"><input type="radio" name="fmt" value="pdf" checked data-href="pecas-3d-pedindo-ao-claude-solidcraft.pdf" data-nome="PDF" data-desc="Para ler e imprimir" data-material="Peças 3D pedindo ao Claude (SolidCraft) (PDF)"><span>PDF</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="docx" data-href="pecas-3d-pedindo-ao-claude-solidcraft.docx" data-nome="Word" data-desc="Para editar" data-material="Peças 3D pedindo ao Claude (SolidCraft) (Word)"><span>Word</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="md" data-href="pecas-3d-pedindo-ao-claude-solidcraft.md" data-nome=".md" data-desc="Para usar com IA" data-material="Peças 3D pedindo ao Claude (SolidCraft) (.md)"><span>.md</span></label>
+          </div>
+          <div class="fmt-previa">
+            <span class="fmt-ico" data-ext="pdf"><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#e5322d"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">PDF</text></svg></span>
+            <span class="fmt-ico" data-ext="docx" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#2b6fd6"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">DOC</text></svg></span>
+            <span class="fmt-ico" data-ext="md" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#7c4df0"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">.MD</text></svg></span>
+            <div class="fmt-texto"><strong class="fmt-nome"></strong><span class="fmt-desc"></span></div>
+            <a class="btn btn-laranja fmt-baixar" href="pecas-3d-pedindo-ao-claude-solidcraft.pdf" download data-material="Peças 3D pedindo ao Claude (SolidCraft) (PDF)">↓ Baixar <span>PDF</span></a>
+          </div>
+          <p class="fmt-nota" hidden><strong>O que é .md?</strong> É o Markdown: um arquivo de texto simples que o Claude, o ChatGPT e programas de notas, como o Obsidian, leem direto. Ideal para colar na IA ou guardar no seu cofre de notas.</p>
+        </div>
+      </details>
+      <a class="voltar voltar-fim" href="./">← Voltar para a página inicial</a>
+      <p class="nota-fonte">Conferido em 06/12/2026. As ferramentas de IA mudam com frequência.</p>
+    </main>
+    <footer class="rodape">
+      <img src="img/biruta.png" alt="">
+      <p class="aviso">Material feito pela Oficina do BirutIA, a partir do uso real na agência.</p>
+      <p>Oficina do BirutIA · feita com o Claude · <a href="privacidade.html">Privacidade</a></p>
+    </footer>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="js/fundo3d.js" defer></script>
+  <script src="js/pagina.js" defer></script>
+  <script src="js/cadastro.js" defer></script>
+  <script src="js/subir.js" defer></script>
+  <script src="js/formatos.js" defer></script>
+</body>
+</html>
