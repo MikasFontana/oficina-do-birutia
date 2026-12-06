@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KJWLJTPC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sala de aula com agentes de IA (OpenMAIC) · Oficina do BirutIA</title>
+  <meta name="description" content="O OpenMAIC transforma um assunto ou um documento em uma aula interativa, com professor de IA, colegas virtuais, quadro branco e quiz. Veja como rodar no seu computador e quanto realmente custa.">
+  <meta name="theme-color" content="#1c1d20">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/cadastro.css">
+</head>
+<body>
+  <canvas id="fundo3d" aria-hidden="true"></canvas>
+  <div class="quadro" aria-hidden="true"></div>
+  <div class="pagina">
+    <header class="topo">
+      <a class="marca" href="./"><img src="img/biruta.png" alt="">Oficina do Birut<span class="ia">IA</span></a>
+      <nav aria-label="Principal">
+        <a href="./#materiais">Materiais</a>
+        <a href="./#como">O que oferecemos</a>
+        <a href="./#pedido">Contato</a>
+      </nav>
+    </header>
+    <main class="guia">
+      <a class="voltar" href="./">← Voltar para a página inicial</a>
+      <p class="migalha"><a href="./#materiais">Materiais</a> / Repositórios</p>
+      <h1>Sala de aula com agentes de IA (OpenMAIC)</h1>
+      <p class="lide">O OpenMAIC transforma um assunto ou um documento em uma aula interativa, com professor de IA, colegas virtuais, quadro branco e quiz. Veja como rodar no seu computador e quanto realmente custa.</p>
+<p>O <strong>OpenMAIC</strong> (Open Multi-Agent Interactive Classroom, repositório THU-MAIC/OpenMAIC, licença MIT) é uma plataforma de código aberto que transforma qualquer assunto ou documento em uma aula interativa. Agentes de IA fazem o papel de professor e de colegas, explicam no quadro branco, falam em voz alta e aplicam quizzes e simulações.</p>
+<p>As aulas podem ser exportadas como apresentação <code>.pptx</code>, como um arquivo <code>.html</code> que roda offline ou como pacote ZIP para levar a outro computador.</p>
+<p class="alerta"><strong>Sobre o custo:</strong> o programa é gratuito, mas ele precisa de um modelo de IA para funcionar. Se você ligar um serviço pago, o consumo é cobrado por esse serviço. O projeto também aceita o Lemonade, um provedor local que não exige chave, o que permite testar sem gastar.</p>
+<h2>Passo a passo</h2>
+<section class="passo-guia"><span class="num" aria-hidden="true">1</span><h3>Confira os requisitos</h3>
+<ul>
+<li>Node.js 22.19 ou mais novo</li>
+<li>pnpm 10 ou mais novo</li>
+<li>Docker (o banco de dados PostgreSQL sobe nele com um comando)</li>
+</ul>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">2</span><h3>Baixe e instale</h3>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">•</span><h3>Pedido: Clonar e instalar</h3>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Clonar e instalar</p><p class="prompt-texto">git clone https://github.com/THU-MAIC/OpenMAIC.git cd OpenMAIC pnpm install</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">3</span><h3>Configure o modelo de IA</h3>
+<p>Copie o arquivo de exemplo e abra o novo arquivo para escolher o provedor do modelo. O exemplo pede só a chave de um provedor; o resto fica comentado até você precisar.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">•</span><h3>Pedido: Criar o arquivo de configuração</h3>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Criar o arquivo de configuração</p><p class="prompt-texto">cp .env.example .env.local</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">4</span><h3>Suba o banco de dados e inicie</h3>
+<p>O servidor se recusa a iniciar sem o banco, e avisa como resolver. O comando abaixo sobe o banco em Docker.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">•</span><h3>Pedido: Banco e aplicação</h3>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Banco e aplicação</p><p class="prompt-texto">pnpm db:up pnpm dev</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p>Depois descomente, no arquivo de configuração, a linha do endereço do banco local, e abra <code>http://localhost:3000</code>.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">5</span><h3>Peça a primeira aula</h3>
+<p>Descreva o tema ou anexe o material (um capítulo, um PDF). Comece por um assunto pequeno.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">•</span><h3>Pedido: Primeira aula</h3>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Primeira aula</p><p class="prompt-texto">Crie uma aula de 10 minutos sobre frações para um aluno do 6º ano, com exemplos do dia a dia, um quiz de 5 perguntas e correção ao final.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<h2>Cuidados importantes</h2>
+<p class="alerta">Se você publicar o programa em um servidor, defina um código de acesso longo e aleatório. O README avisa que, sem ele, qualquer pessoa que alcance a porta pode editar e apagar toda a biblioteca.</p>
+<p class="alerta">Não envie ao modelo materiais de alunos ou de clientes sem permissão.</p>
+<p class="alerta">Confira o conteúdo das aulas geradas: a IA pode errar, principalmente em dados e datas.</p>
+<h2>Checklist final</h2>
+<ul>
+<li>[ ] Defini qual modelo de IA vou usar e sei se ele cobra</li>
+<li>[ ] Testei com um assunto pequeno</li>
+<li>[ ] Revisei a aula antes de mostrar a alguém</li>
+<li>[ ] Não publiquei o servidor sem código de acesso</li>
+</ul>
+<h2>Quem fez</h2>
+<p>OpenMAIC (github.com/THU-MAIC/OpenMAIC). Guia escrito pela Oficina do BirutIA.</p>
+      <details class="formatos">
+        <summary><span class="fmt-k">Baixar o material</span><span class="fmt-abrir">Escolher o formato</span></summary>
+        <div class="fmt-corpo">
+          <div class="fmt-opcoes" role="radiogroup" aria-label="Formato do arquivo">
+            <label class="fmt-op"><input type="radio" name="fmt" value="pdf" checked data-href="sala-de-aula-com-agentes-de-ia-openmaic.pdf" data-nome="PDF" data-desc="Para ler e imprimir" data-material="Sala de aula com agentes de IA (OpenMAIC) (PDF)"><span>PDF</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="docx" data-href="sala-de-aula-com-agentes-de-ia-openmaic.docx" data-nome="Word" data-desc="Para editar" data-material="Sala de aula com agentes de IA (OpenMAIC) (Word)"><span>Word</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="md" data-href="sala-de-aula-com-agentes-de-ia-openmaic.md" data-nome=".md" data-desc="Para usar com IA" data-material="Sala de aula com agentes de IA (OpenMAIC) (.md)"><span>.md</span></label>
+          </div>
+          <div class="fmt-previa">
+            <span class="fmt-ico" data-ext="pdf"><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#e5322d"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">PDF</text></svg></span>
+            <span class="fmt-ico" data-ext="docx" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#2b6fd6"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">DOC</text></svg></span>
+            <span class="fmt-ico" data-ext="md" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#7c4df0"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">.MD</text></svg></span>
+            <div class="fmt-texto"><strong class="fmt-nome"></strong><span class="fmt-desc"></span></div>
+            <a class="btn btn-laranja fmt-baixar" href="sala-de-aula-com-agentes-de-ia-openmaic.pdf" download data-material="Sala de aula com agentes de IA (OpenMAIC) (PDF)">↓ Baixar <span>PDF</span></a>
+          </div>
+          <p class="fmt-nota" hidden><strong>O que é .md?</strong> É o Markdown: um arquivo de texto simples que o Claude, o ChatGPT e programas de notas, como o Obsidian, leem direto. Ideal para colar na IA ou guardar no seu cofre de notas.</p>
+        </div>
+      </details>
+      <a class="voltar voltar-fim" href="./">← Voltar para a página inicial</a>
+      <p class="nota-fonte">Conferido em 06/12/2026. As ferramentas de IA mudam com frequência.</p>
+    </main>
+    <footer class="rodape">
+      <img src="img/biruta.png" alt="">
+      <p class="aviso">Material feito pela Oficina do BirutIA, a partir do uso real na agência.</p>
+      <p>Oficina do BirutIA · feita com o Claude · <a href="privacidade.html">Privacidade</a></p>
+    </footer>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="js/fundo3d.js" defer></script>
+  <script src="js/pagina.js" defer></script>
+  <script src="js/cadastro.js" defer></script>
+  <script src="js/subir.js" defer></script>
+  <script src="js/formatos.js" defer></script>
+</body>
+</html>

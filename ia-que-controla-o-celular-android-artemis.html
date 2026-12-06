@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KJWLJTPC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IA que controla um celular Android (Artemis, do Google) · Oficina do BirutIA</title>
+  <meta name="description" content="O Artemis, de código aberto do Google, deixa um assistente de IA usar um celular Android como uma pessoa: abrir aplicativos, tocar, digitar e tirar prints. Veja como testar em um aparelho de teste e os cuidados necessários.">
+  <meta name="theme-color" content="#1c1d20">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/cadastro.css">
+</head>
+<body>
+  <canvas id="fundo3d" aria-hidden="true"></canvas>
+  <div class="quadro" aria-hidden="true"></div>
+  <div class="pagina">
+    <header class="topo">
+      <a class="marca" href="./"><img src="img/biruta.png" alt="">Oficina do Birut<span class="ia">IA</span></a>
+      <nav aria-label="Principal">
+        <a href="./#materiais">Materiais</a>
+        <a href="./#como">O que oferecemos</a>
+        <a href="./#pedido">Contato</a>
+      </nav>
+    </header>
+    <main class="guia">
+      <a class="voltar" href="./">← Voltar para a página inicial</a>
+      <p class="migalha"><a href="./#materiais">Materiais</a> / Repositórios</p>
+      <h1>IA que controla um celular Android (Artemis, do Google)</h1>
+      <p class="lide">O Artemis, de código aberto do Google, deixa um assistente de IA usar um celular Android como uma pessoa: abrir aplicativos, tocar, digitar e tirar prints. Veja como testar em um aparelho de teste e os cuidados necessários.</p>
+<p>O <strong>Artemis</strong> (repositório google/artemis, licença Apache 2.0) transforma instruções em português ou inglês em ações reais em um celular Android: abre aplicativos, toca na tela, rola, digita e registra prints e logs. Ele nasceu para testes de aplicativos e também serve para tarefas do dia a dia.</p>
+<p>Ele traz um servidor MCP, o que permite ligar o celular a assistentes como o Claude Code, o Codex, o Windsurf e o Antigravity, além de um painel no navegador com espelho da tela e repetição das execuções. O projeto informa dois modos: o <strong>Flash</strong>, rápido (cerca de 3 a 5 segundos por passo), e o <strong>Pro</strong>, mais cuidadoso, que confere o alvo antes de cada ação.</p>
+<p class="alerta">Use um <strong>aparelho de teste</strong> ou um emulador. Não conecte o celular pessoal com banco, e-mail e redes sociais abertos.</p>
+<h2>Passo a passo</h2>
+<section class="passo-guia"><span class="num" aria-hidden="true">1</span><h3>Prepare o aparelho</h3>
+<p>Ative a <strong>depuração USB</strong> no celular Android (opções do desenvolvedor) e conecte-o ao computador por cabo. Também funciona com emulador.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">2</span><h3>Baixe o projeto</h3>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">•</span><h3>Pedido: Baixar</h3>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Baixar</p><p class="prompt-texto">git clone https://github.com/google/artemis.git cd artemis</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">3</span><h3>Inicie</h3>
+<p>O script de inicialização detecta e instala o que falta (ADB, scrcpy, FFmpeg e o gerenciador Python <code>uv</code>) e oferece instalar as configurações do MCP nos seus assistentes. No Windows, use o PowerShell, dentro da pasta.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">•</span><h3>Pedido: Iniciar no Windows</h3>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Iniciar no Windows</p><p class="prompt-texto">.\start.bat</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p>No Mac e no Linux, o comando é <code>./start.sh</code>. O painel abre em <code>http://localhost:8000</code>, com um assistente para conectar o aparelho.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">4</span><h3>Ligue ao Claude Code</h3>
+<p>O instalador pergunta se você quer configurar o MCP. Para fazer depois, o README indica este comando, que instala para todos os assistentes compatíveis.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">•</span><h3>Pedido: Instalar o MCP</h3>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar o MCP</p><p class="prompt-texto">uv run artemis mcp --install all</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p>O README recomenda também instalar as regras de comportamento (<code>rules.md</code>), que ensinam o assistente a testar sem inventar interações.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">5</span><h3>Peça uma tarefa simples</h3>
+<p>Comece por algo inofensivo e que você possa acompanhar na tela.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">•</span><h3>Pedido: Primeira tarefa</h3>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Primeira tarefa</p><p class="prompt-texto">Abra o aplicativo de relógio do celular, crie um alarme para daqui a 10 minutos e depois apague o alarme. Tire um print ao final.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<h2>Cuidados importantes</h2>
+<p class="alerta">A IA enxerga e toca na tela do celular. Imagens da tela podem ser vistas pelo modelo de IA que você configurar, então não deixe abertas conversas, contas ou dados pessoais.</p>
+<p class="alerta">Não peça a ela para pagar, comprar, enviar mensagens ou apagar contas. Acompanhe cada execução.</p>
+<p class="alerta">Confira no README qual modelo de IA a ferramenta pede na primeira configuração e se ele cobra pelo uso.</p>
+<p class="alerta">Mantenha o aparelho de teste sem cartão cadastrado.</p>
+<h2>Checklist final</h2>
+<ul>
+<li>[ ] Usei um aparelho de teste ou emulador</li>
+<li>[ ] Li o script de inicialização antes de rodá-lo</li>
+<li>[ ] Comecei por uma tarefa simples e acompanhei a tela</li>
+<li>[ ] Não deixei contas pessoais abertas no aparelho</li>
+<li>[ ] Sei qual modelo de IA está sendo usado e o custo</li>
+</ul>
+<h2>Quem fez</h2>
+<p>Artemis (github.com/google/artemis). Guia escrito pela Oficina do BirutIA.</p>
+      <details class="formatos">
+        <summary><span class="fmt-k">Baixar o material</span><span class="fmt-abrir">Escolher o formato</span></summary>
+        <div class="fmt-corpo">
+          <div class="fmt-opcoes" role="radiogroup" aria-label="Formato do arquivo">
+            <label class="fmt-op"><input type="radio" name="fmt" value="pdf" checked data-href="ia-que-controla-o-celular-android-artemis.pdf" data-nome="PDF" data-desc="Para ler e imprimir" data-material="IA que controla um celular Android (Artemis, do Google) (PDF)"><span>PDF</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="docx" data-href="ia-que-controla-o-celular-android-artemis.docx" data-nome="Word" data-desc="Para editar" data-material="IA que controla um celular Android (Artemis, do Google) (Word)"><span>Word</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="md" data-href="ia-que-controla-o-celular-android-artemis.md" data-nome=".md" data-desc="Para usar com IA" data-material="IA que controla um celular Android (Artemis, do Google) (.md)"><span>.md</span></label>
+          </div>
+          <div class="fmt-previa">
+            <span class="fmt-ico" data-ext="pdf"><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#e5322d"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">PDF</text></svg></span>
+            <span class="fmt-ico" data-ext="docx" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#2b6fd6"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">DOC</text></svg></span>
+            <span class="fmt-ico" data-ext="md" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#7c4df0"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">.MD</text></svg></span>
+            <div class="fmt-texto"><strong class="fmt-nome"></strong><span class="fmt-desc"></span></div>
+            <a class="btn btn-laranja fmt-baixar" href="ia-que-controla-o-celular-android-artemis.pdf" download data-material="IA que controla um celular Android (Artemis, do Google) (PDF)">↓ Baixar <span>PDF</span></a>
+          </div>
+          <p class="fmt-nota" hidden><strong>O que é .md?</strong> É o Markdown: um arquivo de texto simples que o Claude, o ChatGPT e programas de notas, como o Obsidian, leem direto. Ideal para colar na IA ou guardar no seu cofre de notas.</p>
+        </div>
+      </details>
+      <a class="voltar voltar-fim" href="./">← Voltar para a página inicial</a>
+      <p class="nota-fonte">Conferido em 06/12/2026. As ferramentas de IA mudam com frequência.</p>
+    </main>
+    <footer class="rodape">
+      <img src="img/biruta.png" alt="">
+      <p class="aviso">Material feito pela Oficina do BirutIA, a partir do uso real na agência.</p>
+      <p>Oficina do BirutIA · feita com o Claude · <a href="privacidade.html">Privacidade</a></p>
+    </footer>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="js/fundo3d.js" defer></script>
+  <script src="js/pagina.js" defer></script>
+  <script src="js/cadastro.js" defer></script>
+  <script src="js/subir.js" defer></script>
+  <script src="js/formatos.js" defer></script>
+</body>
+</html>

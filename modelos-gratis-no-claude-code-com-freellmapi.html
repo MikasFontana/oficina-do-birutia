@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KJWLJTPC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modelos gratuitos no Claude Code com o FreeLLMAPI · Oficina do BirutIA</title>
+  <meta name="description" content="O FreeLLMAPI reúne os limites gratuitos de dezenas de provedores de IA atrás de um endereço único e se liga ao Claude Code. Veja como instalar, o que esperar e os cuidados com os seus dados.">
+  <meta name="theme-color" content="#1c1d20">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/cadastro.css">
+</head>
+<body>
+  <canvas id="fundo3d" aria-hidden="true"></canvas>
+  <div class="quadro" aria-hidden="true"></div>
+  <div class="pagina">
+    <header class="topo">
+      <a class="marca" href="./"><img src="img/biruta.png" alt="">Oficina do Birut<span class="ia">IA</span></a>
+      <nav aria-label="Principal">
+        <a href="./#materiais">Materiais</a>
+        <a href="./#como">O que oferecemos</a>
+        <a href="./#pedido">Contato</a>
+      </nav>
+    </header>
+    <main class="guia">
+      <a class="voltar" href="./">← Voltar para a página inicial</a>
+      <p class="migalha"><a href="./#materiais">Materiais</a> / Claude Code</p>
+      <h1>Modelos gratuitos no Claude Code com o FreeLLMAPI</h1>
+      <p class="lide">O FreeLLMAPI reúne os limites gratuitos de dezenas de provedores de IA atrás de um endereço único e se liga ao Claude Code. Veja como instalar, o que esperar e os cuidados com os seus dados.</p>
+<p>O <strong>FreeLLMAPI</strong> (repositório tashfeenahmed/freellmapi, licença MIT) junta os planos gratuitos de dezenas de provedores de IA e os entrega por <strong>um único endereço</strong>. Quando o limite de um modelo acaba, ele troca sozinho para o próximo da fila. O próprio projeto informa que é compatível com o Claude Code, o Codex, o Gemini CLI, o Cursor e outros agentes de programação.</p>
+<p>O que o projeto afirma (números dele, que mudam toda semana): cerca de 87 provedores gratuitos e mais de 1.300 modelos, somando bilhões de tokens por mês. Na prática, o que você recebe depende das chaves gratuitas que cadastrar.</p>
+<p class="alerta">O projeto se descreve como ferramenta para experimentação pessoal e aprendizado, não para produção. Não há modelos de ponta, o tempo de resposta varia e, no fim do dia, a qualidade tende a cair quando os limites diários dos melhores modelos acabam.</p>
+<h2>Passo a passo</h2>
+<section class="passo-guia"><span class="num" aria-hidden="true">1</span><h3>Prepare o computador</h3>
+<p>Escolha um caminho. No Windows, o mais simples é o aplicativo de desktop, que o README indica na Microsoft Store. No Mac, Linux ou servidor, use o Docker.</p>
+<ul>
+<li>Docker instalado (caminho do terminal)</li>
+<li>Node.js 20 ou mais novo, se for rodar pelo código</li>
+<li>Claude Code já instalado</li>
+</ul>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">2</span><h3>Instale</h3>
+<p>No terminal com Docker, o README oferece este instalador de uma linha. Ele cria a pasta <code>~/freellmapi</code>, gera uma chave de criptografia e inicia o contêiner. O README recomenda ler o script antes de rodar, e você deve seguir essa recomendação.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">•</span><h3>Pedido: Instalar com Docker</h3>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar com Docker</p><p class="prompt-texto">curl -fsSL https://freellmapi.co/install.sh | bash</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">3</span><h3>Abra o painel e cadastre as chaves</h3>
+<p>Abra <code>http://localhost:3001</code> no navegador. Na primeira visita, crie a conta do painel. Na página <strong>Keys</strong>, cole as chaves gratuitas que você gerou nos sites dos provedores (cada um tem a sua página de chaves, e a lista atualizada está em freellmapi.co/models). Ainda nessa página, você ajusta a ordem da fila de modelos.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">4</span><h3>Ligue ao Claude Code</h3>
+<p>O README traz um comando que configura o Claude Code sozinho: ele lê o catálogo, faz uma cópia da configuração atual e mescla a nova. O comando pede a chave unificada que aparece no topo da página <strong>Keys</strong>.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">•</span><h3>Pedido: Ligar ao Claude Code</h3>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Ligar ao Claude Code</p><p class="prompt-texto">npx freellmapi setup-claude --url http://localhost:3001</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">5</span><h3>Teste com uma tarefa pequena</h3>
+<p>Abra o Claude Code numa pasta de testes e peça algo simples, como criar uma página de uma tela. Observe qual modelo respondeu no painel do FreeLLMAPI.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">•</span><h3>Pedido: Primeiro teste</h3>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Primeiro teste</p><p class="prompt-texto">Crie uma página HTML simples com o título "Teste" e um botão que muda a cor do fundo. Explique o que você fez em três frases.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<h2>Cuidados importantes</h2>
+<p class="alerta">Os seus pedidos passam por serviços gratuitos de terceiros. Não envie dados de clientes, senhas, contratos nem código sigiloso.</p>
+<p class="alerta">Planos gratuitos mudam sem aviso: modelos saem do ar e os limites são alterados. Confira a lista atual antes de depender de um modelo.</p>
+<p class="alerta">Guarde a chave de criptografia e o arquivo de configuração fora de pastas compartilhadas e fora do Git.</p>
+<p class="alerta">Cada provedor tem regras de uso próprias. O repositório traz uma revisão dessas regras para uso pessoal, e vale ler antes.</p>
+<h2>Para desfazer</h2>
+<p>O programa guardou uma cópia da sua configuração anterior do Claude Code. Para remover o FreeLLMAPI, siga a seção de desinstalação do README do projeto e apague a pasta de dados que ele indica.</p>
+<h2>Checklist final</h2>
+<ul>
+<li>[ ] Li o instalador antes de executá-lo</li>
+<li>[ ] Cadastrei só chaves gratuitas minhas</li>
+<li>[ ] Testei numa pasta sem arquivos importantes</li>
+<li>[ ] Não enviei dados sigilosos</li>
+<li>[ ] Sei como desinstalar</li>
+</ul>
+<h2>Quem fez</h2>
+<p>FreeLLMAPI (github.com/tashfeenahmed/freellmapi). Guia escrito pela Oficina do BirutIA.</p>
+      <details class="formatos">
+        <summary><span class="fmt-k">Baixar o material</span><span class="fmt-abrir">Escolher o formato</span></summary>
+        <div class="fmt-corpo">
+          <div class="fmt-opcoes" role="radiogroup" aria-label="Formato do arquivo">
+            <label class="fmt-op"><input type="radio" name="fmt" value="pdf" checked data-href="modelos-gratis-no-claude-code-com-freellmapi.pdf" data-nome="PDF" data-desc="Para ler e imprimir" data-material="Modelos gratuitos no Claude Code com o FreeLLMAPI (PDF)"><span>PDF</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="docx" data-href="modelos-gratis-no-claude-code-com-freellmapi.docx" data-nome="Word" data-desc="Para editar" data-material="Modelos gratuitos no Claude Code com o FreeLLMAPI (Word)"><span>Word</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="md" data-href="modelos-gratis-no-claude-code-com-freellmapi.md" data-nome=".md" data-desc="Para usar com IA" data-material="Modelos gratuitos no Claude Code com o FreeLLMAPI (.md)"><span>.md</span></label>
+          </div>
+          <div class="fmt-previa">
+            <span class="fmt-ico" data-ext="pdf"><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#e5322d"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">PDF</text></svg></span>
+            <span class="fmt-ico" data-ext="docx" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#2b6fd6"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">DOC</text></svg></span>
+            <span class="fmt-ico" data-ext="md" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#7c4df0"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">.MD</text></svg></span>
+            <div class="fmt-texto"><strong class="fmt-nome"></strong><span class="fmt-desc"></span></div>
+            <a class="btn btn-laranja fmt-baixar" href="modelos-gratis-no-claude-code-com-freellmapi.pdf" download data-material="Modelos gratuitos no Claude Code com o FreeLLMAPI (PDF)">↓ Baixar <span>PDF</span></a>
+          </div>
+          <p class="fmt-nota" hidden><strong>O que é .md?</strong> É o Markdown: um arquivo de texto simples que o Claude, o ChatGPT e programas de notas, como o Obsidian, leem direto. Ideal para colar na IA ou guardar no seu cofre de notas.</p>
+        </div>
+      </details>
+      <a class="voltar voltar-fim" href="./">← Voltar para a página inicial</a>
+      <p class="nota-fonte">Conferido em 06/12/2026. As ferramentas de IA mudam com frequência.</p>
+    </main>
+    <footer class="rodape">
+      <img src="img/biruta.png" alt="">
+      <p class="aviso">Material feito pela Oficina do BirutIA, a partir do uso real na agência.</p>
+      <p>Oficina do BirutIA · feita com o Claude · <a href="privacidade.html">Privacidade</a></p>
+    </footer>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="js/fundo3d.js" defer></script>
+  <script src="js/pagina.js" defer></script>
+  <script src="js/cadastro.js" defer></script>
+  <script src="js/subir.js" defer></script>
+  <script src="js/formatos.js" defer></script>
+</body>
+</html>
