@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KJWLJTPC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7 skills do GitHub para o Claude Code · Oficina do BirutIA</title>
+  <meta name="description" content="Matt Pocock, ECC, Ponytail, Impeccable, Security Audit, Hallmark e Anatomy: o que cada skill faz, quem criou, as estrelas no GitHub e o comando para instalar.">
+  <meta name="theme-color" content="#1c1d20">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/cadastro.css">
+</head>
+<body>
+  <canvas id="fundo3d" aria-hidden="true"></canvas>
+  <div class="quadro" aria-hidden="true"></div>
+  <div class="pagina">
+    <header class="topo">
+      <a class="marca" href="./"><img src="img/biruta.png" alt="">Oficina do Birut<span class="ia">IA</span></a>
+      <nav aria-label="Principal">
+        <a href="./#materiais">Materiais</a>
+        <a href="./#como">O que oferecemos</a>
+        <a href="./#pedido">Contato</a>
+      </nav>
+    </header>
+    <main class="guia">
+      <a class="voltar" href="./">← Voltar para a página inicial</a>
+      <p class="migalha"><a href="./#materiais">Materiais</a> / Claude Code</p>
+      <h1>7 skills do GitHub para o Claude Code</h1>
+      <p class="lide">Matt Pocock, ECC, Ponytail, Impeccable, Security Audit, Hallmark e Anatomy: o que cada skill faz, quem criou, as estrelas no GitHub e o comando para instalar.</p>
+<p>Uma <strong>skill</strong> é um pacote de instruções que você instala uma vez e o Claude Code passa a usar sempre. Todas as sete abaixo são gratuitas e estão no GitHub. As estrelas são as do GitHub em 09/12/2026.</p>
+<p class="alerta"><strong>Antes de começar.</strong> Os comandos foram conferidos no README de cada repositório em 09/12/2026 e podem mudar em versões novas. A maioria precisa do Node.js instalado. Instale só o que você for usar e leia o que cada skill faz no próprio repositório.</p>
+<h2>Passo a passo</h2>
+<section class="passo-guia"><span class="num" aria-hidden="true">1</span><h3>Matt Pocock: skills pequenas para engenharia de verdade (★ 343 mil)</h3>
+<p>Skills pequenas, fáceis de adaptar, feitas por Matt Pocock (<code>mattpocock/skills</code>).</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar no Claude Code</p><p class="prompt-texto">claude plugin install mattpocock-skills@claude-plugins-official</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p>Depois, dentro do Claude Code, rode <code>/setup-matt-pocock-skills</code> uma vez, como indica o README.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">2</span><h3>ECC: skills, memória e segurança num pacote (★ 320 mil)</h3>
+<p>Criada por Affaan Mustafa (<code>affaan-m/ECC</code>). Junta skills, memória e segurança, e o agente vai guardando o que deu certo. Precisa de Node.js 18 ou mais novo, Git e Claude Code 2.1 ou mais novo.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar (assistente guiado)</p><p class="prompt-texto">npx ecc-universal@2.2.3 setup</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p>Depois abra uma sessão nova do Claude Code e rode <code>/plugin list</code> para confirmar que o <code>ecc@ecc</code> está ativo. Escolha só este caminho; não instale por cima de outra instalação completa.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">3</span><h3>Ponytail: só o código que a tarefa precisa (★ 208 mil)</h3>
+<p>De Dietrich Gebert (<code>DietrichGebert/ponytail</code>). Faz o Claude escrever só o necessário. O autor diz, nos testes dele, <strong>53% menos código</strong> (resultado do README do autor, não nosso). No Claude Code são dois comandos, um de cada vez:</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar, passo 1</p><p class="prompt-texto">/plugin marketplace add DietrichGebert/ponytail</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar, passo 2</p><p class="prompt-texto">/plugin install ponytail@ponytail</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">4</span><h3>Impeccable: tira a cara de página feita por IA (★ 124 mil)</h3>
+<p>De Paul Bakaus (<code>pbakaus/impeccable</code>). Remove o que denuncia uma página feita por IA e revisa o resultado. No README há uma comparação "sem e com" o Impeccable. Rode na pasta do seu projeto:</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar</p><p class="prompt-texto">npx impeccable install</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p>O instalador pergunta se é para o projeto ou global e oferece uma verificação automática de design. O README recomenda aceitar. Reinicie a ferramenta depois.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">5</span><h3>Security Audit, da Cloudflare: caça falhas e tenta derrubá-las (★ 83 mil)</h3>
+<p>Repositório oficial da Cloudflare (<code>cloudflare/security-audit-skill</code>). A auditoria tem seis fases: reconhecimento, caça às falhas, validação, saída estruturada, verificação independente e relatório. Um agente tenta provar que cada falha não existe, e só fica o que resiste.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar</p><p class="prompt-texto">npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p>Para instalar para o seu usuário em todos os projetos, acrescente <code>--global</code> no final.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">6</span><h3>Hallmark: 50 temas de design (★ 69 mil)</h3>
+<p>De Nutlope (<code>nutlope/hallmark</code>, site <code>usehallmark.com</code>). São cinquenta temas e ela confere a página num navegador de verdade antes de entregar. Precisa de Node.js 18 ou mais novo.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar</p><p class="prompt-texto">npx skills add nutlope/hallmark -g</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p>A conferência no navegador também pede <code>npm i -g puppeteer-core</code> e o Chrome; sem eles, só as checagens estáticas rodam. Como plugin do Claude Code, o README indica <code>/plugin marketplace add nutlope/hallmark</code> e depois <code>/plugin install hallmark@hallmark</code>.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">7</span><h3>Anatomy: explica uma ideia com um objeto interativo (★ 31 mil)</h3>
+<p>Do perfil <code>wheresryan22</code> (<code>wheresryan22/anatomy</code>). Você pede para explicar uma ideia e ela constrói um objeto interativo. Não pede chave de API.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar</p><p class="prompt-texto">npx skills add wheresryan22/anatomy -g</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p>Para instalar só para o Claude Code, acrescente <code>-a claude-code</code> no final.</p>
+</section>
+<h2>Cuidados</h2>
+<ul>
+<li>Skill roda instruções no seu computador: leia o README e instale só de fontes oficiais.</li>
+<li>Se um comando falhar, confira o README do repositório; ele é a fonte e pode ter mudado.</li>
+<li>Todas as skills deste guia são gratuitas.</li>
+</ul>
+      <details class="formatos">
+        <summary><span class="fmt-k">Baixar o material</span><span class="fmt-abrir">Escolher o formato</span></summary>
+        <div class="fmt-corpo">
+          <div class="fmt-opcoes" role="radiogroup" aria-label="Formato do arquivo">
+            <label class="fmt-op"><input type="radio" name="fmt" value="pdf" checked data-href="7-skills-do-github-para-o-claude-code.pdf" data-nome="PDF" data-desc="Para ler e imprimir" data-material="7 skills do GitHub para o Claude Code (PDF)"><span>PDF</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="docx" data-href="7-skills-do-github-para-o-claude-code.docx" data-nome="Word" data-desc="Para editar" data-material="7 skills do GitHub para o Claude Code (Word)"><span>Word</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="md" data-href="7-skills-do-github-para-o-claude-code.md" data-nome=".md" data-desc="Para usar com IA" data-material="7 skills do GitHub para o Claude Code (.md)"><span>.md</span></label>
+          </div>
+          <div class="fmt-previa">
+            <span class="fmt-ico" data-ext="pdf"><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#e5322d"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">PDF</text></svg></span>
+            <span class="fmt-ico" data-ext="docx" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#2b6fd6"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">DOC</text></svg></span>
+            <span class="fmt-ico" data-ext="md" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#7c4df0"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">.MD</text></svg></span>
+            <div class="fmt-texto"><strong class="fmt-nome"></strong><span class="fmt-desc"></span></div>
+            <a class="btn btn-laranja fmt-baixar" href="7-skills-do-github-para-o-claude-code.pdf" download data-material="7 skills do GitHub para o Claude Code (PDF)">↓ Baixar <span>PDF</span></a>
+          </div>
+          <p class="fmt-nota" hidden><strong>O que é .md?</strong> É o Markdown: um arquivo de texto simples que o Claude, o ChatGPT e programas de notas, como o Obsidian, leem direto. Ideal para colar na IA ou guardar no seu cofre de notas.</p>
+        </div>
+      </details>
+      <a class="voltar voltar-fim" href="./">← Voltar para a página inicial</a>
+      <p class="nota-fonte">Conferido em 09/12/2026. As ferramentas de IA mudam com frequência.</p>
+    </main>
+    <footer class="rodape">
+      <img src="img/biruta.png" alt="">
+      <p class="aviso">Material feito pela Oficina do BirutIA, a partir do uso real na agência.</p>
+      <p>Oficina do BirutIA · feita com o Claude · <a href="privacidade.html">Privacidade</a></p>
+    </footer>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="js/fundo3d.js" defer></script>
+  <script src="js/pagina.js" defer></script>
+  <script src="js/cadastro.js" defer></script>
+  <script src="js/subir.js" defer></script>
+  <script src="js/formatos.js" defer></script>
+</body>
+</html>
