@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KJWLJTPC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site animado com o Claude Code em 4 passos · Oficina do BirutIA</title>
+  <meta name="description" content="Instale o Claude Code, a biblioteca de animação Motion, a skill UI UX Pro Max e o 21st.dev, e peça ao Claude um site animado com cara de agência. Comandos conferidos, pedidos prontos e cuidados.">
+  <meta name="theme-color" content="#1c1d20">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/cadastro.css">
+</head>
+<body>
+  <canvas id="fundo3d" aria-hidden="true"></canvas>
+  <div class="quadro" aria-hidden="true"></div>
+  <div class="pagina">
+    <header class="topo">
+      <a class="marca" href="./"><img src="img/biruta.png" alt="">Oficina do Birut<span class="ia">IA</span></a>
+      <nav aria-label="Principal">
+        <a href="./#materiais">Materiais</a>
+        <a href="./#como">O que oferecemos</a>
+        <a href="./#pedido">Contato</a>
+      </nav>
+    </header>
+    <main class="guia">
+      <a class="voltar" href="./">← Voltar para a página inicial</a>
+      <p class="migalha"><a href="./#materiais">Materiais</a> / Claude Code</p>
+      <h1>Site animado com o Claude Code em 4 passos</h1>
+      <p class="lide">Instale o Claude Code, a biblioteca de animação Motion, a skill UI UX Pro Max e o 21st.dev, e peça ao Claude um site animado com cara de agência. Comandos conferidos, pedidos prontos e cuidados.</p>
+<p>Com o Claude Code você descreve o site que quer e ele escreve o código, com as animações. Para o resultado ficar bonito, vale ligar quatro ferramentas: o próprio <strong>Claude Code</strong>, a biblioteca de animação <strong>Motion</strong>, a skill <strong>UI UX Pro Max</strong> (que ensina o Claude a pensar como designer) e o <strong>21st.dev</strong> (uma biblioteca de componentes prontos). Este guia mostra como ligar cada uma.</p>
+<p class="alerta"><strong>Antes de começar.</strong> Os comandos foram conferidos nas páginas oficiais em 08/12/2026 e podem mudar em versões novas. Você precisa do <strong>Node.js</strong> instalado e de uma conta que o Claude Code aceite (veja o primeiro passo). Algumas ferramentas têm partes pagas, indicadas em cada passo.</p>
+<h2>Passo a passo</h2>
+<section class="passo-guia"><span class="num" aria-hidden="true">1</span><h3>Instale o Claude Code</h3>
+<p>É ele que escreve o site por você. Abra o terminal e rode o comando do seu sistema.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Windows (PowerShell)</p><p class="prompt-texto">irm https://claude.ai/install.ps1 | iex</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Mac, Linux ou WSL</p><p class="prompt-texto">curl -fsSL https://claude.ai/install.sh | bash</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p>Para conferir, rode <code>claude --version</code>. Depois, entre na pasta do seu projeto, digite <code>claude</code> e faça o login quando ele pedir. A instalação nativa se atualiza sozinha em segundo plano.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">2</span><h3>Instale o Motion, a biblioteca de animação</h3>
+<p>O Motion (antes chamado Framer Motion) faz os elementos entrarem na tela, deslizarem e reagirem ao clique. É gratuito e de código aberto. Dentro da pasta de um projeto React, rode:</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar o Motion</p><p class="prompt-texto">npm install motion</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p>No código, os componentes vêm de <code>motion/react</code>. Você não precisa escrever isso: o Claude usa quando você pede animações.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">3</span><h3>Instale a skill UI UX Pro Max</h3>
+<p>Ela dá ao Claude um olhar de designer, com estilos, paletas de cores, fontes e boas práticas de interface. É de código aberto (licença MIT) e precisa do Python 3. Dentro do Claude Code, rode os dois comandos:</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar a skill</p><p class="prompt-texto">/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill /plugin install ui-ux-pro-max@ui-ux-pro-max-skill</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">4</span><h3>Conecte o 21st.dev</h3>
+<p>É uma biblioteca de componentes prontos, como menus, cartões e seções de página. Gere a sua chave em 21st.dev/mcp e rode:</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Conectar o 21st.dev</p><p class="prompt-texto">npx @21st-dev/cli@latest init --client claude</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p>O comando mostra a configuração para o Claude Code, com um espaço para a chave. Cole a chave <strong>só nessa configuração</strong>, nunca na conversa. A busca de componentes é gratuita; baixar o código de um componente e gerar telas novas podem ter limites ou custo no seu plano, então confira na página do serviço.</p>
+</section>
+<h2>Como pedir o site</h2>
+<p><strong>A dica de ouro:</strong> não comece do zero. Escolha um componente pronto, peça para o Claude trocar pelas suas cores e pelo seu texto, e vá ajustando.</p>
+<section class="passo-guia"><span class="num" aria-hidden="true">•</span><h3>Pedido: Começar a partir de um componente</h3>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Site a partir de um componente</p><p class="prompt-texto">Use o 21st.dev para buscar uma seção de abertura (hero) moderna para [tipo de negócio]. Coloque no meu projeto, troque as cores para [minhas cores] e o texto para [meu texto]. Use o Motion para a entrada dos elementos.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">•</span><h3>Pedido: Animação de entrada</h3>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Animação de entrada</p><p class="prompt-texto">Na página inicial, faça o título, o subtítulo e o botão entrarem em sequência, com um deslizar suave de baixo para cima, usando o Motion. Mantenha a animação curta e sem atrapalhar a leitura.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">•</span><h3>Pedido: Revisão de design</h3>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Revisão de design</p><p class="prompt-texto">Revise a página como um designer: confira hierarquia, contraste das cores, tamanho das fontes e espaçamento no celular e no computador. Liste o que melhorar e aplique as correções.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<h2>Cuidados importantes</h2>
+<p class="alerta">Teste o site no celular e no computador antes de publicar, e confira se as animações não ficam pesadas.</p>
+<p class="alerta">Nunca cole chaves nem senhas na conversa. Configure a chave direto na configuração da ferramenta.</p>
+<p class="alerta">Revise o código e os textos que o Claude escrever, principalmente promessas, preços e dados do seu negócio.</p>
+<p class="alerta">Instale só pelos comandos das páginas oficiais.</p>
+<h2>Checklist final</h2>
+<ul>
+<li>[ ] Instalei o Claude Code e conferi com <code>claude --version</code></li>
+<li>[ ] Instalei o Motion no meu projeto</li>
+<li>[ ] Instalei a skill UI UX Pro Max</li>
+<li>[ ] Conectei o 21st.dev sem colar a chave na conversa</li>
+<li>[ ] Testei o site no celular antes de publicar</li>
+</ul>
+<h2>Quem fez</h2>
+<p>Documentação oficial do Claude Code (code.claude.com/docs/en/setup), do Motion (motion.dev), do repositório UI UX Pro Max (github.com/nextlevelbuilder/ui-ux-pro-max-skill) e do 21st.dev (21st.dev/mcp). Guia escrito pela Oficina do BirutIA.</p>
+      <details class="formatos">
+        <summary><span class="fmt-k">Baixar o material</span><span class="fmt-abrir">Escolher o formato</span></summary>
+        <div class="fmt-corpo">
+          <div class="fmt-opcoes" role="radiogroup" aria-label="Formato do arquivo">
+            <label class="fmt-op"><input type="radio" name="fmt" value="pdf" checked data-href="site-animado-com-o-claude-code-em-4-passos.pdf" data-nome="PDF" data-desc="Para ler e imprimir" data-material="Site animado com o Claude Code em 4 passos (PDF)"><span>PDF</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="docx" data-href="site-animado-com-o-claude-code-em-4-passos.docx" data-nome="Word" data-desc="Para editar" data-material="Site animado com o Claude Code em 4 passos (Word)"><span>Word</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="md" data-href="site-animado-com-o-claude-code-em-4-passos.md" data-nome=".md" data-desc="Para usar com IA" data-material="Site animado com o Claude Code em 4 passos (.md)"><span>.md</span></label>
+          </div>
+          <div class="fmt-previa">
+            <span class="fmt-ico" data-ext="pdf"><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#e5322d"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">PDF</text></svg></span>
+            <span class="fmt-ico" data-ext="docx" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#2b6fd6"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">DOC</text></svg></span>
+            <span class="fmt-ico" data-ext="md" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#7c4df0"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">.MD</text></svg></span>
+            <div class="fmt-texto"><strong class="fmt-nome"></strong><span class="fmt-desc"></span></div>
+            <a class="btn btn-laranja fmt-baixar" href="site-animado-com-o-claude-code-em-4-passos.pdf" download data-material="Site animado com o Claude Code em 4 passos (PDF)">↓ Baixar <span>PDF</span></a>
+          </div>
+          <p class="fmt-nota" hidden><strong>O que é .md?</strong> É o Markdown: um arquivo de texto simples que o Claude, o ChatGPT e programas de notas, como o Obsidian, leem direto. Ideal para colar na IA ou guardar no seu cofre de notas.</p>
+        </div>
+      </details>
+      <a class="voltar voltar-fim" href="./">← Voltar para a página inicial</a>
+      <p class="nota-fonte">Conferido em 08/12/2026. As ferramentas de IA mudam com frequência.</p>
+    </main>
+    <footer class="rodape">
+      <img src="img/biruta.png" alt="">
+      <p class="aviso">Material feito pela Oficina do BirutIA, a partir do uso real na agência.</p>
+      <p>Oficina do BirutIA · feita com o Claude · <a href="privacidade.html">Privacidade</a></p>
+    </footer>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="js/fundo3d.js" defer></script>
+  <script src="js/pagina.js" defer></script>
+  <script src="js/cadastro.js" defer></script>
+  <script src="js/subir.js" defer></script>
+  <script src="js/formatos.js" defer></script>
+</body>
+</html>
