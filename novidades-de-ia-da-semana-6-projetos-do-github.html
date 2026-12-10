@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Novidades de IA da semana: 6 projetos do GitHub (1 a 7 de dezembro) · Oficina do BirutIA</title>
+  <meta name="description" content="Sculta, vibeOS, Lyra, pixelcore, Keystone e zword: o que cada projeto faz, quem criou, as estrelas no GitHub e como começar a usar.">
+  <meta name="theme-color" content="#1c1d20">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/cadastro.css">
+</head>
+<body>
+  <canvas id="fundo3d" aria-hidden="true"></canvas>
+  <div class="quadro" aria-hidden="true"></div>
+  <div class="pagina">
+    <header class="topo">
+      <a class="marca" href="./"><img src="img/biruta.png" alt="">Oficina do Birut<span class="ia">IA</span></a>
+      <nav aria-label="Principal">
+        <a href="./#materiais">Materiais</a>
+        <a href="./#como">O que oferecemos</a>
+        <a href="./#pedido">Contato</a>
+      </nav>
+    </header>
+    <main class="guia">
+      <a class="voltar" href="./">← Voltar para a página inicial</a>
+      <p class="migalha"><a href="./#materiais">Materiais</a> / Repositórios</p>
+      <h1>Novidades de IA da semana: 6 projetos do GitHub (1 a 7 de dezembro)</h1>
+      <p class="lide">Sculta, vibeOS, Lyra, pixelcore, Keystone e zword: o que cada projeto faz, quem criou, as estrelas no GitHub e como começar a usar.</p>
+<p>Seis projetos de IA que apareceram no GitHub entre 1 e 7 de dezembro de 2026. Todos são gratuitos e abertos. As estrelas são as do GitHub em 09/12/2026; os números de desempenho são os que <strong>o próprio projeto</strong> divulga no README, não testes nossos.</p>
+<p class="alerta"><strong>Antes de começar.</strong> Os comandos foram conferidos no README de cada repositório em 09/12/2026 e podem mudar. São projetos novos, alguns feitos por uma pessoa só. Leia o README antes de instalar e use por sua conta e risco.</p>
+<h2>Os 6 projetos</h2>
+<section class="passo-guia"><span class="num" aria-hidden="true">1</span><h3>Sculta: um "mini Blender" para a IA (★ 15,9 mil)</h3>
+<p>Motor de modelagem 3D em Rust, feito para agentes de IA (<code>wrong-nebula/sculta</code>). Segundo o README, o programa tem cerca de 1,7 MB, contra 953 MB do Blender sem interface, e gasta cerca de 3,5 vezes menos tokens nos testes do autor (média de 12 modelos). Licença GPL-3.0.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Testar com um modelo (precisa de Node.js)</p><p class="prompt-texto">npx -y sculta-3d eval --strict --out peca.glb script.sculta</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p>Para ligar ao seu agente como servidor MCP:</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Servidor MCP</p><p class="prompt-texto">npx -y -p sculta-3d sculta-mcp</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">2</span><h3>vibeOS: um sistema operacional escrito só por IA (★ 970)</h3>
+<p>Sistema operacional para arm64, em Rust, com área de trabalho (<code>DimitriFourny/vibeOS</code>). Segundo o README, foi escrito só por modelos de linguagem em quatro dias (30/11 a 03/12/2026), sem nenhuma linha escrita à mão. <strong>É um experimento</strong>: roda numa máquina virtual (QEMU) e não serve para trocar o seu computador. Para ver funcionando, precisa de Rust e <code>qemu-system-aarch64</code>:</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Abrir no QEMU</p><p class="prompt-texto">cargo xtask run</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p>No Windows ou em computador sem chip Apple, o README manda acrescentar <code>--tcg</code> (emulação por software).</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">3</span><h3>Lyra: um modelo de linguagem feito por um garoto de 14 anos (★ 1,9 mil)</h3>
+<p>Modelo de 326 milhões de parâmetros, treinado do zero com 6,4 bilhões de tokens numa única placa RTX 3060 Ti, por um jovem de 14 anos da Sérvia (<code>luka0x12/Lyra</code>). Você não precisa treinar: baixa os pesos já prontos e conversa.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Baixar e conversar (precisa de Git e Python)</p><p class="prompt-texto">git clone https://huggingface.co/luka0x12/Lyra-326M-Instruct cd Lyra-326M-Instruct pip install torch sentencepiece safetensors numpy python chat.py</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p>É um modelo pequeno: bom para estudar e aprender, não para substituir um assistente grande.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">4</span><h3>pixelcore: arte em pixel com luz e animação (★ 2,3 mil)</h3>
+<p>Skill de agente (<code>xikhar/pixelcore</code>) que cria arte em pixel iluminada e animada a partir de texto, foto, pintura ou rascunho. Licença MIT.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar na pasta do projeto</p><p class="prompt-texto">npx skills add xikhar/pixelcore</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p>Para instalar no seu usuário, valendo para todos os projetos, acrescente <code>-g</code>.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">5</span><h3>Keystone: o "AI Key" da UniFi, grátis (★ 1,4 mil)</h3>
+<p>Software livre de Colin Armstrong (<code>seeARMS/keystone</code>) que faz o papel do AI Key (US$ 799) e do AI Port (US$ 199) da UniFi Protect: busca em linguagem natural nas câmeras, descrição dos eventos e detecções em câmeras de outras marcas, tudo com modelos abertos rodando no seu computador. Há guias para Home Assistant, Docker, Proxmox, Debian/Ubuntu, Unraid, macOS e Python. Exemplo com Docker Compose (Linux):</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Docker Compose</p><p class="prompt-texto">mkdir keystone &amp;&amp; cd keystone curl -fsSLO https://raw.githubusercontent.com/seeARMS/keystone/main/docker-compose.yml curl -fsSLO https://raw.githubusercontent.com/seeARMS/keystone/main/scripts/setup-compose.py python3 setup-compose.py docker compose up -d</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p>Guia de cada plataforma: https://keystone.armstr.ng/docs/install/. Precisa de uma UniFi Protect já funcionando.</p>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">6</span><h3>zword: engenharia reversa para agentes (★ 1,8 mil)</h3>
+<p>Motor que lê executáveis, bibliotecas e firmware, e responde ao seu agente o que o programa faz, com a função, quem a chama e o pseudocódigo (<code>sai2fast/zword</code>). Segundo o README, decompila um binário de 12 mil funções em menos de 7 segundos. Baixe o pacote do seu sistema na página do projeto, coloque na <code>PATH</code> e rode:</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Ligar ao seu agente</p><p class="prompt-texto">zword-mcp setup</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p>Depois pergunte ao agente, por exemplo: "o que faz a função que chama <code>CreateFileW</code> no app.exe?". Use só em programas que você tem direito de analisar.</p>
+</section>
+<h2>Resumo</h2>
+<p>| Projeto | Para que serve | Estrelas (09/12) | Licença |</p>
+<p>|---|---|---|---|</p>
+<p>| Sculta | modelagem 3D para agentes | ~15,9 mil | GPL-3.0 |</p>
+<p>| vibeOS | experimento: SO feito por IA | ~970 | MIT |</p>
+<p>| Lyra | modelo de linguagem pequeno | ~1,9 mil | Apache-2.0 |</p>
+<p>| pixelcore | arte em pixel animada | ~2,3 mil | MIT |</p>
+<p>| Keystone | câmeras com IA local | ~1,4 mil | Apache-2.0 |</p>
+<p>| zword | engenharia reversa por agente | ~1,8 mil | Apache-2.0 |</p>
+      <details class="formatos">
+        <summary><span class="fmt-k">Baixar o material</span><span class="fmt-abrir">Escolher o formato</span></summary>
+        <div class="fmt-corpo">
+          <div class="fmt-opcoes" role="radiogroup" aria-label="Formato do arquivo">
+            <label class="fmt-op"><input type="radio" name="fmt" value="pdf" checked data-href="novidades-de-ia-da-semana-6-projetos-do-github.pdf" data-nome="PDF" data-desc="Para ler e imprimir" data-material="Novidades de IA da semana: 6 projetos do GitHub (1 a 7 de dezembro) (PDF)"><span>PDF</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="docx" data-href="novidades-de-ia-da-semana-6-projetos-do-github.docx" data-nome="Word" data-desc="Para editar" data-material="Novidades de IA da semana: 6 projetos do GitHub (1 a 7 de dezembro) (Word)"><span>Word</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="md" data-href="novidades-de-ia-da-semana-6-projetos-do-github.md" data-nome=".md" data-desc="Para usar com IA" data-material="Novidades de IA da semana: 6 projetos do GitHub (1 a 7 de dezembro) (.md)"><span>.md</span></label>
+          </div>
+          <div class="fmt-previa">
+            <span class="fmt-ico" data-ext="pdf"><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#e5322d"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">PDF</text></svg></span>
+            <span class="fmt-ico" data-ext="docx" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#2b6fd6"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">DOC</text></svg></span>
+            <span class="fmt-ico" data-ext="md" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#7c4df0"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">.MD</text></svg></span>
+            <div class="fmt-texto"><strong class="fmt-nome"></strong><span class="fmt-desc"></span></div>
+            <a class="btn btn-laranja fmt-baixar" href="novidades-de-ia-da-semana-6-projetos-do-github.pdf" download data-material="Novidades de IA da semana: 6 projetos do GitHub (1 a 7 de dezembro) (PDF)">↓ Baixar <span>PDF</span></a>
+          </div>
+          <p class="fmt-nota" hidden><strong>O que é .md?</strong> É o Markdown: um arquivo de texto simples que o Claude, o ChatGPT e programas de notas, como o Obsidian, leem direto. Ideal para colar na IA ou guardar no seu cofre de notas.</p>
+        </div>
+      </details>
+      <a class="voltar voltar-fim" href="./">← Voltar para a página inicial</a>
+      <p class="nota-fonte">Conferido em 09/12/2026. As ferramentas de IA mudam com frequência.</p>
+    </main>
+    <footer class="rodape">
+      <img src="img/biruta.png" alt="">
+      <p class="aviso">Material feito pela Oficina do BirutIA, a partir do uso real na agência.</p>
+      <p>Oficina do BirutIA · feita com o Claude · <a href="privacidade.html">Privacidade</a></p>
+    </footer>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="js/fundo3d.js" defer></script>
+  <script src="js/pagina.js" defer></script>
+  <script src="js/cadastro.js" defer></script>
+  <script src="js/subir.js" defer></script>
+  <script src="js/formatos.js" defer></script>
+</body>
+</html>
