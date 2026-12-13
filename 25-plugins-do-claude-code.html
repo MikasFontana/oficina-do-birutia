@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>25 plugins do Claude Code: o que cada um faz e como instalar · Oficina do BirutIA</title>
+  <meta name="description" content="Os 25 plugins do Claude Code conferidos nas fontes oficiais, agrupados por benefício: planejar, gastar menos token, revisar código, design, memória, texto e pesquisa. Com o comando de instalação de cada um e o aviso de segurança.">
+  <meta name="theme-color" content="#1c1d20">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/cadastro.css">
+</head>
+<body>
+  <canvas id="fundo3d" aria-hidden="true"></canvas>
+  <div class="quadro" aria-hidden="true"></div>
+  <div class="pagina">
+    <header class="topo">
+      <a class="marca" href="./"><img src="img/biruta.png" alt="">Oficina do Birut<span class="ia">IA</span></a>
+      <nav aria-label="Principal">
+        <a href="./#materiais">Materiais</a>
+        <a href="./#como">O que oferecemos</a>
+        <a href="./#pedido">Contato</a>
+      </nav>
+    </header>
+    <main class="guia">
+      <a class="voltar" href="./">← Voltar para a página inicial</a>
+      <p class="migalha"><a href="./#materiais">Materiais</a> / Claude Code</p>
+      <h1>25 plugins do Claude Code: o que cada um faz e como instalar</h1>
+      <p class="lide">Os 25 plugins do Claude Code conferidos nas fontes oficiais, agrupados por benefício: planejar, gastar menos token, revisar código, design, memória, texto e pesquisa. Com o comando de instalação de cada um e o aviso de segurança.</p>
+<p>Um <strong>plugin</strong> é um pacote que coloca comandos, skills e ferramentas novas dentro do Claude Code. Neste guia estão os 25 que conferimos, com o comando de instalação, o que cada um faz e o que ele pede antes. Todos são gratuitos; o que você paga é o plano do Claude, e o Claude Code entra a partir do <strong>Pro</strong> (US$ 17 por mês no plano anual ou US$ 20 no mensal, segundo claude.com/pricing em 12/12/2026).</p>
+<p class="alerta"><strong>Leia antes de instalar.</strong> Segundo a documentação da Anthropic, um plugin pode rodar código no seu computador com as suas permissões, e hooks e servidores MCP rodam fora do sandbox. A Anthropic não controla o que vem dentro dos plugins. Estar no catálogo oficial não quer dizer que a Anthropic escreveu o plugin. Antes de instalar um plugin de terceiro, leia a lista "Will install" que o painel mostra e, no GitHub, os arquivos <code>hooks/hooks.json</code>, <code>.mcp.json</code> e a pasta <code>bin</code>.</p>
+<h2>Como instalar um plugin</h2>
+<ul>
+<li>O catálogo oficial da Anthropic (<code>claude-plugins-official</code>) já vem registrado. Para um plugin dele, é uma linha: <code>/plugin install nome@claude-plugins-official</code>.</li>
+<li>Para um plugin de outro catálogo, você adiciona o catálogo uma vez (<code>/plugin marketplace add dono/repositorio</code>) e depois instala (<code>/plugin install nome@catalogo</code>). Um comando por mensagem.</li>
+<li>Depois de instalar, rode <code>/reload-plugins</code> ou abra uma sessão nova. No terminal comum, <code>claude plugin install</code>, <code>claude plugin list</code> e <code>claude plugin details nome</code> fazem o mesmo.</li>
+<li>A forma direta <code>/plugin install nome@catalogo</code> pede o Claude Code 2.1.339 ou mais novo, segundo a documentação. Rode <code>claude update</code> se precisar.</li>
+<li>A atualização automática vem ligada só no catálogo oficial; nos de terceiros ela vem desligada.</li>
+</ul>
+<h2>Planejar e organizar</h2>
+<section class="passo-guia"><span class="num" aria-hidden="true">1</span><h3>Claude Code Setup (oficial, Anthropic)</h3>
+<p>Lê o seu projeto e recomenda as melhores automações por categoria: servidores MCP, skills, hooks, subagentes e comandos. Só lê, não altera nenhum arquivo. Depois de instalar, peça em palavras: "recomende automações para este projeto".</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar</p><p class="prompt-texto">/plugin install claude-code-setup@claude-plugins-official</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">2</span><h3>Superpowers (oficial, Jesse Vincent)</h3>
+<p>Um método completo: brainstorm antes de codar, desenho aprovado por você, plano em tarefas curtas e execução por subagentes com revisão. Licença MIT.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar</p><p class="prompt-texto">/plugin install superpowers@claude-plugins-official</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">3</span><h3>Matt Pocock Skills (oficial, Matt Pocock)</h3>
+<p>Skills de engenharia que começam te interrogando sobre a ideia antes de construir (<code>/grill-me</code>, <code>/grill-with-docs</code>). Depois de instalar, rode <code>/setup-matt-pocock-skills</code> uma vez. Licença MIT.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar</p><p class="prompt-texto">/plugin install mattpocock-skills@claude-plugins-official</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">4</span><h3>GStack (terceiro, Garry Tan)</h3>
+<p>Um time de engenharia em comandos: <code>/office-hours</code> questiona a ideia, <code>/review</code> lê o diff atrás de bug, <code>/qa</code> testa e <code>/gstack-ship</code> revisa, testa e abre o pull request. Pede Git e Bun 1.4.2 ou mais novo. O setup registra hooks no <code>settings.json</code> da sua pasta de usuário, entre eles uma trava contra comando destrutivo. Os números de desempenho que o projeto divulga são medidos por ele. Licença MIT.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar, passo 1</p><p class="prompt-texto">/plugin marketplace add garrytan/gstack</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar, passo 2</p><p class="prompt-texto">/plugin install gstack@gstack</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">5</span><h3>Feature Dev (oficial, Anthropic)</h3>
+<p>O comando <code>/feature-dev</code> guia a criação de uma funcionalidade em 7 fases: descoberta, exploração do código, perguntas, arquitetura, implementação, revisão de qualidade e resumo.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar</p><p class="prompt-texto">/plugin install feature-dev@claude-plugins-official</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">6</span><h3>EGM, o Elephant-Goldfish Model (terceiro, Google)</h3>
+<p>Um agente guarda o contexto e escreve a especificação; outros agentes, que não viram a conversa, revisam o documento para achar suposição escondida. Comandos com o prefixo <code>/egm:</code> (<code>/egm:egm-brainstorm</code>, <code>/egm:egm-draft</code>, <code>/egm:egm-review</code>). O repositório está na organização do Google, mas o próprio README diz que <strong>não é um produto oficialmente suportado pelo Google</strong>. Precisa de uma sessão que crie subagentes. Licença Apache 2.0.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar, passo 1</p><p class="prompt-texto">/plugin marketplace add google/elephant-goldfish-model</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar, passo 2</p><p class="prompt-texto">/plugin install egm@egm</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<h2>Gastar menos token</h2>
+<section class="passo-guia"><span class="num" aria-hidden="true">7</span><h3>Ponytail (terceiro, Dietrich Gebert)</h3>
+<p>Faz o Claude agir como o "sênior preguiçoso": antes de escrever, pergunta se aquilo precisa existir, e escreve o mínimo que resolve, sem cortar validação nem segurança. Você ajusta com <code>/ponytail lite</code>, <code>full</code>, <code>ultra</code> ou <code>off</code>. Tem também <code>/ponytail-review</code> (revisa o que mudou antes do commit) e <code>/ponytail-audit</code> (ranqueia o que consertar primeiro no projeto inteiro). <strong>Segundo o próprio projeto</strong>, num teste com 39 tarefas no Claude Code: 45% menos tokens e 53% menos código. É número deles, não nosso. Licença MIT.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar, passo 1</p><p class="prompt-texto">/plugin marketplace add DietrichGebert/ponytail</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar, passo 2</p><p class="prompt-texto">/plugin install ponytail@ponytail</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">8</span><h3>Caveman (terceiro, Julius Brussee)</h3>
+<p>Faz o Claude falar e ler menos. <strong>Segundo o próprio projeto</strong>, sessões inteiras do Claude Code saíram 42,9% mais baratas em 32 tarefas com o Sonnet 5.5. Ponytail e Caveman atacam o mesmo gasto por lados diferentes: comece com um, meça e só depois some o outro. Licença Apache 2.0.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar, passo 1</p><p class="prompt-texto">/plugin marketplace add JuliusBrussee/caveman</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar, passo 2</p><p class="prompt-texto">/plugin install caveman@caveman</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<h2>Código e revisão mais seguros</h2>
+<section class="passo-guia"><span class="num" aria-hidden="true">9</span><h3>Code Review (oficial, Anthropic)</h3>
+<p>O comando <code>/code-review</code> solta 4 agentes em paralelo no seu pull request: 2 conferem as regras do CLAUDE.md, 1 procura bugs e 1 olha o histórico do git. Cada achado ganha uma nota de 0 a 100 e só aparece o que passa de 80. Com <code>--comment</code>, posta a revisão no PR. Precisa de Git e do GitHub CLI (<code>gh</code>) conectado.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar</p><p class="prompt-texto">/plugin install code-review@claude-plugins-official</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">10</span><h3>Security Guidance (oficial, Anthropic)</h3>
+<p>Três camadas: aviso na hora em que o Claude edita um arquivo com um dos cerca de 37 padrões perigosos (por exemplo, <code>innerHTML</code> cru ou segredo escrito no código), revisão do diff por um modelo e revisão no commit. Pede Claude Code 2.1.144 ou mais novo e Python 3.8 ou mais novo. As revisões usam o seu login do Claude Code ou uma chave de API.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar</p><p class="prompt-texto">/plugin install security-guidance@claude-plugins-official</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">11</span><h3>Commit Commands (oficial, Anthropic)</h3>
+<p><code>/commit</code> revisa o que mudou, escreve a mensagem no estilo do seu repositório e evita arquivos como <code>.env</code>. <code>/commit-push-pr</code> faz o commit, o push e abre o pull request.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar</p><p class="prompt-texto">/plugin install commit-commands@claude-plugins-official</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">12</span><h3>Playwright (oficial, Microsoft)</h3>
+<p>Servidor MCP que deixa o Claude abrir o navegador, clicar, preencher formulário e tirar print, para testar o seu app. Precisa de Node.js. Licença Apache 2.0.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar</p><p class="prompt-texto">/plugin install playwright@claude-plugins-official</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">13</span><h3>Context7 (oficial, Upstash)</h3>
+<p>Servidor MCP hospedado que busca a documentação atual da biblioteca que você usa, para o Claude parar de inventar função. A chave de API é opcional: sem ela ele funciona de forma anônima, com limite de uso compartilhado. Licença MIT.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar</p><p class="prompt-texto">/plugin install context7@claude-plugins-official</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">14</span><h3>Understand Anything (terceiro, Egonex AI)</h3>
+<p>Analisa o projeto com vários agentes e monta um mapa navegável de arquivos, funções e dependências. Comandos: <code>/understand</code>, <code>/understand-dashboard</code>, <code>/understand-chat</code>. O README avisa que o primeiro <code>/understand</code> lê o projeto inteiro e pode gastar bastante token em projeto grande. Licença MIT.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar, passo 1</p><p class="prompt-texto">/plugin marketplace add Egonex-AI/Understand-Anything</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar, passo 2</p><p class="prompt-texto">/plugin install understand-anything</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<h2>Design e conteúdo</h2>
+<section class="passo-guia"><span class="num" aria-hidden="true">15</span><h3>Unslop (terceiro, Damir Sokolovsky)</h3>
+<p>Acha o "slop" de IA numa tela (gradiente roxo, brilho, emoji de rótulo, texto gritado), propõe uma direção a partir do seu produto e só então edita. Use assim: <code>/unslop este dashboard</code>. Para fotografar um site no ar, pede Playwright, Chromium e ffmpeg. Licença CC BY 4.0.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar, passo 1</p><p class="prompt-texto">/plugin marketplace add heydamir/unslop</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar, passo 2</p><p class="prompt-texto">/plugin install unslop@heydamir</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">16</span><h3>Frontend Design (oficial, Anthropic)</h3>
+<p>Uma skill que o Claude usa sozinho em trabalho de frontend, para criar interface com direção visual própria e fugir da estética genérica de IA.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar</p><p class="prompt-texto">/plugin install frontend-design@claude-plugins-official</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">17</span><h3>Impeccable (terceiro, Paul Bakaus)</h3>
+<p>Comandos de design com nome (<code>/impeccable critique</code>, <code>audit</code>, <code>bolder</code>, <code>quieter</code>, <code>polish</code>, <code>distill</code>) e um detector de slop com 63 regras fixas, sem modelo e sem chave, segundo o README. Rode <code>/impeccable init</code> uma vez por projeto. Licença Apache 2.0.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar, passo 1</p><p class="prompt-texto">/plugin marketplace add pbakaus/impeccable</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar, passo 2</p><p class="prompt-texto">/plugin install impeccable@impeccable</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">18</span><h3>UI UX Pro Max (terceiro, NextLevelBuilder)</h3>
+<p>Um banco de estilos de interface, paletas, pares de fonte e regras de UX que o Claude consulta antes de desenhar. Precisa de Python 3 (o script de busca usa só a biblioteca padrão). Licença MIT.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar, passo 1</p><p class="prompt-texto">/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar, passo 2</p><p class="prompt-texto">/plugin install ui-ux-pro-max@ui-ux-pro-max-skill</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">19</span><h3>Canva (oficial, Canva)</h3>
+<p>Cria, edita, redimensiona e confere a marca de designs do Canva, pelo servidor MCP da Canva. Entre as skills: post, story e carrossel de Instagram, miniatura de YouTube, redimensionar para redes sociais e folheto. Licença Apache 2.0.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar</p><p class="prompt-texto">/plugin install canva@claude-plugins-official</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<h2>Memória</h2>
+<section class="passo-guia"><span class="num" aria-hidden="true">20</span><h3>Claude-Mem (terceiro, thedotmack)</h3>
+<p>Memória entre sessões: um segundo agente anota o que aconteceu e a sessão seguinte abre com um índice. A memória fica no seu computador (pasta <code>.claude-mem</code>). Pede Node.js 20.19 ou 22.12 em diante. A coleta anônima de uso vem ligada; <code>npx claude-mem telemetry disable</code> desliga. Licença Apache 2.0.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar, passo 1</p><p class="prompt-texto">/plugin marketplace add thedotmack/claude-mem</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar, passo 2</p><p class="prompt-texto">/plugin install claude-mem</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">21</span><h3>Claude MD Management (oficial, Anthropic)</h3>
+<p>Audita os seus arquivos CLAUDE.md contra o código de hoje e dá nota, e o <code>/revise-claude-md</code> guarda no fim da sessão o que você teve que explicar ao Claude.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar</p><p class="prompt-texto">/plugin install claude-md-management@claude-plugins-official</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">22</span><h3>Skill Creator (oficial, Anthropic)</h3>
+<p>Cria uma skill do zero, melhora uma que já existe e roda testes para medir se ela funciona. É o caminho para transformar o que você repete em comando.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar</p><p class="prompt-texto">/plugin install skill-creator@claude-plugins-official</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<h2>Texto e pesquisa</h2>
+<section class="passo-guia"><span class="num" aria-hidden="true">23</span><h3>Humanizer (terceiro, Blader)</h3>
+<p>Edita texto de IA para soar como gente, sem mudar o que ele diz, com base na lista "Signs of AI writing" da Wikipédia. O autor avisa que ele não serve para enganar detector. Pede Claude Code 2.1.142 ou mais novo. Licença MIT.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar, passo 1</p><p class="prompt-texto">/plugin marketplace add blader/humanizer</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar, passo 2</p><p class="prompt-texto">/plugin install humanizer@humanizer</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">24</span><h3>Document Skills (oficial, Anthropic)</h3>
+<p>As skills da Anthropic para criar e editar Word, PDF, PowerPoint e Excel. Segundo o README do repositório, elas são Apache 2.0.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar, passo 1</p><p class="prompt-texto">/plugin marketplace add anthropics/skills</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar, passo 2</p><p class="prompt-texto">/plugin install document-skills@anthropic-agent-skills</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<section class="passo-guia"><span class="num" aria-hidden="true">25</span><h3>Last 30 Days (terceiro, mvanhorn)</h3>
+<p>Pesquisa em paralelo o que saiu nos últimos 30 dias. Reddit, Hacker News, Polymarket e GitHub funcionam sem configurar; o assistente de configuração libera X, YouTube, TikTok e outros. Licença MIT.</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar, passo 1</p><p class="prompt-texto">/plugin marketplace add mvanhorn/last30days-skill</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Instalar, passo 2</p><p class="prompt-texto">/plugin install last30days</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+</section>
+<h2>Quem briga com quem</h2>
+<ul>
+<li><strong>Planejar antes de codar:</strong> Superpowers, Matt Pocock Skills, GStack, Feature Dev e EGM mudam o jeito de planejar. Não ligue vários ao mesmo tempo no começo; teste um (dica nossa).</li>
+<li><strong>Gastar menos:</strong> Ponytail escreve menos código; Caveman fala e lê menos. Um de cada vez, e meça com <code>claude plugin details nome</code> (a linha "Always-on" mostra o que o plugin soma em toda sessão).</li>
+<li><strong>Design:</strong> Frontend Design e UI UX Pro Max ajudam a criar tela nova; Unslop e Impeccable consertam tela pronta.</li>
+<li><strong>Revisão:</strong> <code>/ponytail-review</code> antes do commit, <code>/code-review</code> no pull request e Security Guidance na hora de editar.</li>
+</ul>
+<h2>Manutenção</h2>
+<ul>
+<li><code>claude plugin list</code> mostra o que está instalado. Na aba Installed do <code>/plugin</code>, o grupo "Not used recently" aponta o que você pode desligar.</li>
+<li><code>claude plugin disable nome@catalogo</code> desliga; <code>claude plugin uninstall nome@catalogo</code> remove.</li>
+<li>Remover um catálogo desinstala os plugins que vieram dele (<code>claude plugin marketplace remove nome</code>).</li>
+</ul>
+<p class="alerta"><strong>Observação.</strong> O <strong>Agent Reach</strong>, que muita gente confunde com plugin, não é plugin: é um programa de terminal instalado por linha de comando (<code>uv tool install</code>), e por isso ficou fora desta lista.</p>
+<h2>Fontes</h2>
+<ul>
+<li>Documentação do Claude Code: plugins, instalação e segurança de plugins (code.claude.com/docs/en/plugins).</li>
+<li>Catálogo oficial da Anthropic (github.com/anthropics/claude-plugins-official) e o repositório de cada plugin no GitHub, lidos em 12 e 13/12/2026.</li>
+<li>Planos do Claude: claude.com/pricing.</li>
+</ul>
+      <details class="formatos">
+        <summary><span class="fmt-k">Baixar o material</span><span class="fmt-abrir">Escolher o formato</span></summary>
+        <div class="fmt-corpo">
+          <div class="fmt-opcoes" role="radiogroup" aria-label="Formato do arquivo">
+            <label class="fmt-op"><input type="radio" name="fmt" value="pdf" checked data-href="25-plugins-do-claude-code.pdf" data-nome="PDF" data-desc="Para ler e imprimir" data-material="25 plugins do Claude Code: o que cada um faz e como instalar (PDF)"><span>PDF</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="docx" data-href="25-plugins-do-claude-code.docx" data-nome="Word" data-desc="Para editar" data-material="25 plugins do Claude Code: o que cada um faz e como instalar (Word)"><span>Word</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="md" data-href="25-plugins-do-claude-code.md" data-nome=".md" data-desc="Para usar com IA" data-material="25 plugins do Claude Code: o que cada um faz e como instalar (.md)"><span>.md</span></label>
+          </div>
+          <div class="fmt-previa">
+            <span class="fmt-ico" data-ext="pdf"><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#e5322d"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">PDF</text></svg></span>
+            <span class="fmt-ico" data-ext="docx" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#2b6fd6"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">DOC</text></svg></span>
+            <span class="fmt-ico" data-ext="md" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#7c4df0"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">.MD</text></svg></span>
+            <div class="fmt-texto"><strong class="fmt-nome"></strong><span class="fmt-desc"></span></div>
+            <a class="btn btn-laranja fmt-baixar" href="25-plugins-do-claude-code.pdf" download data-material="25 plugins do Claude Code: o que cada um faz e como instalar (PDF)">↓ Baixar <span>PDF</span></a>
+          </div>
+          <p class="fmt-nota" hidden><strong>O que é .md?</strong> É o Markdown: um arquivo de texto simples que o Claude, o ChatGPT e programas de notas, como o Obsidian, leem direto. Ideal para colar na IA ou guardar no seu cofre de notas.</p>
+        </div>
+      </details>
+      <a class="voltar voltar-fim" href="./">← Voltar para a página inicial</a>
+      <p class="nota-fonte">Conferido em 13/12/2026. As ferramentas de IA mudam com frequência.</p>
+    </main>
+    <footer class="rodape">
+      <img src="img/biruta.png" alt="">
+      <p class="aviso">Material feito pela Oficina do BirutIA, a partir do uso real na agência.</p>
+      <p>Oficina do BirutIA · feita com o Claude · <a href="privacidade.html">Privacidade</a></p>
+    </footer>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="js/fundo3d.js" defer></script>
+  <script src="js/pagina.js" defer></script>
+  <script src="js/cadastro.js" defer></script>
+  <script src="js/subir.js" defer></script>
+  <script src="js/formatos.js" defer></script>
+</body>
+</html>
