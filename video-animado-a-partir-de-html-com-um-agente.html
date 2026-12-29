@@ -1,16 +1,23 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KJWLJTPC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vídeo animado a partir de HTML, com um agente · Oficina do BirutIA</title>
-  <meta name="description" content="O HyperFrames, da HeyGen, deixa o assistente escrever uma página em HTML e transformá-la em vídeo. Veja como instalar e o que esperar.">
+  <title>HyperFrames da HeyGen: vídeo como código · Oficina do BirutIA</title>
+  <meta name="description" content="Um HTML vira MP4: o HyperFrames transforma código em vídeo e o Claude escreve por você. Veja o que é grátis de verdade, o que é crédito e os requisitos.">
   <meta name="theme-color" content="#1c1d20">
   <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/estilo.css?v=20261229a">
   <link rel="stylesheet" href="css/cadastro.css">
 </head>
 <body>
@@ -28,66 +35,94 @@
     <main class="guia">
       <a class="voltar" href="./">← Voltar para a página inicial</a>
       <p class="migalha"><a href="./#materiais">Materiais</a> / Design e vídeo</p>
-      <h1>Vídeo animado a partir de HTML, com um agente</h1>
-      <p class="lide">O HyperFrames, da HeyGen, deixa o assistente escrever uma página em HTML e transformá-la em vídeo. Veja como instalar e o que esperar.</p>
-<p>O <strong>HyperFrames</strong> (repositório heygen-com/hyperframes, licença Apache-2.0, atualizado em outubro de 2026, conferido no GitHub) parte de uma ideia direta: você descreve o vídeo, o assistente escreve uma página em HTML com as animações e o programa <strong>renderiza o HTML em vídeo</strong>. O projeto o apresenta como pensado para agentes de IA e traz um catálogo de exemplos e uma comparação com o Remotion no próprio README.</p>
-<p>Aqui na Oficina nós já mostramos como fazer vídeos com código usando o Remotion. O HyperFrames é um caminho parecido, com a vantagem de usar apenas HTML, algo que muita gente já conhece.</p>
-<h2>O que você precisa</h2>
-<p>Um computador com o Claude Code (ou outro assistente compatível) e os programas de apoio que o projeto indica no README, na parte de instalação para o seu sistema. Leia essa seção antes de começar.</p>
-<h2>Passo a passo</h2>
-<section class="passo-guia"><span class="num" aria-hidden="true">1</span><h3>Instale o plugin no Claude Code</h3>
-<p>Em duas mensagens separadas, no terminal do Claude Code:</p>
-<p><code>`</code></p>
-<p>claude plugin marketplace add heygen-com/hyperframes</p>
-<p><code>`</code></p>
-<p><code>`</code></p>
-<p>claude plugin install hyperframes@hyperframes</p>
-<p><code>`</code></p>
-<p>Para outros assistentes, o README oferece também <code>npx skills add heygen-com/hyperframes</code>.</p>
+      <h1>HyperFrames da HeyGen: vídeo como código</h1>
+      <p class="lide">Um HTML vira MP4: o HyperFrames transforma código em vídeo e o Claude escreve por você. Veja o que é grátis de verdade, o que é crédito e os requisitos.</p>
+<p>E se o seu vídeo fosse uma página HTML? É essa a ideia do <strong>HyperFrames</strong>, da HeyGen (a empresa dos avatares de inteligência artificial): você descreve o vídeo, ele vira um arquivo HTML com tempo, texto e animação marcados no código, e esse HTML é renderizado como MP4. Quer mudar o título, acelerar um corte ou trocar a legenda? Muda uma linha, renderiza de novo.</p>
+<p>A pegadinha vem logo: "grátis" vale para o núcleo aberto, que roda no seu computador. O editor pronto da HeyGen, o HyperFrames Studio, trabalha com créditos e plano pago. Neste guia a conta vem separada, sem letra miúda.</p>
+<h2>Antes de começar</h2>
+<p>Tudo aqui foi conferido no repositório oficial <code>heygen-com/hyperframes</code> no GitHub em 29/12/2026 (github.com/heygen-com/hyperframes). O núcleo é código aberto na licença Apache 2.0, sem taxa por render e sem trava de uso comercial, segundo o próprio repositório. O Studio tem plano grátis com créditos — conta nova na web recebe até 20.000 créditos uma única vez — e plano Pro de US$ 25/mês com 25.000 créditos/mês e modelos extras de vídeo, imagem, voz e música. Preço e crédito mudam: confira na fonte antes de assinar.</p>
+<p>Para rodar no seu PC você precisa de <strong>Node.js 22.19 ou mais novo</strong> e <strong>FFmpeg</strong> instalados. E precisa de um agente de código (Claude Code, Codex, Cursor e afins) ou saber mexer em HTML na mão.</p>
+<h2>Como funciona, em 3 passos</h2>
+<section class="passo-guia"><span class="num" aria-hidden="true">1</span><h3>Escreve</h3>
+<p>A composição é um HTML comum. Cada elemento carrega atributos de tempo: <code>data-start</code> (quando entra), <code>data-duration</code> (quanto fica) e <code>data-track-index</code> (em qual trilha). Animação pode vir de CSS, GSAP, Lottie, Three.js e outras bibliotecas — sem React e sem formato de timeline fechado.</p>
 </section>
-<section class="passo-guia"><span class="num" aria-hidden="true">2</span><h3>Comece pequeno</h3>
-<p>Peça um vídeo de 10 a 15 segundos com um título animado e duas frases. O objetivo é entender o fluxo.</p>
+<section class="passo-guia"><span class="num" aria-hidden="true">2</span><h3>Prévia</h3>
+<p>O arquivo abre e toca no navegador. Você confere quadro, texto e tempo antes de renderizar.</p>
 </section>
-<section class="passo-guia"><span class="num" aria-hidden="true">3</span><h3>Peça ajustes por mensagem</h3>
-<p>Troque cores, textos e tempo, e peça uma nova versão a cada vez.</p>
+<section class="passo-guia"><span class="num" aria-hidden="true">3</span><h3>Render</h3>
+<p>O renderizador captura quadro a quadro num Chrome sem janela e codifica com FFmpeg. Mesmo código, mesmo vídeo, toda vez — é o que eles chamam de render determinístico.</p>
 </section>
-<section class="passo-guia"><span class="num" aria-hidden="true">4</span><h3>Confira o resultado</h3>
-<p>Veja o vídeo inteiro, com som, antes de publicar.</p>
-</section>
-<h2>Pedido para o primeiro vídeo</h2>
-<div class="prompt" data-prompt><p class="prompt-rotulo">Primeiro vídeo</p><p class="prompt-texto">Crie um vídeo vertical de 15 segundos, em fundo escuro, com um título grande que aparece com animação e três frases curtas que entram uma de cada vez. Use as cores [cores da sua marca]. Mostre uma prévia e espere a minha aprovação antes de gerar o arquivo final.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<h2>Jeito recomendado: pedir ao Claude Code</h2>
+<p>O HyperFrames publica <strong>10 skills</strong> para agentes de código; o conjunto principal (core) tem 6: <code>/hyperframes</code>, <code>/hyperframes-cli</code>, <code>/hyperframes-registry</code>, <code>/media-use</code>, <code>/reverse-any-video</code> e <code>/style-sampling</code>. Instale uma vez, na pasta do seu projeto de vídeo:</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Comando</p><p class="prompt-texto" style="white-space:pre-wrap;overflow-wrap:anywhere;font-family:monospace;font-size:.85em">npx skills add heygen-com/hyperframes</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p>No seletor, escolha o grupo <strong>Core Skills</strong>. Sem seletor (script ou automação):</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Comando</p><p class="prompt-texto" style="white-space:pre-wrap;overflow-wrap:anywhere;font-family:monospace;font-size:.85em">npx hyperframes skills update</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p>No Claude Code também dá para instalar como plugin versionado:</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Comando</p><p class="prompt-texto" style="white-space:pre-wrap;overflow-wrap:anywhere;font-family:monospace;font-size:.85em">claude plugin marketplace add heygen-com/hyperframes
+claude plugin install hyperframes@hyperframes</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p>Depois é pedir em palavras. Pedido pronto para testar:</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Pedido</p><p class="prompt-texto">Usando /hyperframes, crie uma intro de 10 segundos em 1080x1920: título grande entrando com fade, fundo escuro roxo, uma linha laranja embaixo e música de fundo baixinha. Me mostre a prévia antes de renderizar o MP4.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p>Pedido pronto para legenda animada:</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Pedido</p><p class="prompt-texto">Usando /hyperframes, pegue este vídeo meu, adicione legendas animadas palavra a palavra no estilo rede social e renderize em MP4 vertical. Não mude o áudio original.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<h2>Jeito manual: linha de comando</h2>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Comando</p><p class="prompt-texto" style="white-space:pre-wrap;overflow-wrap:anywhere;font-family:monospace;font-size:.85em">npx hyperframes init meu-video
+cd meu-video
+npx hyperframes preview
+npx hyperframes render</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p><code>preview</code> abre a prévia no navegador; <code>render</code> gera o MP4. Requisitos de novo: Node.js 22.19+ e FFmpeg.</p>
+<h2>O que dá para fazer</h2>
+<ul>
+<li><strong>Legendas animadas</strong> e texto sobre o seu vídeo gravado.</li>
+<li><strong>Explainer sem aparecer</strong>: do tema ou roteiro para o episódio.</li>
+<li><strong>Motion graphics</strong> com código, no lugar de After Effects, reaproveitável em lote.</li>
+<li><strong>Remake</strong>: reconstruir um vídeo como projeto editável (<code>/reverse-any-video</code>) — use só com material seu ou autorizado.</li>
+<li><strong>Vídeo de lançamento</strong> a partir do site da empresa, gráfico animado e mapa.</li>
+<li><strong>Catálogo de blocos prontos</strong>: cerca de 450 blocos e componentes (transições, títulos, legendas, gráficos) instaláveis como código editável, segundo o repositório em 29/12/2026.</li>
+</ul>
+<p>Exemplo de bloco do catálogo:</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Comando</p><p class="prompt-texto" style="white-space:pre-wrap;overflow-wrap:anywhere;font-family:monospace;font-size:.85em">npx hyperframes add data-chart</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<h2>Grátis x pago, sem confusão</h2>
+<p><strong>Grátis de verdade — núcleo aberto:</strong> framework, CLI, skills e render local, licença Apache 2.0, sem taxa por render. O custo é o seu computador trabalhando e, se usar agente pago (como o Claude), a assinatura dele.</p>
+<p><strong>Com créditos — HyperFrames Studio:</strong> editor no navegador e aplicativo para Mac, Windows e Linux, com agente embutido e conta HeyGen. Plano grátis existe; conta nova na web recebe até 20.000 créditos uma vez. O Pro custa US$ 25/mês (25.000 créditos/mês e modelos extras), conferido em 29/12/2026. Crédito acaba: quando acabar, ou espera, ou assina.</p>
+<p><strong>Beta:</strong> também há conexão para fazer vídeo dentro de chats (Claude, ChatGPT e Grok), marcada como beta no repositório — condições podem mudar e o ChatGPT citado é só para espaços Business, Enterprise e Edu.</p>
 <h2>Avisos</h2>
-<p class="alerta">O projeto pertence à HeyGen, que também vende serviços. Confira o que é gratuito e o que é pago.</p>
-<p class="alerta">Use só imagens, músicas e fontes que você tem direito de usar.</p>
-<p class="alerta">Não conferimos a qualidade de cada exemplo: teste no seu caso.</p>
+<p class="alerta">"Grátis" sem ressalva é isca: o aberto é grátis; o Studio pronto é crédito e assinatura.</p>
+<p class="alerta">Render local exige Node.js 22.19+ e FFmpeg e consome a sua máquina — vídeo longo demora e esquenta o PC.</p>
+<p class="alerta">Sem agente de código, você precisa ler e ajustar HTML. Com agente, confira o resultado quadro a quadro antes de publicar.</p>
+<p class="alerta">Skill de comunidade não é skill oficial: o repositório separa as da comunidade e manda revisar antes de usar. Skill pode rodar código com as suas permissões.</p>
+<p class="alerta">Remake de vídeo alheio tem direito autoral no meio: refaça só o que é seu ou autorizado.</p>
+<p class="alerta">Números deste guia (10 skills, 6 no core, ~450 blocos, créditos e preço do Pro) valem para a conferência de 29/12/2026.</p>
 <h2>Checklist final</h2>
 <ul>
-<li>[ ] Li os requisitos do meu sistema no README</li>
-<li>[ ] Gerei um teste curto</li>
-<li>[ ] Conferi imagem e som antes de publicar</li>
+<li>[ ] Decidi o caminho: núcleo aberto no meu PC ou Studio com créditos</li>
+<li>[ ] Instalei Node.js 22.19+ e FFmpeg (se for render local)</li>
+<li>[ ] Instalei as skills core uma vez, na pasta do projeto</li>
+<li>[ ] Pedi um vídeo curto de teste e vi a prévia antes do render</li>
+<li>[ ] Conferi o MP4 quadro a quadro antes de publicar</li>
+<li>[ ] Anotei quanto de crédito gastei, se usei o Studio</li>
 </ul>
 <h2>Quem fez</h2>
-<p>HyperFrames, da HeyGen (github.com/heygen-com/hyperframes), licença Apache-2.0. Guia escrito pela Oficina do BirutIA, a partir do que lemos no repositório.</p>
+<p>Guia da Oficina do BirutIA. Fontes oficiais conferidas em 29/12/2026: repositório github.com/heygen-com/hyperframes (README, licença Apache 2.0, requisitos, skills, Studio e preço do Pro) e documentação em hyperframes.heygen.com.</p>
       <details class="formatos">
         <summary><span class="fmt-k">Baixar o material</span><span class="fmt-abrir">Escolher o formato</span></summary>
         <div class="fmt-corpo">
           <div class="fmt-opcoes" role="radiogroup" aria-label="Formato do arquivo">
-            <label class="fmt-op"><input type="radio" name="fmt" value="pdf" checked data-href="video-animado-a-partir-de-html-com-um-agente.pdf" data-nome="PDF" data-desc="Para ler e imprimir" data-material="Vídeo animado a partir de HTML, com um agente (PDF)"><span>PDF</span></label>
-            <label class="fmt-op"><input type="radio" name="fmt" value="docx" data-href="video-animado-a-partir-de-html-com-um-agente.docx" data-nome="Word" data-desc="Para editar" data-material="Vídeo animado a partir de HTML, com um agente (Word)"><span>Word</span></label>
-            <label class="fmt-op"><input type="radio" name="fmt" value="md" data-href="video-animado-a-partir-de-html-com-um-agente.md" data-nome=".md" data-desc="Para usar com IA" data-material="Vídeo animado a partir de HTML, com um agente (.md)"><span>.md</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="pdf" checked data-href="video-animado-a-partir-de-html-com-um-agente.pdf" data-nome="PDF" data-desc="Para ler e imprimir" data-material="HyperFrames da HeyGen: vídeo como código (PDF)"><span>PDF</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="docx" data-href="video-animado-a-partir-de-html-com-um-agente.docx" data-nome="Word" data-desc="Para editar" data-material="HyperFrames da HeyGen: vídeo como código (Word)"><span>Word</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="md" data-href="video-animado-a-partir-de-html-com-um-agente.md" data-nome=".md" data-desc="Para usar com IA" data-material="HyperFrames da HeyGen: vídeo como código (.md)"><span>.md</span></label>
           </div>
           <div class="fmt-previa">
             <span class="fmt-ico" data-ext="pdf"><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#e5322d"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">PDF</text></svg></span>
             <span class="fmt-ico" data-ext="docx" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#2b6fd6"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">DOC</text></svg></span>
             <span class="fmt-ico" data-ext="md" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#7c4df0"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">.MD</text></svg></span>
             <div class="fmt-texto"><strong class="fmt-nome"></strong><span class="fmt-desc"></span></div>
-            <a class="btn btn-laranja fmt-baixar" href="video-animado-a-partir-de-html-com-um-agente.pdf" download data-material="Vídeo animado a partir de HTML, com um agente (PDF)">↓ Baixar <span>PDF</span></a>
+            <a class="btn btn-laranja fmt-baixar" href="video-animado-a-partir-de-html-com-um-agente.pdf" download data-material="HyperFrames da HeyGen: vídeo como código (PDF)">↓ Baixar <span>PDF</span></a>
           </div>
           <p class="fmt-nota" hidden><strong>O que é .md?</strong> É o Markdown: um arquivo de texto simples que o Claude, o ChatGPT e programas de notas, como o Obsidian, leem direto. Ideal para colar na IA ou guardar no seu cofre de notas.</p>
         </div>
       </details>
       <a class="voltar voltar-fim" href="./">← Voltar para a página inicial</a>
-      <p class="nota-fonte">Conferido em 30/10/2026. As ferramentas de IA mudam com frequência.</p>
+      <p class="nota-fonte">Conferido em 29/12/2026. As ferramentas de IA mudam com frequência.</p>
     </main>
     <footer class="rodape">
       <img src="img/biruta.png" alt="">

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KJWLJTPC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude desenhando peça para imprimir em 3D: da frase ao STL, sem promessa milagrosa · Oficina do BirutIA</title>
+  <meta name="description" content="O Claude não desenha sozinho: ele escreve o código da peça no OpenSCAD. Veja o caminho frase → código → STL → fatiador, com pedidos prontos e a pegadinha do encaixe.">
+  <meta name="theme-color" content="#1c1d20">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css?v=20261229a">
+  <link rel="stylesheet" href="css/cadastro.css">
+</head>
+<body>
+  <canvas id="fundo3d" aria-hidden="true"></canvas>
+  <div class="quadro" aria-hidden="true"></div>
+  <div class="pagina">
+    <header class="topo">
+      <a class="marca" href="./"><img src="img/biruta.png" alt="">Oficina do Birut<span class="ia">IA</span></a>
+      <nav aria-label="Principal">
+        <a href="./#materiais">Materiais</a>
+        <a href="./#como">O que oferecemos</a>
+        <a href="./#pedido">Contato</a>
+      </nav>
+    </header>
+    <main class="guia">
+      <a class="voltar" href="./">← Voltar para a página inicial</a>
+      <p class="migalha"><a href="./#materiais">Materiais</a> / Claude</p>
+      <h1>Claude desenhando peça para imprimir em 3D: da frase ao STL, sem promessa milagrosa</h1>
+      <p class="lide">O Claude não desenha sozinho: ele escreve o código da peça no OpenSCAD. Veja o caminho frase → código → STL → fatiador, com pedidos prontos e a pegadinha do encaixe.</p>
+<p>Você já viu por aí: "o Claude agora desenha produto para imprimir em 3D". A parte verdadeira é esta: ele não desenha como um projetista, ele <strong>escreve o código da peça</strong>. Você descreve uma peça simples, com as medidas na mão, ele escreve esse código num programa gratuito chamado OpenSCAD, e desse código sai o arquivo que a impressora 3D entende.</p>
+<p>E a pegadinha, dita cedo: peça simples sai bem — suporte, caixinha, gancho. Encaixe e medida precisa <strong>não nascem prontos</strong>: precisa testar pequeno antes. Isso aqui é tutorial honesto, sem promessa de venda nem de renda.</p>
+<h2>Antes de começar</h2>
+<p>Tudo aqui foi conferido em 29/12/2026 nas páginas oficiais do OpenSCAD (openscad.org) e do PrusaSlicer (prusa3d.com). Você vai precisar de: um computador, o OpenSCAD instalado (grátis), um fatiador como o PrusaSlicer (grátis) ou o Cura, e uma impressora 3D — sua, de um amigo ou de um serviço de impressão. Sem impressora, dá para fazer todo o caminho até o arquivo e só imprimir depois. As medidas neste guia são em milímetros, que é o padrão da impressão 3D.</p>
+<h2>O caminho inteiro, em 4 passos</h2>
+<ul>
+<li><strong>Peça simples + medida na mão</strong> — você decide o que quer e mede.</li>
+<li><strong>O Claude escreve o código</strong> — no OpenSCAD, com as medidas separadas no topo.</li>
+<li><strong>Exportar o .STL</strong> — o arquivo da peça em 3D.</li>
+<li><strong>Fatiar e imprimir</strong> — o fatiador corta a peça em camadas e gera o arquivo da impressora.</li>
+</ul>
+<h2>Passo 1 — Escolha uma peça simples e meça</h2>
+<p>Comece por peça de formato reto: suporte de celular, caixinha, gancho, organizador de cabo, pezinho de móvel. Peça curva, personagem e formato orgânico não são o forte desse caminho — isso é trabalho de modelagem 3D de verdade.</p>
+<p>Meça com régua ou paquímetro e anote em milímetros: largura, altura, profundidade e a espessura da parede (4 mm é um bom começo para peça firme). Medida chutada vira peça errada impressa, gastando tempo e filamento.</p>
+<h2>Passo 2 — Peça o código ao Claude</h2>
+<p>O segredo do pedido é dar a medida e pedir as medidas separadas no topo do código, para você ajustar sem caçar número no meio do texto. Pedido pronto para copiar:</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Pedido</p><p class="prompt-texto">Quero uma peça simples para imprimir em 3D, desenhada em código OpenSCAD.  A peça: um suporte de celular. Medidas em milímetros: largura 80, profundidade 70, altura do encosto 95, espessura da parede 4. O encosto inclinado uns 15 graus e um lábio na frente para segurar o celular.  Regras do código: - Todas as medidas como variáveis no topo, com comentário em português. - Código simples, sem biblioteca externa. - No fim, me diga em 3 linhas o que conferir antes de exportar.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p>Cole o código que ele entregar no OpenSCAD (download oficial: https://openscad.org/downloads.html) e aperte <strong>F5</strong> para ver a prévia. Gira a peça na tela e confere se o formato faz sentido. Achou estranho? Volta no Claude e descreve o que está errado — ele ajusta o código.</p>
+<p>Um código de exemplo, do jeito que ele deve sair:</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Código de exemplo</p><p class="prompt-texto" style="white-space:pre-wrap;overflow-wrap:anywhere;font-family:monospace;font-size:.85em">// Suporte de celular simples — medidas em mm
+largura = 80;
+profundidade = 70;
+espessura = 4;
+altura_encosto = 95;
+angulo = 15;
+
+union() {
+    // base
+    cube([largura, profundidade, espessura]);
+    // encosto inclinado atrás
+    translate([0, profundidade - espessura, espessura * sin(angulo)])
+        rotate([-angulo, 0, 0])
+            cube([largura, espessura, altura_encosto]);
+    // lábio da frente, segura o celular
+    translate([0, 12, espessura])
+        cube([largura, espessura, 14]);
+}</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p>Mudou a largura para 90 no topo, a peça inteira acompanha. É essa a graça de desenhar com código.</p>
+<p>Outros pedidos prontos:</p>
+<p><strong>Caixinha com tampa (já pedindo a folga do encaixe):</strong></p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Pedido</p><p class="prompt-texto">Escreva em OpenSCAD uma caixinha retangular com tampa de encaixe. Medidas internas em mm: 60 de largura, 40 de profundidade, 30 de altura. Parede de 2,4 mm. A tampa encaixa por fora, com folga de 0,3 mm de cada lado para não travar. Medidas como variáveis no topo, comentários em português, sem biblioteca externa.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p><strong>Quando o OpenSCAD mostrar erro:</strong></p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Pedido</p><p class="prompt-texto">Colei seu código no OpenSCAD e apareceu este erro: [cole o erro aqui]. Corrija o código inteiro e me explique em 2 linhas o que estava errado. Não mude as medidas da peça.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<h2>Passo 3 — Exporte o arquivo .STL</h2>
+<p>Com a peça certa na tela, aperte <strong>F6</strong>. O F5 é só prévia rápida; o F6 renderiza a peça de verdade, e é dele que sai o arquivo. Depois: <strong>Arquivo → Exportar → Exportar como STL</strong> e salve o <code>.stl</code>.</p>
+<p>O STL é a peça em 3D — ainda não é a impressão. Ele não sabe qual é a sua impressora, nem o material, nem a velocidade. Quem decide isso é o próximo passo.</p>
+<h2>Passo 4 — Fatie e imprima</h2>
+<p>Abra o <code>.stl</code> no fatiador — PrusaSlicer (download oficial: https://www.prusa3d.com/p/prusaslicer/) ou Cura. O fatiador corta a peça em camadas fininhas (0,2 mm é o padrão de começo) e mostra o tempo de impressão e quanto material vai gastar, antes de você imprimir.</p>
+<p>Antes de mandar imprimir, confira três coisas: a peça está na escala certa (80 mm na tela, não 8 nem 800), a posição na mesa faz sentido e o suporte está ligado onde a peça tem parte "no ar". Aí sim, gera o arquivo da impressora e imprime.</p>
+<h2>A pegadinha — encaixe não nasce pronto</h2>
+<p>Impressora 3D tem tolerância: o furo de 10,0 mm pode sair 9,8, e o pino de 10,0 não entra. Por isso, peça que encaixa em outra pede <strong>folga de 0,2 a 0,4 mm</strong> — e pede teste.</p>
+<p>Antes da peça final, imprima só um pedacinho de teste: um anelzinho do furo, um trechinho do encaixe, 20 mm de peça. Gastou 10 minutos e descobriu a medida certa? Economizou a peça inteira. Pedido pronto para isso:</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Pedido</p><p class="prompt-texto">Minha peça tem um encaixe que precisa funcionar. Antes de eu imprimir a peça inteira, escreva em OpenSCAD uma pecinha de teste de no máximo 25 mm que testa só esse encaixe, com três folgas diferentes lado a lado: 0,2, 0,3 e 0,4 mm. Assim eu imprimo o teste, vejo qual encaixa e te conto para ajustar a peça final.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<h2>Avisos</h2>
+<p class="alerta"><strong>Não é CAD profissional.</strong> Peça simples e reta, sim. Peça de engenharia, com tolerância apertada ou que aguenta peso e calor, precisa de projeto de verdade e de teste — não confie a segurança de ninguém numa peça desenhada por inteligência artificial sem conferir.</p>
+<p class="alerta"><strong>O Claude pode errar a geometria</strong> mesmo com o código "rodando". Olhe a prévia no OpenSCAD e confira as medidas antes de exportar.</p>
+<p class="alerta"><strong>Imprimir custa tempo e material.</strong> Peça grande de primeira é o caminho mais rápido para desperdiçar filamento. Comece pequeno.</p>
+<p class="alerta"><strong>Modelo dos outros tem dono.</strong> Se a ideia veio de um arquivo que você baixou, confira a licença antes de imprimir para qualquer fim além do uso pessoal.</p>
+<p class="alerta"><strong>Sem impressora, sem impressão.</strong> O caminho até o STL é grátis; imprimir depende de ter acesso a uma impressora ou pagar um serviço.</p>
+<h2>Checklist final</h2>
+<ul>
+<li>[ ] Escolhi uma peça simples, de formato reto</li>
+<li>[ ] Medi tudo em milímetros, com régua ou paquímetro</li>
+<li>[ ] Pedi o código com as medidas no topo</li>
+<li>[ ] Conferi a prévia no OpenSCAD (F5)</li>
+<li>[ ] Renderizei de verdade (F6) e exportei o .STL</li>
+<li>[ ] Fatíei e conferi escala, posição e suporte</li>
+<li>[ ] Se tem encaixe, imprimi o teste pequeno antes</li>
+</ul>
+<h2>Quem fez</h2>
+<p>Guia da Oficina do BirutIA. Fontes oficiais conferidas em 29/12/2026: OpenSCAD, página oficial e downloads (https://openscad.org/ e https://openscad.org/downloads.html); PrusaSlicer, página oficial da Prusa (https://www.prusa3d.com/p/prusaslicer/) e base de conhecimento da Prusa sobre instalação (https://help.prusa3d.com/article/install-prusaslicer_1903).</p>
+      <details class="formatos">
+        <summary><span class="fmt-k">Baixar o material</span><span class="fmt-abrir">Escolher o formato</span></summary>
+        <div class="fmt-corpo">
+          <div class="fmt-opcoes" role="radiogroup" aria-label="Formato do arquivo">
+            <label class="fmt-op"><input type="radio" name="fmt" value="pdf" checked data-href="claude-desenhando-peca-para-imprimir-em-3d.pdf" data-nome="PDF" data-desc="Para ler e imprimir" data-material="Claude desenhando peça para imprimir em 3D: da frase ao STL, sem promessa milagrosa (PDF)"><span>PDF</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="docx" data-href="claude-desenhando-peca-para-imprimir-em-3d.docx" data-nome="Word" data-desc="Para editar" data-material="Claude desenhando peça para imprimir em 3D: da frase ao STL, sem promessa milagrosa (Word)"><span>Word</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="md" data-href="claude-desenhando-peca-para-imprimir-em-3d.md" data-nome=".md" data-desc="Para usar com IA" data-material="Claude desenhando peça para imprimir em 3D: da frase ao STL, sem promessa milagrosa (.md)"><span>.md</span></label>
+          </div>
+          <div class="fmt-previa">
+            <span class="fmt-ico" data-ext="pdf"><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#e5322d"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">PDF</text></svg></span>
+            <span class="fmt-ico" data-ext="docx" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#2b6fd6"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">DOC</text></svg></span>
+            <span class="fmt-ico" data-ext="md" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#7c4df0"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">.MD</text></svg></span>
+            <div class="fmt-texto"><strong class="fmt-nome"></strong><span class="fmt-desc"></span></div>
+            <a class="btn btn-laranja fmt-baixar" href="claude-desenhando-peca-para-imprimir-em-3d.pdf" download data-material="Claude desenhando peça para imprimir em 3D: da frase ao STL, sem promessa milagrosa (PDF)">↓ Baixar <span>PDF</span></a>
+          </div>
+          <p class="fmt-nota" hidden><strong>O que é .md?</strong> É o Markdown: um arquivo de texto simples que o Claude, o ChatGPT e programas de notas, como o Obsidian, leem direto. Ideal para colar na IA ou guardar no seu cofre de notas.</p>
+        </div>
+      </details>
+      <a class="voltar voltar-fim" href="./">← Voltar para a página inicial</a>
+      <p class="nota-fonte">Conferido em 29/12/2026. As ferramentas de IA mudam com frequência.</p>
+    </main>
+    <footer class="rodape">
+      <img src="img/biruta.png" alt="">
+      <p class="aviso">Material feito pela Oficina do BirutIA, a partir do uso real na agência.</p>
+      <p>Oficina do BirutIA · feita com o Claude · <a href="privacidade.html">Privacidade</a></p>
+    </footer>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="js/fundo3d.js" defer></script>
+  <script src="js/pagina.js" defer></script>
+  <script src="js/cadastro.js" defer></script>
+  <script src="js/subir.js" defer></script>
+  <script src="js/formatos.js" defer></script>
+</body>
+</html>

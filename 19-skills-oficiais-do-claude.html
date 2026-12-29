@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KJWLJTPC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>19 skills oficiais do Claude: não instale todas, instale as do seu trabalho · Oficina do BirutIA</title>
+  <meta name="description" content="O repositório oficial da Anthropic tem 19 skills, não 30. Veja os 4 times, o comando para instalar e a pegadinha de segurança, com links oficiais.">
+  <meta name="theme-color" content="#1c1d20">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css?v=20261229a">
+  <link rel="stylesheet" href="css/cadastro.css">
+</head>
+<body>
+  <canvas id="fundo3d" aria-hidden="true"></canvas>
+  <div class="quadro" aria-hidden="true"></div>
+  <div class="pagina">
+    <header class="topo">
+      <a class="marca" href="./"><img src="img/biruta.png" alt="">Oficina do Birut<span class="ia">IA</span></a>
+      <nav aria-label="Principal">
+        <a href="./#materiais">Materiais</a>
+        <a href="./#como">O que oferecemos</a>
+        <a href="./#pedido">Contato</a>
+      </nav>
+    </header>
+    <main class="guia">
+      <a class="voltar" href="./">← Voltar para a página inicial</a>
+      <p class="migalha"><a href="./#materiais">Materiais</a> / Claude</p>
+      <h1>19 skills oficiais do Claude: não instale todas, instale as do seu trabalho</h1>
+      <p class="lide">O repositório oficial da Anthropic tem 19 skills, não 30. Veja os 4 times, o comando para instalar e a pegadinha de segurança, com links oficiais.</p>
+<p>Skill é a receita pronta do Claude: uma pastinha de instruções que ensina ele a fazer um serviço do seu jeito, toda vez igual. A Anthropic, a empresa do Claude, mantém um repositório oficial com <strong>19 skills</strong>. Não são 30, como muita lista por aí promete. E você não precisa instalar todas: instale as do seu trabalho.</p>
+<h2>Antes de começar</h2>
+<p>Tudo aqui foi conferido no repositório oficial <code>anthropics/skills</code> no GitHub em 29/12/2026 (github.com/anthropics/skills). As skills de exemplo já vêm disponíveis nos planos pagos do Claude.ai; no Claude Code você instala pelo catálogo. Skill de fonte desconhecida pode rodar código no seu computador: só instale de fonte confiável e leia antes.</p>
+<h2>Como instalar (Claude Code)</h2>
+<p>Registre o catálogo oficial uma vez:</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Comando</p><p class="prompt-texto" style="white-space:pre-wrap;overflow-wrap:anywhere;font-family:monospace;font-size:.85em">/plugin marketplace add anthropics/skills</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p>Depois instale o pacote que você quer:</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Comando</p><p class="prompt-texto" style="white-space:pre-wrap;overflow-wrap:anywhere;font-family:monospace;font-size:.85em">/plugin install document-skills@anthropic-agent-skills</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Comando</p><p class="prompt-texto" style="white-space:pre-wrap;overflow-wrap:anywhere;font-family:monospace;font-size:.85em">/plugin install example-skills@anthropic-agent-skills</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p><code>document-skills</code> traz os 4 de documentos e <code>example-skills</code> traz 12 exemplos. Os 3 que faltam (claude-api, academy-guide e discernment-nudge) se instalam separados:</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Comando</p><p class="prompt-texto" style="white-space:pre-wrap;overflow-wrap:anywhere;font-family:monospace;font-size:.85em">/plugin install claude-api@anthropic-agent-skills</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Comando</p><p class="prompt-texto" style="white-space:pre-wrap;overflow-wrap:anywhere;font-family:monospace;font-size:.85em">/plugin install academy-guide@anthropic-agent-skills</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Comando</p><p class="prompt-texto" style="white-space:pre-wrap;overflow-wrap:anywhere;font-family:monospace;font-size:.85em">/plugin install discernment-nudge@anthropic-agent-skills</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<p> Depois de instalar, é só pedir em palavras: "use a skill de PDF para extrair os campos deste arquivo".</p>
+<h2>Time 1 — Documentos</h2>
+<p>As 4 que movem os documentos do próprio Claude, abertas como referência:</p>
+<ul>
+<li><strong>pdf</strong> — ler, criar e preencher PDF, inclusive formulário.</li>
+<li><strong>docx</strong> — criar e editar Word.</li>
+<li><strong>xlsx</strong> — criar e editar planilha Excel.</li>
+<li><strong>pptx</strong> — criar e editar apresentação PowerPoint.</li>
+</ul>
+<p>Links: github.com/anthropics/skills/tree/main/skills/pdf (troque o nome final por docx, xlsx ou pptx).</p>
+<p>Pedido pronto para testar:</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Pedido</p><p class="prompt-texto">Use a skill de documentos para transformar este texto em um PDF limpo, com título, tópicos curtos e uma tabela no fim. Me mostre o arquivo pronto e diga onde salvou.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<h2>Time 2 — Design</h2>
+<ul>
+<li><strong>frontend-design</strong> — tela com direção visual própria, sem cara genérica de inteligência artificial.</li>
+<li><strong>canvas-design</strong> — peça visual em canvas, pôster e arte.</li>
+<li><strong>theme-factory</strong> — temas de cor e fonte prontos para aplicar.</li>
+<li><strong>brand-guidelines</strong> — aplica a identidade da sua marca no que ele cria.</li>
+</ul>
+<p>Links: github.com/anthropics/skills/tree/main/skills/frontend-design (idem para os outros nomes).</p>
+<h2>Time 3 — Construção</h2>
+<ul>
+<li><strong>webapp-testing</strong> — testa seu site/app como visitante, com navegador.</li>
+<li><strong>mcp-builder</strong> — cria servidor MCP, a ponte do Claude com outras ferramentas.</li>
+<li><strong>web-artifacts-builder</strong> — monta página/artefato web completo.</li>
+<li><strong>claude-api</strong> — ajuda a usar a API do Claude no seu programa.</li>
+</ul>
+<p>Links: github.com/anthropics/skills/tree/main/skills/webapp-testing (idem para os outros nomes).</p>
+<h2>Time 4 — Escrita e comunicação</h2>
+<ul>
+<li><strong>doc-coauthoring</strong> — escrever documento junto, com estrutura e revisão.</li>
+<li><strong>internal-comms</strong> — comunicado interno, aviso e atualização de equipe.</li>
+<li><strong>academy-guide</strong> — guia de estudo/aprendizado a partir de material.</li>
+<li><strong>discernment-nudge</strong> — empurrão de discernimento: ele questiona antes de você decidir.</li>
+</ul>
+<p>Links: github.com/anthropics/skills/tree/main/skills/doc-coauthoring (idem para os outros nomes).</p>
+<h2>Bônus — as duas de brincar</h2>
+<ul>
+<li><strong>algorithmic-art</strong> — arte gerada por código.</li>
+<li><strong>slack-gif-creator</strong> — GIF animado para Slack e conversa.</li>
+</ul>
+<p>São as que completam as 19. Boas para testar sem compromisso.</p>
+<h2>A melhor — skill-creator</h2>
+<p>A skill que cria a sua skill. Você mostra o serviço que repete, ela monta a receita, testa e melhora. Sinal de que você precisa de uma: fez o mesmo pedido 3 vezes.</p>
+<p>Link: github.com/anthropics/skills/tree/main/skills/skill-creator</p>
+<p>Pedido pronto:</p>
+<div class="prompt" data-prompt><p class="prompt-rotulo">Pedido</p><p class="prompt-texto">Quero criar uma skill minha. O serviço que eu repito é [descreva]. Me interrogue sobre como eu faço hoje, monte a skill, teste com um exemplo real e me mostre o resultado antes de salvar.</p><button class="btn btn-claro copiar" type="button">Copiar pedido</button></div>
+<h2>Avisos</h2>
+<p class="alerta">São <strong>19 oficiais</strong> no repositório da Anthropic em 29/12/2026. Lista com 30, 42 ou 55 mistura skill de terceiros sem dizer.</p>
+<p class="alerta">Skill pode rodar código com as suas permissões. Só instale de fonte confiável, leia a pasta antes e teste em arquivo de cópia.</p>
+<p class="alerta">As de exemplo são demonstração educacional, segundo a própria Anthropic: o comportamento no seu Claude pode variar. Teste antes de confiar em tarefa crítica.</p>
+<p class="alerta">Plano pago: as skills de exemplo já estão nos planos pagos do Claude.ai; confira o seu plano em claude.com/pricing.</p>
+<h2>Checklist final</h2>
+<ul>
+<li>[ ] Escolhi só o time do meu trabalho</li>
+<li>[ ] Registrei o catálogo oficial uma vez</li>
+<li>[ ] Instalei o pacote certo (documentos ou exemplos)</li>
+<li>[ ] Testei com um arquivo de cópia</li>
+<li>[ ] Pensei num serviço repetido para virar minha skill</li>
+</ul>
+<h2>Quem fez</h2>
+<p>Guia da Oficina do BirutIA. Fontes oficiais conferidas em 29/12/2026: repositório github.com/anthropics/skills.</p>
+      <details class="formatos">
+        <summary><span class="fmt-k">Baixar o material</span><span class="fmt-abrir">Escolher o formato</span></summary>
+        <div class="fmt-corpo">
+          <div class="fmt-opcoes" role="radiogroup" aria-label="Formato do arquivo">
+            <label class="fmt-op"><input type="radio" name="fmt" value="pdf" checked data-href="19-skills-oficiais-do-claude.pdf" data-nome="PDF" data-desc="Para ler e imprimir" data-material="19 skills oficiais do Claude: não instale todas, instale as do seu trabalho (PDF)"><span>PDF</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="docx" data-href="19-skills-oficiais-do-claude.docx" data-nome="Word" data-desc="Para editar" data-material="19 skills oficiais do Claude: não instale todas, instale as do seu trabalho (Word)"><span>Word</span></label>
+            <label class="fmt-op"><input type="radio" name="fmt" value="md" data-href="19-skills-oficiais-do-claude.md" data-nome=".md" data-desc="Para usar com IA" data-material="19 skills oficiais do Claude: não instale todas, instale as do seu trabalho (.md)"><span>.md</span></label>
+          </div>
+          <div class="fmt-previa">
+            <span class="fmt-ico" data-ext="pdf"><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#e5322d"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">PDF</text></svg></span>
+            <span class="fmt-ico" data-ext="docx" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#2b6fd6"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">DOC</text></svg></span>
+            <span class="fmt-ico" data-ext="md" hidden><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 4h26l12 12v36H4z" fill="#fff" stroke="#d9d9de"/><path d="M30 4v12h12" fill="#e4e4ea"/><rect x="4" y="30" width="38" height="14" fill="#7c4df0"/><text x="23" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">.MD</text></svg></span>
+            <div class="fmt-texto"><strong class="fmt-nome"></strong><span class="fmt-desc"></span></div>
+            <a class="btn btn-laranja fmt-baixar" href="19-skills-oficiais-do-claude.pdf" download data-material="19 skills oficiais do Claude: não instale todas, instale as do seu trabalho (PDF)">↓ Baixar <span>PDF</span></a>
+          </div>
+          <p class="fmt-nota" hidden><strong>O que é .md?</strong> É o Markdown: um arquivo de texto simples que o Claude, o ChatGPT e programas de notas, como o Obsidian, leem direto. Ideal para colar na IA ou guardar no seu cofre de notas.</p>
+        </div>
+      </details>
+      <a class="voltar voltar-fim" href="./">← Voltar para a página inicial</a>
+      <p class="nota-fonte">Conferido em 29/12/2026. As ferramentas de IA mudam com frequência.</p>
+    </main>
+    <footer class="rodape">
+      <img src="img/biruta.png" alt="">
+      <p class="aviso">Material feito pela Oficina do BirutIA, a partir do uso real na agência.</p>
+      <p>Oficina do BirutIA · feita com o Claude · <a href="privacidade.html">Privacidade</a></p>
+    </footer>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="js/fundo3d.js" defer></script>
+  <script src="js/pagina.js" defer></script>
+  <script src="js/cadastro.js" defer></script>
+  <script src="js/subir.js" defer></script>
+  <script src="js/formatos.js" defer></script>
+</body>
+</html>
