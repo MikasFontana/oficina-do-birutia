@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KJWLJTPC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Papa-Parafuso, o jogo do BirutIA · Oficina do BirutIA</title>
+  <meta name="description" content="Baixe o Papa-Parafuso, o jogo do BirutIA para Android, e veja os pedidos para criar o seu com o Claude.">
+  <meta name="theme-color" content="#1c1d20">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/cadastro.css">
+</head>
+<body>
+  <canvas id="fundo3d" aria-hidden="true"></canvas>
+  <div class="quadro" aria-hidden="true"></div>
+
+  <div class="pagina">
+    <header class="topo">
+      <a class="marca" href="./"><img src="img/biruta.png" alt="">Oficina do Birut<span class="ia">IA</span></a>
+      <nav aria-label="Principal">
+        <a href="./#materiais">Materiais</a>
+        <a href="./#como">O que oferecemos</a>
+        <a href="./#pedido">Contato</a>
+      </nav>
+    </header>
+
+    <main class="guia">
+      <a class="voltar" href="./">← Voltar para a página inicial</a>
+      <p class="migalha"><a href="./#materiais">Materiais</a> / Papa-Parafuso</p>
+      <h1>Papa-<br><span>Parafuso</span></h1>
+      <p class="lide">O jogo do BirutIA que saiu do vídeo e virou aplicativo. Ele anda pela oficina comendo parafusos e foge das gotas de água. Foi feito conversando com o Claude.</p>
+      <p class="alerta">Aplicativo <strong>não oficial</strong>: não está na Play Store e não é um produto da Anthropic. Funciona em celular Android; não instala em iPhone.</p>
+
+      <h2 id="baixar">Baixe e instale</h2>
+
+      <section class="passo-guia">
+        <span class="num" aria-hidden="true">1</span>
+        <h3>Baixe o jogo</h3>
+        <p>Um arquivo pequeno, com menos de 300 KB, para celular Android. Abra esta página no próprio celular.</p>
+        <a class="btn btn-laranja" href="downloads/papa-parafuso.apk" download data-material="Jogo Papa-Parafuso (APK)">↓ Baixar o jogo (APK)</a>
+      </section>
+      <section class="passo-guia">
+        <span class="num" aria-hidden="true">2</span>
+        <h3>Abra o arquivo baixado</h3>
+        <p>Toque no aviso de download ou procure <code>papa-parafuso.apk</code> na pasta Downloads.</p>
+        <span></span>
+      </section>
+      <section class="passo-guia">
+        <span class="num" aria-hidden="true">3</span>
+        <h3>Libere a instalação</h3>
+        <p>O Android avisa que o aplicativo vem de <strong>fonte desconhecida</strong>. Toque em <strong>Configurações</strong> e permita para o navegador que você usou. Depois de instalar, você pode desligar de novo.</p>
+        <span></span>
+      </section>
+      <section class="passo-guia">
+        <span class="num" aria-hidden="true">4</span>
+        <h3>Instale e jogue</h3>
+        <p>Toque em <strong>Instalar</strong>. Se o Play Protect mostrar um aviso, é porque o aplicativo não veio da loja. No jogo, deslize o dedo para andar. Cada fase fica mais rápida, e o botão 🔊 desliga o som.</p>
+        <span></span>
+      </section>
+
+      <h2>É seguro?</h2>
+      <details open>
+        <summary>O que o aplicativo faz e o que ele não faz</summary>
+        <p>Ele não pede <strong>nenhuma permissão</strong>: não acessa câmera, contatos, localização nem arquivos. Não usa a internet, não coleta dados, não tem anúncios nem compras.</p>
+        <p>Para conferir se o arquivo é o mesmo que publicamos, compare o código SHA-256:<br><code style="word-break:break-all">31044d5c43981a910931840ad049de08ff312c0500757de333c65adcbdacc496</code></p>
+      </details>
+
+      <h2 id="criar">Faça o seu</h2>
+      <p class="lide">O trabalho é pedir, testar e ajustar. Abaixo estão os pedidos prontos para copiar, na ordem.</p>
+
+      <section class="passo-guia">
+        <span class="num" aria-hidden="true">1</span>
+        <h3>Abra o Claude Code em uma pasta vazia</h3>
+        <p>Crie uma pasta chamada <code>meu-jogo</code> e abra o Claude Code dentro dela. Se quiser que o personagem seja seu, coloque a imagem dele na pasta com o nome <code>personagem.png</code>.</p>
+        <span></span>
+      </section>
+      <section class="passo-guia">
+        <span class="num" aria-hidden="true">2</span>
+        <h3>Peça o jogo</h3>
+        <div class="prompt" data-prompt>
+          <p class="prompt-rotulo">Pedido 1 · o jogo</p>
+          <p class="prompt-texto">Crie um jogo para celular em um único arquivo HTML: o meu personagem anda num labirinto na oficina, come os parafusos e foge das gotas de água. Controle deslizando o dedo, com placar, três vidas e sons feitos por código. Use só desenhos e nomes originais. Depois me explique, em palavras simples, como eu testo.</p>
+          <button class="btn btn-claro copiar" type="button">Copiar pedido</button>
+        </div>
+      </section>
+      <section class="passo-guia">
+        <span class="num" aria-hidden="true">3</span>
+        <h3>Coloque o seu personagem</h3>
+        <p>No nosso primeiro teste, a imagem não carregou e o BirutIA virou um quadrado laranja. Este pedido resolve.</p>
+        <div class="prompt" data-prompt>
+          <p class="prompt-rotulo">Pedido 2 · o personagem</p>
+          <p class="prompt-texto">Use a imagem personagem.png desta pasta como o personagem do jogo. Coloque a imagem dentro do próprio arquivo do jogo, para ela não sumir.</p>
+          <button class="btn btn-claro copiar" type="button">Copiar pedido</button>
+        </div>
+      </section>
+      <section class="passo-guia">
+        <span class="num" aria-hidden="true">4</span>
+        <h3>Teste e vá ajustando</h3>
+        <div class="prompt" data-prompt>
+          <p class="prompt-rotulo">Pedido 3 · os ajustes</p>
+          <p class="prompt-texto">Testei o jogo e quero mudar isto: [escreva o que viu]. Deixe os inimigos um pouco mais lentos no começo e mais rápidos a cada fase. Mantenha o resto como está.</p>
+          <button class="btn btn-claro copiar" type="button">Copiar pedido</button>
+        </div>
+      </section>
+      <section class="passo-guia">
+        <span class="num" aria-hidden="true">5</span>
+        <h3>Dê vida ao jogo</h3>
+        <div class="prompt" data-prompt>
+          <p class="prompt-rotulo">Pedido 4 · os efeitos</p>
+          <p class="prompt-texto">Deixe cada fase mais rápida e difícil. Quando o personagem perder, ele estoura como uma gota d'água, com som. Quando vencer a fase, o meu logo (logo.png desta pasta) aparece com efeito líquido e pulinhos. Coloque uma música de fundo própria, feita por código, com um botão para desligar o som.</p>
+          <button class="btn btn-claro copiar" type="button">Copiar pedido</button>
+        </div>
+      </section>
+      <section class="passo-guia">
+        <span class="num" aria-hidden="true">6</span>
+        <h3>Transforme em aplicativo</h3>
+        <p>Aqui o Claude precisa baixar o Java e as ferramentas do Android, cerca de 300 MB.</p>
+        <div class="prompt" data-prompt>
+          <p class="prompt-rotulo">Pedido 5 · o APK</p>
+          <p class="prompt-texto">Transforme este jogo em um aplicativo Android (APK) que funciona sem internet e não pede nenhuma permissão, com o meu personagem no ícone. Ele não vai para a Play Store. Antes de baixar qualquer ferramenta, me diga o nome, de onde vem e o tamanho, e espere o meu sim. Guarde a chave de assinatura na pasta do projeto e me avise onde ela está. No fim, confira se o arquivo foi montado e assinado corretamente.</p>
+          <button class="btn btn-claro copiar" type="button">Copiar pedido</button>
+        </div>
+      </section>
+      <section class="passo-guia">
+        <span class="num" aria-hidden="true">7</span>
+        <h3>Passe para o celular</h3>
+        <p>Envie o arquivo <code>.apk</code> para o Google Drive, abra o Drive no celular e siga a instalação de cima. Guarde a chave de assinatura: sem ela, não dá para atualizar o aplicativo por cima.</p>
+        <span></span>
+      </section>
+
+      <h2 id="precisa">O que você precisa baixar</h2>
+      <p class="lide">Só para fazer o seu. Para jogar o nosso, basta o arquivo do começo da página.</p>
+
+      <details open>
+        <summary>Os programas e os endereços oficiais</summary>
+        <ul>
+          <li><strong>Claude Code</strong>, onde você faz os pedidos: <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">claude.com/product/claude-code</a>. Como instalar: <a href="https://code.claude.com/docs/pt/setup" target="_blank" rel="noopener">guia oficial de instalação</a>.</li>
+          <li><strong>Java (JDK da Microsoft)</strong>, para montar o aplicativo: <a href="https://learn.microsoft.com/pt-br/java/openjdk/download" target="_blank" rel="noopener">página oficial de download</a>.</li>
+          <li><strong>Ferramentas de Android do Google</strong>: <a href="https://developer.android.com/studio" target="_blank" rel="noopener">developer.android.com/studio</a>. Leia os <a href="https://developer.android.com/studio/terms" target="_blank" rel="noopener">termos de uso</a> antes de aceitar.</li>
+        </ul>
+        <p>Você não precisa baixar o Java e o Android na mão: o pedido 5 faz o Claude dizer o que falta, o tamanho e de onde vem, e esperar o seu sim.</p>
+        <p><strong>Skill:</strong> não precisa instalar nenhuma. <strong>Certificado:</strong> o aplicativo é assinado com uma chave criada no seu computador, e o próprio Claude faz isso no pedido 5.</p>
+      </details>
+
+      <h2>Se algo der errado</h2>
+
+      <details>
+        <summary>O personagem virou um quadrado</summary>
+        <p>A imagem não carregou. Use o pedido 2, para o Claude colocar a imagem dentro do arquivo do jogo.</p>
+      </details>
+
+      <details>
+        <summary>O celular não deixa instalar</summary>
+        <p>Confira se você permitiu a instalação para o aplicativo que abriu o arquivo (navegador ou Drive). Alguns celulares de trabalho bloqueiam qualquer instalação fora da loja.</p>
+      </details>
+
+      <details>
+        <summary>Quero publicar o meu para outras pessoas</summary>
+        <p>O Google está passando a exigir cadastro de quem cria aplicativos instalados fora da loja, e a regra se amplia em 2027. Confira a <a href="https://developer.android.com/developer-verification" target="_blank" rel="noopener">página oficial da verificação de desenvolvedor</a> antes de distribuir.</p>
+      </details>
+
+      <a class="voltar voltar-fim" href="./">← Voltar para a página inicial</a>
+    </main>
+
+    <footer class="rodape">
+      <img src="img/biruta.png" alt="">
+      <p class="aviso">Aplicativo não oficial, feito com o Claude. Não está na Play Store.</p>
+      <p>Oficina do BirutIA · feita com o Claude · <a href="privacidade.html">Privacidade</a></p>
+    </footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="js/fundo3d.js" defer></script>
+  <script src="js/pagina.js" defer></script>
+  <script src="js/cadastro.js" defer></script>
+  <script src="js/subir.js" defer></script>
+</body>
+</html>
